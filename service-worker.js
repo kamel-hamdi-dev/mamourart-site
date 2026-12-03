@@ -2,11 +2,13 @@
 // Separate format variants so a failed replacement cannot delete an active cache.
 const PNG_BANNER = new URL(self.location.href).searchParams.get("banner") === "png";
 const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
-const CACHE_NAME = "mamourart-v12" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v14" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
   "/gps-ai-demo.html", "/fret-alerts-demo.html",
   "/ai-agent-orchestrator.html", "/ai-agent-orchestrator-en.html",
+  "/3d-studio.html", "/3d-studio-en.html", "/3d-studio.css", "/3d-studio.js",
+  "/3d-studio-sculpture.svg", "/3d-studio-process.svg", "/3d-studio-lab.svg", "/3d-studio-icons.svg",
   "/manifest.json",
   "/icon-192.png", "/icon-512.png", "/favicon.ico"
 ];
@@ -38,9 +40,13 @@ async function hasValidContent(response, url) {
   const mime = (response.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
   const expected = path.endsWith(".webp") ? ["image/webp"] : path.endsWith(".png") ? ["image/png"] :
     path.endsWith(".ico") ? ["image/x-icon", "image/vnd.microsoft.icon"] :
-    path.endsWith(".json") ? ["application/json", "application/manifest+json"] : ["text/html"];
+    path.endsWith(".json") ? ["application/json", "application/manifest+json"] :
+    path.endsWith(".css") ? ["text/css"] :
+    path.endsWith(".js") ? ["text/javascript", "application/javascript"] :
+    path.endsWith(".svg") ? ["image/svg+xml"] : ["text/html"];
   if (!expected.includes(mime)) return false;
-  const limit = mime.startsWith("image/") ? 2 * 1024 * 1024 : 512 * 1024;
+  const raster = mime.startsWith("image/") && mime !== "image/svg+xml";
+  const limit = raster ? 2 * 1024 * 1024 : 512 * 1024;
   const reader = response.clone().body.getReader();
   const chunks = [];
   let size = 0;
@@ -61,7 +67,7 @@ async function hasValidContent(response, url) {
     const bytes = new Uint8Array(size);
     let offset = 0;
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-    if (mime.startsWith("image/")) {
+    if (raster) {
       const ascii = (start, end) => String.fromCharCode(...bytes.subarray(start, end));
       if (path.endsWith(".webp") && (size < 12 || ascii(0, 4) !== "RIFF" || ascii(8, 12) !== "WEBP" ||
           new DataView(bytes.buffer).getUint32(4, true) + 8 !== size)) return false;
@@ -93,6 +99,15 @@ async function hasValidContent(response, url) {
         manifest.icons.every(icon => typeof icon.src === "string" &&
           PUBLIC_PATHS.has(icon.src) && icon.type === "image/png");
     }
+    // Structural checks for the local Studio assets. Browser and repository
+    // tests separately validate the styles, script and SVG markup.
+    const trimmed = content.trim();
+    if (path.endsWith(".svg")) {
+      return /^<svg\b[^>]*\bxmlns=(?:"http:\/\/www\.w3\.org\/2000\/svg"|'http:\/\/www\.w3\.org\/2000\/svg')[^>]*>/i.test(trimmed) &&
+        trimmed.endsWith("</svg>");
+    }
+    if (path.endsWith(".css")) return !trimmed.startsWith("<") && trimmed.includes("{") && trimmed.endsWith("}");
+    if (path.endsWith(".js")) return !trimmed.startsWith("<") && (trimmed.endsWith(";") || trimmed.endsWith("}"));
     // Structural HTML contract, not an HTML sanitizer or an authenticity check.
     return /^\s*<!doctype html>/i.test(content) && /<html\b[^>]*>/i.test(content) &&
       /<title\b[^>]*>[^<]+<\/title>/i.test(content) && /<body\b[^>]*>/i.test(content) &&
@@ -197,7 +212,7 @@ self.addEventListener("fetch", event => {
       const cached = cache ? await cache.match(key).catch(() => undefined) : undefined;
       if (cached) return cached;
       if (request.mode === "navigate") {
-        const english = ["/en.html", "/ai-agent-orchestrator-en.html"].includes(url.pathname) || url.searchParams.get("lang") === "en";
+        const english = ["/en.html", "/ai-agent-orchestrator-en.html", "/3d-studio-en.html"].includes(url.pathname) || url.searchParams.get("lang") === "en";
         return new Response(english
           ? '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Offline — Mamourart</title><h1>This page is unavailable offline</h1><p>Reconnect and try again.</p><a href="/en.html">Home</a></html>'
           : '<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Hors ligne — Mamourart</title><h1>Cette page est indisponible hors ligne</h1><p>Reconnectez-vous puis réessayez.</p><a href="/">Accueil</a></html>',

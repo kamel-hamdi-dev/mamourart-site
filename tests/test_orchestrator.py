@@ -330,7 +330,7 @@ def test_public_inventory_precache_and_sitemap_include_both_languages():
         entries = [url for url in sitemap.findall("sm:url", ns) if url.find("sm:loc", ns).text == f"https://mamourart.com/{name}"]
         assert len(entries) == 1
         assert {link.attrib["hreflang"] for link in entries[0].findall("x:link", ns)} == {"fr", "en"}
-    assert '"mamourart-v12"' in worker
+    assert int(re.search(r'CACHE_NAME\s*=\s*"mamourart-v(\d+)"', worker).group(1)) >= 12
 
 
 @pytest.mark.parametrize("lang,home", [("fr", "index.html"), ("en", "en.html")])

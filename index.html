@@ -412,6 +412,7 @@
         <div class="hero-actions">
           <a class="button primary" href="#contact" data-i18n="ctaProject">Parler de votre besoin</a>
           <a class="button secondary" href="#projects" data-i18n="ctaServices">Explorer les projets</a>
+          <a class="button ghost" href="3d-studio.html" data-studio-link data-i18n="ctaStudio">Studio 3D</a>
         </div>
         <ul class="hero-proof">
           <li data-i18n="proof1">Logiciels sur mesure</li>
@@ -458,6 +459,7 @@
           <p class="eyebrow">Portfolio</p>
           <h2 class="section-title" id="projects-title" data-i18n="projectsTitle">Du besoin métier au prototype.</h2>
           <p class="section-copy" data-i18n="projectsCopy">Réalisations internes et explorations logicielles : chaque projet est présenté avec son niveau d’avancement, sans promesse de service opérationnel.</p>
+          <p><a class="text-link" href="3d-studio.html" data-studio-link><span data-i18n="portfolioStudio">Découvrir le Studio 3D</span> <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="project-grid">
           <article class="project-card featured">
@@ -710,6 +712,8 @@
         heroTitle:"Des logiciels sur mesure pour vos opérations métier.",
         heroText:"Applications métier, interfaces web et automatisations : des solutions pensées autour de vos processus, du cadrage aux premières démonstrations.",
         ctaServices:"Explorer les projets",
+        ctaStudio:"Studio 3D",
+        portfolioStudio:"Découvrir le Studio 3D",
         ctaProject:"Parler de votre besoin",
         proof1:"Logiciels sur mesure",
         proof2:"Web et mobile",
@@ -838,6 +842,8 @@
         heroTitle:"Custom software for your business operations.",
         heroText:"Business applications, web interfaces and automation designed around your workflows, from initial scoping to early demonstrations.",
         ctaServices:"Explore the projects",
+        ctaStudio:"3D Studio",
+        portfolioStudio:"Explore the 3D Studio",
         ctaProject:"Discuss your needs",
         proof1:"Custom software",
         proof2:"Web and mobile",
@@ -980,6 +986,9 @@
       });
       document.querySelectorAll("[data-orchestrator-link]").forEach(link => {
         link.href = lang === "en" ? "ai-agent-orchestrator-en.html" : "ai-agent-orchestrator.html";
+      });
+      document.querySelectorAll("[data-studio-link]").forEach(link => {
+        link.href = lang === "en" ? "3d-studio-en.html" : "3d-studio.html";
       });
       document.documentElement.lang = lang;
       document.title = translations[lang].metaTitle;
