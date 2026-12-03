@@ -44,7 +44,7 @@ const server = http.createServer(async (request, response) => {
     if (mode.startsWith('png') && pathname === '/service-worker.js') {
       body = Buffer.from("const nativeDecoder = createImageBitmap; self.createImageBitmap = blob => blob.type === 'image/webp' ? Promise.reject(new Error('Test: WebP unavailable')) : nativeDecoder(blob);\n" + body.toString());
     }
-    const type = {'.html':'text/html; charset=utf-8', '.js':'application/javascript', '.json':'application/json', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon'}[path.extname(file)] || 'application/octet-stream';
+    const type = {'.html':'text/html; charset=utf-8', '.js':'application/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.json':'application/json', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon'}[path.extname(file)] || 'application/octet-stream';
     response.writeHead(200, {'Content-Type':type, 'Cache-Control':'no-cache'}).end(body);
   } catch (_) { response.writeHead(404).end(); }
 });
@@ -70,6 +70,8 @@ async function assertNetworkLanguage(page, lang) {
 }
 
 (async () => {
+  const workerSource = await fs.readFile(path.join(ROOT, 'service-worker.js'), 'utf8');
+  const cacheVersion = workerSource.match(/CACHE_NAME\s*=\s*"(mamourart-v\d+)"/)[1];
   const publicNames = new Set(JSON.parse(await fs.readFile(path.join(ROOT,'deploy-manifest.json'),'utf8')).files.map(name => '/' + name));
   publicNames.add('/');
   await new Promise((resolve,reject) => { server.once('error',reject);server.listen(0,'127.0.0.1',resolve); });
@@ -202,7 +204,7 @@ async function assertNetworkLanguage(page, lang) {
         await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
         const evidence=await p.evaluate(async()=>({script:(await navigator.serviceWorker.getRegistration()).active.scriptURL,
           caches:await Promise.all((await caches.keys()).map(async name=>({name,paths:(await (await caches.open(name)).keys()).map(request=>new URL(request.url).pathname)})))}));
-        const cacheName='mamourart-v12'+(scenario==='webp'?'':'-png-logo-png');
+        const cacheName=cacheVersion+(scenario==='webp'?'':'-png-logo-png');
         assert.equal(evidence.caches.length,1);
         assert.equal(evidence.caches[0].name,cacheName);
         const format=scenario==='webp'?'webp':'png';

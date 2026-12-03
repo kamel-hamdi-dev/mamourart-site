@@ -8,13 +8,19 @@ function resource(url) { return fs.readFileSync(path.join(ROOT, new URL(url, ORI
 function expectedText(url) { return resource(url).toString(); }
 function mimeFor(url) {
  const ext = path.extname(new URL(url).pathname);
- return ({'.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.json':'application/json'})[ext] || 'text/html; charset=utf-8';
+  return ({
+    '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon', '.json':'application/json',
+    '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml'
+  })[ext] || 'text/html; charset=utf-8';
 }
 
 const ORIGIN = 'https://mamourart.test';
+const STUDIO_PAGES = ['/3d-studio.html', '/3d-studio-en.html'];
+const STUDIO_ASSETS = ['/3d-studio.css', '/3d-studio.js', '/3d-studio-sculpture.svg',
+  '/3d-studio-process.svg', '/3d-studio-lab.svg', '/3d-studio-icons.svg'];
 const PRECACHE = ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html',
   '/fret-alerts-demo.html', '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', '/logo.webp', '/banner.webp', '/manifest.json',
-  '/icon-192.png', '/icon-512.png', '/favicon.ico'];
+  '/icon-192.png', '/icon-512.png', '/favicon.ico', ...STUDIO_PAGES, ...STUDIO_ASSETS];
 const [workerPath, scenario = 'runtime'] = process.argv.slice(2);
 let source = fs.readFileSync(workerPath, 'utf8');
 const pngVariant = scenario === 'png-variant';
@@ -100,6 +106,13 @@ async function fetchResponse(request, options = {}) {
     if (scenario === 'image-wrong-encoding') config.body = fs.readFileSync(path.join(ROOT, 'banner.webp'));
     if (scenario === 'image-wrong-mime') config.headers = {'Content-Type': 'text/html'};
   }
+  const studioAsset = {
+    'studio-css-wrong-mime': ['/3d-studio.css', {headers: {'Content-Type': 'text/html'}}],
+    'studio-css-invalid': ['/3d-studio.css', {body: '<html>missing stylesheet</html>'}],
+    'studio-js-invalid': ['/3d-studio.js', {body: '<html>missing script</html>'}],
+    'studio-svg-truncated': ['/3d-studio-sculpture.svg', {body: '<svg xmlns="http://www.w3.org/2000/svg"><path'}]
+  }[scenario];
+  if (studioAsset?.[0] === new URL(url).pathname) Object.assign(config, studioAsset[1]);
   const response = makeResponse(url, config);
   if (candidate && scenario === 'body-used') await response.text();
   return response;
@@ -290,7 +303,12 @@ async function runtimeScenario() {
   const data = stores.get(current);
   assert.deepEqual([...data.keys()].sort(), PRECACHE.map(path => ORIGIN + path).sort());
   online = false;
-  for (const path of ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html', '/fret-alerts-demo.html', '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html']) {
+  for (const path of STUDIO_ASSETS) {
+    const offline = await request(path, 'GET', 'cors');
+    assert.equal(await offline.text(), expectedText(path));
+    assert.equal(offline.headers.get('Content-Type'), mimeFor(ORIGIN + path));
+  }
+  for (const path of ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html', '/fret-alerts-demo.html', '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', ...STUDIO_PAGES]) {
     assert.equal(await (await request(path)).text(), expectedText(path));
     data.delete(ORIGIN + path);
     const missing = await request(path); assert.equal(missing.status, 503);
@@ -301,6 +319,8 @@ async function runtimeScenario() {
   assert.match(await (await request('/en.html')).text(), /lang="en"/);
   assert.match(await (await request('/ai-agent-orchestrator-en.html')).text(), /lang="en"/);
   assert.match(await (await request('/ai-agent-orchestrator.html')).text(), /lang="fr"/);
+  assert.match(await (await request('/3d-studio-en.html')).text(), /lang="en"/);
+  assert.match(await (await request('/3d-studio.html')).text(), /lang="fr"/);
   assert.match(await (await request('/legal.html?lang=en')).text(), /lang="en"/);
   assert.match(await (await request('/legal.html?lang=fr')).text(), /lang="fr"/);
   const beforeBypass = fetched.length;

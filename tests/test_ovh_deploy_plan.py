@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -42,7 +43,7 @@ def test_plan_contains_only_explicit_public_files():
     assert all(len(row["sha256"]) == 64 and row["bytes"] > 0 for row in rows)
 
 
-@pytest.mark.parametrize("invalid", ["../secret.txt", "private/.env", ".env", ".htpasswd", "test.py", "\\attack.html", "private-key.pem"])
+@pytest.mark.parametrize("invalid", ["../secret.txt", "private/.env", ".env", ".htpasswd", "test.py", "\\attack.html", "private-key.pem", "private.css", "private.svg"])
 def test_plan_rejects_traversal_and_hidden_paths(public_repo, invalid):
     write_manifest(public_repo, [*PUBLIC_FILES, invalid])
     with pytest.raises(ValueError, match="Nom non autorise"):
@@ -64,11 +65,27 @@ def test_plan_rejects_missing_files(public_repo, missing):
 
 
 @pytest.mark.parametrize("name", ["contact-submit.php", "contact-rate-limit.php"])
-def test_plan_rejects_symlinked_php_dependency(public_repo, tmp_path, name):
-    target = tmp_path / "other-public-fixture.txt"
-    target.write_text("not the dependency", encoding="utf-8")
-    (public_repo / name).unlink()
-    (public_repo / name).symlink_to(target)
+def test_plan_rejects_symlinked_php_dependency(public_repo, name, monkeypatch):
+    candidate = public_repo.resolve() / name
+    target = candidate.with_name("other-public-fixture.txt")
+    target.write_bytes(candidate.read_bytes())
+    candidate.unlink()
+    try:
+        candidate.symlink_to(target)
+    except OSError as error:
+        if sys.platform != "win32" or getattr(error, "winerror", None) != 1314:
+            raise
+        # A regular fixture keeps the file checks true while simulating only
+        # the symlink metadata that unprivileged Windows cannot create.
+        candidate.write_bytes(target.read_bytes())
+        is_symlink = type(candidate).is_symlink
+
+        def candidate_is_symlink(path):
+            return path == candidate or is_symlink(path)
+
+        monkeypatch.setattr(type(candidate), "is_symlink", candidate_is_symlink)
+
+    assert candidate.is_file() and candidate.is_symlink()
     with pytest.raises(ValueError, match="lien symbolique interdit"):
         plan.build_plan(public_repo)
 

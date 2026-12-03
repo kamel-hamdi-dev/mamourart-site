@@ -12,6 +12,11 @@ import re
 from pathlib import Path
 
 ALLOWED_EXTENSIONS = {".html", ".php", ".png", ".webp", ".ico", ".js", ".json", ".txt", ".xml"}
+# CSS and SVG are public only for these explicit studio assets.
+STUDIO_STYLES_AND_VECTORS = {
+    "3d-studio.css", "3d-studio-icons.svg", "3d-studio-lab.svg",
+    "3d-studio-process.svg", "3d-studio-sculpture.svg",
+}
 REQUIRED = {"index.html", "contact-submit.php", "contact-rate-limit.php", "legal.html", "service-worker.js"}
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 
@@ -31,8 +36,8 @@ def build_plan(root: Path):
         raise ValueError("Manifest: fichiers indispensables manquants: " + ", ".join(sorted(missing)))
     rows = []
     for name in names:
-        if (not SAFE_NAME.fullmatch(name) or ".." in name or
-                Path(name).suffix.lower() not in ALLOWED_EXTENSIONS):
+        authorized_type = Path(name).suffix.lower() in ALLOWED_EXTENSIONS or name in STUDIO_STYLES_AND_VECTORS
+        if not SAFE_NAME.fullmatch(name) or ".." in name or not authorized_type:
             raise ValueError(f"Nom non autorise dans le manifest: {name!r}")
         path = root / name
         if path.is_symlink() or not path.is_file():
