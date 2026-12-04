@@ -140,8 +140,16 @@ def build_header(name, key, language, original):
         "      " + page_link(item, language, dynamic, current=item == key, software=key == "software")
         for item in MAIN_LINKS
     )
+    header.append("    </nav>")
+    if key == "home":
+        tunisia = "Tunisie" if language == 0 else "Tunisia"
+        header.extend((
+            '    <div class="mam-signature">',
+            f'      <svg viewBox="0 0 96 64" role="img" aria-label="{tunisia}" focusable="false"><use href="3d-studio-icons.svg#flag-tunisia"></use></svg>',
+            '      <svg viewBox="0 0 96 64" role="img" aria-label="France" focusable="false"><use href="3d-studio-icons.svg#flag-france"></use></svg>',
+            '    </div>',
+        ))
     header.extend((
-        "    </nav>",
         f'    <nav class="mam-nav-languages"{aria_label("language", language, dynamic)}>',
         *("      " + link for link in languages(name, key, language)),
         "    </nav>",

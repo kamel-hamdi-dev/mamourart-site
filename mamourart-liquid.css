@@ -16,7 +16,7 @@ html[data-liquid] {
   background-attachment: fixed;
 }
 
-html[data-liquid='home'] { --liquid-art: url('mamourart-profil-accueil.png'); --liquid-shade: linear-gradient(135deg, #02061140, #02061100 64%, #02061166); }
+html[data-liquid='home'] { --liquid-art: url('mamourart-profil-accueil.png'); --liquid-shade: linear-gradient(135deg, #02061125, #02061100 64%, #02061142); }
 html[data-liquid='software'] { --liquid-art: url('mamourart-profil-logiciel.png'); --liquid-shade: linear-gradient(150deg, #03081278, #030812c0); }
 html[data-liquid='studio'] { --liquid-shade: linear-gradient(135deg, #040811c7, #040811d0 60%, #040811f0); }
 
@@ -90,9 +90,10 @@ html[data-liquid-motion='off'] *::before,
 html[data-liquid-motion='off'] *::after { animation: none !important; transition: none !important; }
 
 html[data-liquid='home'] main { background: transparent; }
-html[data-liquid='home'] .introduction { background: radial-gradient(ellipse at 64% 53%, #101c3077, #080c1338 78%); }
+html[data-liquid='home'] .introduction { background: radial-gradient(ellipse at 58% 47%, #0b172a6e, #080c1325 76%, transparent); }
+html[data-liquid='home'] .liquid-canvas { filter: contrast(1.09) brightness(1.13) saturate(1.12); }
 html[data-liquid='home'] .capabilities { background: var(--liquid-band); }
-html[data-liquid='home'] :is(.studio-card, .exhibit, .lab-item) { background: var(--liquid-panel); border-color: var(--liquid-edge); }
+html[data-liquid='home'] :is(.exhibit, .lab-item) { background: var(--liquid-panel); border-color: var(--liquid-edge); }
 
 html[data-liquid='software'] {
   --bg: #080c13;
