@@ -2,7 +2,7 @@
 // Separate format variants so a failed replacement cannot delete an active cache.
 const PNG_BANNER = new URL(self.location.href).searchParams.get("banner") === "png";
 const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
-const CACHE_NAME = "mamourart-v20" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v22" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
   "/mamourart-home.css", "/mamourart-home.js", "/software-studio.html", "/software-studio-en.html",

@@ -147,7 +147,8 @@
     const width = surface.host.clientWidth;
     const height = surface.host.clientHeight;
     if (!width || !height) return;
-    const cap = isStage ? (modest ? 210000 : 480000) : (modest ? 475000 : 1050000);
+    const desktopBackdropCap = profile === 'metal' ? 1480000 : 1050000;
+    const cap = isStage ? (modest ? 210000 : 480000) : (modest ? 475000 : desktopBackdropCap);
     const scale = Math.min(devicePixelRatio || 1, modest ? 1.08 : 1.32, Math.sqrt(cap / (width * height)));
     surface.width = width;
     surface.height = height;
@@ -168,7 +169,7 @@
   function chrome(surface) {
     const { ctx, width: w, height: h } = surface;
     if (!metalImage) return;
-    const stretch = Math.max(w / metalImage.naturalWidth, h / metalImage.naturalHeight) * 1.07;
+    const stretch = Math.max(w / metalImage.naturalWidth, h / metalImage.naturalHeight) * 1.055;
     const cropW = w / stretch;
     const cropH = h / stretch;
     const centerX = (metalImage.naturalWidth - cropW) * .5 + (pointer.easedX - .5) * 8;
@@ -182,7 +183,7 @@
     const glintX = w * (.57 + Math.sin(clock * .26) * .09 + (pointer.easedX - .5) * .04);
     const glintY = h * (.40 + Math.cos(clock * .28) * .12);
     const glint = ctx.createRadialGradient(glintX, glintY, 8, glintX, glintY, w * .54);
-    glint.addColorStop(0, '#4387ec36');
+    glint.addColorStop(0, '#4c9aff45');
     glint.addColorStop(.56, '#174e9114');
     glint.addColorStop(1, '#174e9100');
     ctx.fillStyle = glint;
@@ -202,7 +203,7 @@
           shift: random(key + 142) * .17, a: 0, b: 0 });
       }
     }
-    return { rows, columns, points, horizon: h * .405, focal: Math.min(w * .92, h * 1.36) };
+    return { rows, columns, points, horizon: h * (profile === 'metal' ? .31 : .405), focal: Math.min(w * .92, h * 1.36) };
   }
 
   function landscape(surface, strength = 1) {

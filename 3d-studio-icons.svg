@@ -21,6 +21,29 @@
       <stop offset=".52" stop-color="#7fa7cd" stop-opacity=".24"/>
       <stop offset="1" stop-color="#4576a3" stop-opacity=".08"/>
     </linearGradient>
+    <linearGradient id="studio-icon-sapphire" x1="13" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#96dcff"/>
+      <stop offset=".31" stop-color="#337dbb"/>
+      <stop offset=".53" stop-color="#123b72"/>
+      <stop offset=".72" stop-color="#2466a5"/>
+      <stop offset="1" stop-color="#112944"/>
+    </linearGradient>
+    <clipPath id="signature-cloth">
+      <path d="M3 5C20-4 34 9 51 9s27-8 42-5v54c-15-3-25 5-42 5S20 50 3 59Z"/>
+    </clipPath>
+    <mask id="signature-crescent" x="35" y="19" width="28" height="26" maskUnits="userSpaceOnUse">
+      <circle cx="48" cy="32" r="11.25" fill="#fff"/>
+      <circle cx="51" cy="32" r="9" fill="#000"/>
+    </mask>
+    <linearGradient id="signature-silk" x1="0" x2="1" y1=".42" y2=".54">
+      <stop stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".20" stop-color="#1b0612" stop-opacity=".22"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".09"/>
+      <stop offset=".54" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".72" stop-color="#081328" stop-opacity=".26"/>
+      <stop offset=".88" stop-color="#fff" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#000818" stop-opacity=".13"/>
+    </linearGradient>
   </defs>
 
   <symbol id="icon-design" viewBox="0 0 64 64">
@@ -155,12 +178,49 @@
   </symbol>
 
   <symbol id="icon-innovation" viewBox="0 0 64 64">
-    <g fill="none" stroke="url(#studio-icon-chrome)" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M32 6c8 9 13 17 13 26S40 49 32 58c-8-9-13-17-13-26S24 15 32 6Z" fill="url(#studio-icon-metal)" stroke-width="1.38"/>
-      <path d="M7 19c12-2 22-2 30 3s15 13 20 23c-12 2-22 2-30-3S12 29 7 19Z" fill="url(#studio-icon-satin)" stroke-width="1.05"/>
-      <path d="M57 19c-12-2-22-2-30 3S12 35 7 45c12 2 22 2 30-3s15-13 20-23Z" stroke-width="1.18"/>
+    <polygon points="32.000,4.500 38.174,23.502 58.154,23.502 41.990,35.246 48.164,54.248 32.000,42.504 15.836,54.248 22.010,35.246 5.846,23.502 25.826,23.502" fill="url(#studio-icon-chrome)" stroke="#d7efff" stroke-width="1.25" stroke-linejoin="round"/>
+    <polygon points="32.000,7.000 37.613,24.275 55.776,24.275 41.082,34.951 46.695,52.225 32.000,41.549 17.305,52.225 22.918,34.951 8.224,24.275 26.387,24.275" fill="url(#studio-icon-sapphire)" stroke="#295582" stroke-width=".58" stroke-linejoin="round"/>
+    <polygon points="32.000,32.000 32.000,7.000 37.613,24.275" fill="#bdedff" opacity=".43"/>
+    <polygon points="32.000,32.000 55.776,24.275 41.082,34.951" fill="#bdedff" opacity=".24"/>
+    <polygon points="32.000,32.000 46.695,52.225 32.000,41.549" fill="#bdedff" opacity=".17"/>
+    <polygon points="32.000,32.000 17.305,52.225 22.918,34.951" fill="#bdedff" opacity=".18"/>
+    <polygon points="32.000,32.000 8.224,24.275 26.387,24.275" fill="#bdedff" opacity=".29"/>
+  </symbol>
+
+  <symbol id="icon-programming" viewBox="0 0 64 64">
+    <path d="M22 17 7 32l15 15m20-30 15 15-15 15M38 10 26 54" stroke="#092440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 17 7 32l15 15m20-30 15 15-15 15M38 10 26 54" stroke="#16a7f5" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 17.4 8.3 30.1M42 17.4l13 13M37.6 10.4l-3.1 11.4" stroke="#a5eaff" stroke-width="1.25" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-signature-cube" viewBox="0 0 64 64">
+    <g stroke="#42baff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 5 59 19v27L32 60 5 46V19Z" fill="#072240"/>
+      <path d="M5 19 32 33 59 19M32 33v27" fill="none"/>
+      <path d="m32 33 27-14v27L32 60Z" fill="url(#studio-icon-metal)"/>
+      <path d="M32 5 59 19 32 33 5 19Z" fill="#0a2545"/>
     </g>
-    <circle cx="32" cy="32" r="2.2" fill="#c5a063"/>
-    <circle cx="48" cy="30" r="1.4" fill="#b9cddd"/>
+    <path d="M7 18 32 5l27 14" stroke="#bcecff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+  </symbol>
+
+  <symbol id="flag-tunisia" viewBox="0 0 96 64">
+    <g clip-path="url(#signature-cloth)">
+      <rect x="3" width="90" height="64" fill="#e70013"/>
+      <circle cx="48" cy="32" r="15" fill="#fff"/>
+      <circle cx="48" cy="32" r="11.25" fill="#e70013" mask="url(#signature-crescent)"/>
+      <polygon points="44.250,32.000 48.914,30.485 48.914,25.580 51.797,29.548 56.461,28.032 53.578,32.000 56.461,35.968 51.797,34.452 48.914,38.420 48.914,33.515" fill="#e70013"/>
+      <rect width="96" height="64" fill="url(#signature-silk)"/>
+      <path d="M3 5C20-4 34 9 51 9s27-8 42-5" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width=".85"/>
+    </g>
+  </symbol>
+
+  <symbol id="flag-france" viewBox="0 0 96 64">
+    <g clip-path="url(#signature-cloth)">
+      <rect x="3" width="30" height="64" fill="#002654"/>
+      <rect x="33" width="30" height="64" fill="#fff"/>
+      <rect x="63" width="30" height="64" fill="#ce1126"/>
+      <rect width="96" height="64" fill="url(#signature-silk)"/>
+      <path d="M3 5C20-4 34 9 51 9s27-8 42-5" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width=".85"/>
+    </g>
   </symbol>
 </svg>
