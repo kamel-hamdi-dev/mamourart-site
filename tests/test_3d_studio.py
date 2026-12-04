@@ -1,7 +1,7 @@
 """Local integration checks for the two Studio 3D entry points."""
 
+import base64
 import json
-from collections import defaultdict
 from html import unescape
 from html.parser import HTMLParser
 import re
@@ -10,24 +10,27 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from tests.checks import parse_page, read_text, site_file
+from tests.checks import parse_page, png_size, read_text, site_file
 
 
 PAGES = {"fr": "3d-studio.html", "en": "3d-studio-en.html"}
 HOMES = {"fr": "index.html", "en": "en.html"}
+SOFTWARE = {"fr": "software-studio.html", "en": "software-studio-en.html"}
 ORIGIN = "https://mamourart.com/"
 ICONS = "3d-studio-icons.svg"
-PROCESS = "3d-studio-process.svg"
-SCULPTURE = "3d-studio-sculpture.svg"
-ART = {
-    ICONS, "3d-studio-lab.svg", PROCESS, SCULPTURE,
-}
+PROCESS = "sapphire-process.svg"
+SCULPTURE = "sapphire-liquid-glass-portrait.webp"
+SCULPTURE_FALLBACK = "sapphire-liquid-glass-portrait.png"
+FILM = "sapphire-liquid-glass-film.mp4"
+SVG_ART = {ICONS, PROCESS}
 STAGES = ("imagination", "design", "modeling", "development", "validation", "prototyping", "manufacturing")
 STAGE_TITLES = {
     "fr": ("Imagination", "Conception", "Modélisation", "Développement", "Validation", "Prototypage", "Fabrication"),
     "en": ("Imagination", "Design", "Modeling", "Development", "Validation", "Prototyping", "Manufacturing"),
 }
-PUBLIC = set(PAGES.values()) | ART | {"3d-studio.css", "3d-studio.js"}
+PUBLIC = set(PAGES.values()) | SVG_ART | {
+    "3d-studio.css", "3d-studio.js", SCULPTURE, SCULPTURE_FALLBACK, FILM, "mamourart-logo-180.png",
+}
 SVG_NS = "http://www.w3.org/2000/svg"
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
 
@@ -51,6 +54,7 @@ def test_studio_routes_and_home_entry_points(language):
     filename = PAGES[language]
     other_language = "en" if language == "fr" else "fr"
     home_name = HOMES[language]
+    software_name = SOFTWARE[language]
     html = read_text(filename)
     page = parse_page(html)
     assert page.language == language
@@ -64,21 +68,21 @@ def test_studio_routes_and_home_entry_points(language):
     assert "MAMOURART" in unescape(re.sub(r"<[^>]*>", "", heading.group(1)))
 
     hrefs = {attrs["href"] for attrs in page.anchors}
-    assert {PAGES[other_language], home_name + "#projects", home_name + "#contact"} <= hrefs
+    assert {PAGES[other_language], home_name, software_name, software_name + "#projects",
+            software_name + "#about", software_name + "#contact"} <= hrefs
+    assert [attrs["href"] for attrs in page.anchors if "button-return" in attrs.get("class", "").split()] == [home_name]
     for href in hrefs:
         url = urlsplit(href)
-        assert not url.scheme and not url.netloc and not url.query, href
+        assert not url.scheme and not url.netloc, href
+        assert not url.query or (url.path == "legal.html" and url.query == f"lang={language}"), href
         if url.path:
             assert site_file(url.path).is_file(), href
         linked_ids = parse_page(read_text(url.path)).ids if url.path else page.ids
         if url.fragment:
             assert url.fragment in linked_ids, href
 
-    home = read_text(home_name)
-    hero = home.split('<header class="hero"', 1)[1].split("</header>", 1)[0]
-    portfolio = home.split('id="projects"', 1)[1].split("</section>", 1)[0]
-    assert filename in {attrs["href"] for attrs in parse_page(hero).anchors}
-    assert filename in {attrs["href"] for attrs in parse_page(portfolio).anchors}
+    for entry_point in (home_name, software_name):
+        assert filename in {attrs["href"] for attrs in parse_page(read_text(entry_point)).anchors}
 
 
 @pytest.mark.parametrize("language", PAGES)
@@ -100,7 +104,8 @@ def test_studio_metadata_and_sitemap_agree(language):
     metadata = {attrs["property"]: attrs["content"] for attrs in meta if "property" in attrs}
     assert metadata["og:url"] == ORIGIN + filename
     assert metadata["og:title"].strip() and metadata["og:description"].strip()
-    assert "og:image" not in metadata
+    assert metadata["og:image"] == ORIGIN + "sapphire-liquid-glass.webp"
+    assert metadata["og:image:alt"].strip()
     sitemap = ET.fromstring(read_text("sitemap.xml"))
     entries = [item for item in sitemap.findall("sm:url", SITEMAP_NS)
                if item.findtext("sm:loc", namespaces=SITEMAP_NS) == ORIGIN + filename]
@@ -109,30 +114,43 @@ def test_studio_metadata_and_sitemap_agree(language):
 
 
 @pytest.mark.parametrize("language", PAGES)
-def test_studio_loads_only_local_vector_art_and_code(language):
+def test_studio_loads_only_local_art_and_code(language):
     tags = StudioTags(read_text(PAGES[language]))
-    assert all(not tags.for_tag(tag) for tag in ("form", "iframe", "video", "audio", "object", "embed", "picture", "source"))
+    assert all(not tags.for_tag(tag) for tag in ("form", "iframe", "audio", "object", "embed"))
+    assert tags.for_tag("video") == [{
+        "muted": None, "loop": None, "playsinline": None,
+        "preload": "none", "data-src": FILM, "aria-hidden": "true",
+    }]
     assert all(not key.startswith("on") for _, attrs in tags.tags for key in attrs)
+    assert len(tags.for_tag("picture")) == 2
+    assert {attrs["srcset"] for attrs in tags.for_tag("source") if attrs["type"] == "image/webp"} == {
+        SCULPTURE, "mamourart-logo-180.webp",
+    }
     images = tags.for_tag("img")
-    assert all(attrs.get("alt") == "" and "srcset" not in attrs for attrs in images)
+    assert all("alt" in attrs and "srcset" not in attrs for attrs in images)
     sources = [attrs["src"] for attrs in images]
-    expected_art = {f"{PROCESS}#view-stage-{stage}" for stage in STAGES} | (ART - {ICONS, PROCESS})
-    assert len(sources) == len(expected_art) and set(sources) == expected_art
+    expected_art = {f"{PROCESS}#view-stage-{stage}" for stage in STAGES} | {SCULPTURE_FALLBACK, "mamourart-logo-180.png"}
+    assert set(sources) == expected_art
+    assert sources.count(f"{PROCESS}#view-stage-development") == 2
+    sculpture = next(attrs for attrs in images if attrs["src"] == SCULPTURE_FALLBACK)
+    assert "data-sculpture" in sculpture
+    assert sculpture["alt"].strip() and sculpture["fetchpriority"] == "high"
+    assert int(sculpture["width"]) > 0 and int(sculpture["height"]) > 0
     assets = {attrs["src"] for attrs in tags.for_tag("script") if "src" in attrs}
-    assert assets == {"3d-studio.js"}
+    assert assets == {"3d-studio.js", "mamourart-liquid.js", "mamourart-nav.js"}
     assert all("src" in attrs or attrs.get("type") == "application/ld+json" for attrs in tags.for_tag("script"))
-    assert {attrs["href"] for attrs in tags.for_tag("link") if attrs.get("rel") == "stylesheet"} == {"3d-studio.css"}
-    used = defaultdict(list)
+    assert {attrs["href"] for attrs in tags.for_tag("link") if attrs.get("rel") == "stylesheet"} == {
+        "3d-studio.css", "mamourart-liquid.css", "mamourart-nav.css",
+    }
+    used = []
     for symbol in tags.for_tag("use"):
         url = urlsplit(symbol["href"])
-        assert not url.scheme and not url.netloc and not url.query and url.path in {ICONS, SCULPTURE}
-        used[url.path].append(url.fragment)
-    assert len(used[ICONS]) == len(set(used[ICONS])) == 13
-    assert used[SCULPTURE] == ["hero-wire"]
-    for asset, identifiers in used.items():
-        sprite = ET.fromstring(read_text(asset))
-        symbols = {symbol.get("id") for symbol in sprite.iter(f"{{{SVG_NS}}}symbol")}
-        assert set(identifiers) <= symbols, asset
+        assert not url.scheme and not url.netloc and not url.query and url.path == ICONS
+        used.append(url.fragment)
+    assert len(used) == len(set(used)) == 13
+    sprite = ET.fromstring(read_text(ICONS))
+    symbols = {symbol.get("id") for symbol in sprite.iter(f"{{{SVG_NS}}}symbol")}
+    assert set(used) <= symbols
 
 
 @pytest.mark.parametrize("language", PAGES)
@@ -155,24 +173,31 @@ def test_process_links_each_illustration_to_the_localized_step(language):
         assert heading is not None and unescape(heading.group(1)).strip() == title
 
 
-def test_process_views_frame_their_transparent_symbols():
+def test_process_views_frame_the_seven_sapphire_studies():
     sprite = ET.fromstring(read_text(PROCESS))
     views = {view.get("id"): view.get("viewBox") for view in sprite.findall(f"{{{SVG_NS}}}view")}
-    symbols = {symbol.get("id"): symbol for symbol in sprite.iter(f"{{{SVG_NS}}}symbol")}
-    renders = {use.get("href"): use for use in sprite.findall(f"{{{SVG_NS}}}use")}
+    panels = {panel.get("id"): panel for panel in sprite.findall(f"{{{SVG_NS}}}g")}
     assert set(views) == {f"view-stage-{stage}" for stage in STAGES}
-    for stage in STAGES:
-        symbol = f"stage-{stage}"
-        assert symbols[symbol].get("fill") == "none", stage
-        render = renders[f"#{symbol}"]
-        assert views[f"view-{symbol}"].split() == [render.get(key) for key in ("x", "y", "width", "height")], stage
+    assert set(panels) == {f"stage-{stage}" for stage in STAGES}
+    for index, stage in enumerate(STAGES):
+        panel = panels[f"stage-{stage}"]
+        assert views[f"view-stage-{stage}"] == f"{index * 160} 0 160 148"
+        assert panel.get("transform") == f"translate({index * 160} 0)"
+        assert len(panel) > 0
+        raster = panel.find(f"{{{SVG_NS}}}image")
+        assert (raster is not None) == (stage in {"prototyping", "manufacturing"})
 
 
 def test_public_inventory_and_svg_references():
     deployed = json.loads(read_text("deploy-manifest.json"))["files"]
     assert PUBLIC <= set(deployed)
     assert all(deployed.count(name) == 1 and site_file(name).is_file() for name in PUBLIC)
-    for filename in ART:
+    sculpture = site_file(SCULPTURE).read_bytes()
+    assert sculpture[:4] == b"RIFF" and sculpture[8:12] == b"WEBP"
+    width, height = png_size(site_file(SCULPTURE_FALLBACK))
+    assert width * 5 == height * 4
+    assert site_file(SCULPTURE_FALLBACK).read_bytes()[25] == 6  # RGBA PNG
+    for filename in SVG_ART:
         source = read_text(filename)
         svg = ET.fromstring(source)
         assert svg.tag == f"{{{SVG_NS}}}svg"
@@ -180,10 +205,16 @@ def test_public_inventory_and_svg_references():
         ids = [node.get("id") for node in svg.iter() if node.get("id")]
         assert len(ids) == len(set(ids))
         for node in svg.iter():
-            assert node.tag.split("}")[-1] not in {"script", "image", "foreignObject", "a"}
+            assert node.tag.split("}")[-1] not in {"script", "foreignObject", "a"}
             for name, value in node.attrib.items():
                 assert not name.split("}")[-1].startswith("on"), (filename, name)
                 if name.split("}")[-1] == "href":
-                    assert value.startswith("#") and value[1:] in ids, (filename, value)
+                    if filename == PROCESS and node.tag == f"{{{SVG_NS}}}image":
+                        return_type, encoded = value.split(",", 1)
+                        assert return_type == "data:image/webp;base64"
+                        data = base64.b64decode(encoded, validate=True)
+                        assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+                    else:
+                        assert value.startswith("#") and value[1:] in ids, (filename, value)
                 for target in re.findall(r"url\(\s*['\"]?([^)'\"\s]+)", value):
                     assert target.startswith("#") and target[1:] in ids, (filename, target)

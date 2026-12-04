@@ -1,4 +1,4 @@
-"""Static banner contract; actual resource selection is checked by Chromium."""
+"""Static software landscape contract for both language entry points."""
 import re
 from html.parser import HTMLParser
 
@@ -23,35 +23,22 @@ def compact(value):
     return re.sub(r'\s+', '', value)
 
 
-def assert_banner_contract(html):
+@pytest.mark.parametrize('name', ['software-studio.html', 'software-studio-en.html'])
+def test_software_hero_uses_the_shared_decorative_landscape(name):
+    html = read_text(name)
     css = re.search(r'<style>(.*?)</style>', html, re.S).group(1)
-    assert 'image-set(' not in css, 'picture must be the only banner selector'
-    assert 'url("banner.' not in css, 'CSS must not compete with the selected image'
-    overlays = re.findall(r'\.hero::before\s*\{([^{}]*)\}', css)
-    assert len(overlays) == 2
-    assert 'linear-gradient(90deg,rgba(7,17,31,.95)0%,rgba(7,17,31,.9)72%,rgba(7,17,31,.38)86%,rgba(7,17,31,.1)100%)' in compact(overlays[0])
-    assert 'linear-gradient(180deg,rgba(7,17,31,.9)0%,rgba(7,17,31,.78)48%,rgba(7,17,31,.7)100%)' in compact(overlays[1])
-    framing = re.findall(r'\.hero-banner img\s*\{([^{}]*)\}', css)
-    assert len(framing) == 2
-    assert 'object-fit:cover' in compact(framing[0])
-    assert 'object-position:rightcenter' in compact(framing[0])
-    assert 'object-position:72%center' in compact(framing[1])
     assert 'isolation:isolate' in compact(css)
-    assert '<picture class="hero-banner" aria-hidden="true">' in html
-    assert '<source srcset="banner.webp" type="image/webp">' in html
-    assert '<img id="heroBanner" src="banner.png" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">' in html
-    assert not Preloads(html).images, 'Native picture selection must have no competing preload'
-    assert 'banner.decode()' in html
-    assert 'source.remove()' in html
-    assert 'banner.src = "banner.png"' in html
-    assert 'banner.png?' not in html and 'banner.webp?' not in html
+    assert '<div class="liquid-scene" data-liquid-scene="software" aria-hidden="true"></div>' in html
+    assert 'href="mamourart-liquid.css"' in html
+    assert 'src="mamourart-liquid.js"' in html
+    assert 'heroBanner' not in html
+    assert not any(
+        'banner.' in image.get('href', '') for image in Preloads(html).images
+    )
+    assert 'srcset="mamourart-logo-180.webp"' in html
+    assert 'src="mamourart-logo-180.png"' in html
 
 
-@pytest.mark.parametrize('name', ['index.html', 'en.html'])
-def test_banner_source_fallback_and_framing_match_across_responsive_rules(name):
-    assert_banner_contract(read_text(name))
-
-
-def test_homepages_share_the_same_banner_styles():
-    rules = [re.findall(r'(?<![\w-])\.hero\s*\{([^{}]*)\}', read_text(name)) for name in ('index.html', 'en.html')]
+def test_software_pages_share_the_same_hero_styles():
+    rules = [re.findall(r'(?<![\w-])\.hero\s*\{([^{}]*)\}', read_text(name)) for name in ('software-studio.html', 'software-studio-en.html')]
     assert [compact(rule) for rule in rules[0]] == [compact(rule) for rule in rules[1]]

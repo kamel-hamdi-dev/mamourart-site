@@ -9,6 +9,9 @@ const ROOT = path.resolve(__dirname, '..');
 const PAGES = ['ai-agent-orchestrator.html', 'ai-agent-orchestrator-en.html'];
 const WIDTHS = [320,390,700,701,720,768,1000,1001,1024,1440];
 const language = name => name.includes('-en') ? 'en' : 'fr';
+const alternateLanguage = '.mam-nav-languages a:not([aria-current="page"])';
+const architectureLink = '.mam-nav-subnav a[href="#architecture"]';
+const screenshots = process.env.MAAO_ARTIFACTS;
 let mode = 'normal';
 const serverRequests = [], checks = [];
 const server = http.createServer(async (request, response) => {
@@ -35,7 +38,7 @@ const server = http.createServer(async (request, response) => {
       assert.notEqual(mutant, text, 'The caught-fetch mutation must really be applied');
       body = Buffer.from(mutant);
     }
-    if (mode === 'stale-annotation' && ['index.html','en.html'].includes(path.basename(file))) {
+    if (mode === 'stale-annotation' && ['software-studio.html','software-studio-en.html'].includes(path.basename(file))) {
       const text = body.toString();
       const mutant = text.replace(' data-i18n="orchestratorNetworkAnnotation"', '');
       assert.notEqual(mutant, text, 'The annotation mutation must really be applied');
@@ -113,7 +116,11 @@ async function assertNetworkLanguage(page, lang) {
         assert.equal(await page.locator('table tbody tr').count(),4);
         assert.equal(await page.locator('.metrics > *').count(),4);
         assert.ok(await page.locator('.table-wrap').evaluate(element => element.clientWidth >= element.closest('.dash-main').clientWidth-60));
-        assert.equal(await page.locator('.modes .dark').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(7, 17, 31)');
+        assert.match(
+          await page.locator('.modes .dark').evaluate(e=>getComputedStyle(e).backgroundImage),
+          /^linear-gradient\(/,
+          'Demo modes retain a smoked-glass panel over the dark background',
+        );
         assert.equal(await page.evaluate(()=>document.getAnimations().length),0,'Reduced motion');
         for (const decision of ['go','no-go','reset']) {
           await page.locator(`[data-decision="${decision}"]`).click();
@@ -121,7 +128,9 @@ async function assertNetworkLanguage(page, lang) {
         }
         assert.match(await page.locator('tbody tr').nth(2).textContent(),/À valider|Pending approval/);
         assert.match(await page.locator('tbody tr').nth(3).textContent(),/NO-GO/);
-        if ([390,1440].includes(width)) await page.screenshot({path:`/tmp/maao21-${name}-${width}.png`,fullPage:true});
+        if (screenshots && [390,1440].includes(width)) {
+          await page.screenshot({path:path.join(screenshots,`maao21-${name}-${width}.png`),fullPage:true});
+        }
         checks.push(name+' '+width+'px: internal geometry, exact decisions PASS');
       }
       await page.goto(origin+'/'+name);
@@ -134,18 +143,23 @@ async function assertNetworkLanguage(page, lang) {
       await page.locator('[data-decision="no-go"]').focus();
       await page.keyboard.press('Space');
       assertDecision(await page.locator('#demo-result').textContent(),language(name),'no-go');
-      await page.locator('.lang a').click();
+      await page.locator(alternateLanguage).click();
       assert.ok(page.url().endsWith('/'+PAGES.find(other=>other!==name)));
       await page.setViewportSize({width:390,height:900});
       await page.goto(origin+'/'+name);
-      await page.locator('.mobile-nav summary').focus();
+      const toggle = page.locator('.mam-nav-toggle');
+      await toggle.focus();
       await page.keyboard.press('Enter');
-      assert.equal(await page.locator('.mobile-nav').getAttribute('open'),'');
-      await page.locator('.mobile-nav-links a[href="#architecture"]').focus();
+      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      await page.locator('.mam-nav-links a').first().focus();
+      await page.keyboard.press('Escape');
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      assert.ok(await toggle.evaluate(node=>document.activeElement===node));
+      await page.locator(architectureLink).focus();
       await page.keyboard.press('Enter');
       assert.equal(new URL(page.url()).hash,'#architecture');
     }
-    for (const [home,expected] of [['index.html',PAGES[0]],['en.html',PAGES[1]],['index.html?lang=en',PAGES[0]],['en.html?lang=fr',PAGES[1]]]) {
+    for (const [home,expected] of [['software-studio.html',PAGES[0]],['software-studio-en.html',PAGES[1]],['software-studio.html?lang=en',PAGES[0]],['software-studio-en.html?lang=fr',PAGES[1]]]) {
       await page.goto(origin+'/'+home);
       assert.ok((await page.locator('[data-orchestrator-link]').getAttribute('href')).endsWith(expected));
       const initialLanguage=language(expected);
@@ -164,7 +178,9 @@ async function assertNetworkLanguage(page, lang) {
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Homepage overflow '+home+' '+width);
       }
       assert.equal(await page.locator('.orchestrator-card .orchestrator-art').count(),1);
-      if (!home.includes('?')) await page.locator('.orchestrator-card').screenshot({path:`/tmp/maao21-card-${home}.png`});
+      if (screenshots && !home.includes('?')) {
+        await page.locator('.orchestrator-card').screenshot({path:path.join(screenshots,`maao21-card-${home}.png`)});
+      }
       await page.locator('[data-orchestrator-link]').click();
       assert.ok(page.url().endsWith('/'+expected));
     }
@@ -173,13 +189,13 @@ async function assertNetworkLanguage(page, lang) {
     for (const name of PAGES) {
       const p=await nojs.newPage();await p.goto(origin+'/'+name);
       assert.equal(await p.locator('table tbody tr').count(),4);
-      await p.locator('.mobile-nav summary').click();
-      await p.locator('.mobile-nav-links a[href="#architecture"]').click();
+      assert.ok(await p.locator('.mam-nav-links').isVisible());
+      await p.locator(architectureLink).click();
       assert.equal(new URL(p.url()).hash,'#architecture');
       // Test the language link from a fresh document, independently of an
       // in-progress native smooth scroll caused by the preceding anchor.
       await p.goto(origin+'/'+name);
-      await p.locator('.lang a').click();
+      await p.locator(alternateLanguage).click();
       assert.ok(p.url().endsWith('/'+PAGES.find(other=>other!==name)));
       await p.close();
     }
@@ -234,11 +250,11 @@ async function assertNetworkLanguage(page, lang) {
       await c.close();
       checks.push('NEGATIVE '+name+': try/catch fetch correctly REJECTED despite a valid GO result');
     }
-    for (const home of ['index.html','en.html']) {
+    for (const home of ['software-studio.html','software-studio-en.html']) {
       mode='stale-annotation';
       const c=await monitoredContext({serviceWorkers:'block',reducedMotion:'reduce'}),p=await c.newPage();
       await p.goto(origin+'/'+home);
-      const initial=home==='index.html'?'fr':'en',opposite=initial==='fr'?'en':'fr';
+      const initial=home==='software-studio.html'?'fr':'en',opposite=initial==='fr'?'en':'fr';
       await assertNetworkLanguage(p,initial);
       await p.evaluate(lang=>setLanguage(lang),opposite);
       await assert.rejects(()=>assertNetworkLanguage(p,opposite),/Network annotation/);

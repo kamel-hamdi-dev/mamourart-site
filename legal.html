@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html data-liquid="calm" lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,15 +22,39 @@
     @media (max-width:500px){.head .wrap{align-items:flex-start}.brand img{width:58px}}
   </style>
   <noscript><style>article[hidden]{display:block!important}</style></noscript>
+  <link rel="stylesheet" href="mamourart-liquid.css">
+  <script src="mamourart-liquid.js" defer></script>
+  <link rel="stylesheet" href="mamourart-nav.css">
+  <script defer src="mamourart-nav.js"></script>
 </head>
 <body>
-<header class="head"><div class="wrap">
-  <a class="brand" href="index.html#contact"><img src="logo.png" alt="Mamourart"><span>Mamourart</span></a>
-  <div class="buttons" role="group" aria-label="Language / Langue">
-    <button id="legalFr" type="button" aria-pressed="true" onclick="setLegalLanguage('fr')">FR</button>
-    <button id="legalEn" type="button" aria-pressed="false" onclick="setLegalLanguage('en')">EN</button>
+<header class="mam-nav-header" data-mam-nav-localized>
+  <div class="mam-nav-wrap">
+    <a class="mam-nav-brand" href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html">
+      <picture>
+        <source srcset="mamourart-logo-180.webp" type="image/webp">
+        <img src="mamourart-logo-180.png" alt="Mamourart" width="180" height="180" decoding="async">
+      </picture>
+      <span aria-hidden="true">MAMOURART</span>
+    </a>
+    <button class="mam-nav-toggle" id="mam-nav-toggle" type="button" aria-controls="mam-nav-links" aria-expanded="false" aria-label="Menu" data-mam-label-fr="Menu" data-mam-label-en="Menu">
+      <span class="mam-nav-menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="mam-nav-links" id="mam-nav-links" aria-label="Navigation principale" data-mam-label-fr="Navigation principale" data-mam-label-en="Main navigation">
+      <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
+      <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
+      <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
+      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+    </nav>
+    <nav class="mam-nav-languages" aria-label="Langue" data-mam-label-fr="Langue" data-mam-label-en="Language">
+      <a id="legalFr" href="legal.html?lang=fr#legal-fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+      <a id="legalEn" href="legal.html?lang=en#legal-en" lang="en" hreflang="en" aria-label="English">EN</a>
+    </nav>
   </div>
-</div></header>
+</header>
 <main class="wrap">
   <article data-legal-lang="fr">
     <h1>Mentions légales et confidentialité</h1>
@@ -119,14 +143,28 @@
     <p><a href="index.html#contact">← Back to Mamourart</a></p>
   </article>
 </main>
-<footer class="foot"><div class="wrap">© 2026 Mamourart</div></footer>
+<footer class="mam-nav-footer">
+  <div class="mam-nav-wrap">
+    <p>© 2026 Mamourart</p>
+    <nav aria-label="Liens utiles" data-mam-label-fr="Liens utiles" data-mam-label-en="Useful links">
+      <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
+      <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
+      <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
+      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+      <a href="software-studio.html#services" data-mam-href-fr="software-studio.html#services" data-mam-href-en="software-studio-en.html#services"><span data-mam-text-fr="Services" data-mam-text-en="Services">Services</span></a>
+      <a href="software-studio.html#approach" data-mam-href-fr="software-studio.html#approach" data-mam-href-en="software-studio-en.html#approach"><span data-mam-text-fr="Approche" data-mam-text-en="Approach">Approche</span></a>
+      <a href="legal.html?lang=fr#legal-fr" data-mam-href-fr="legal.html?lang=fr#legal-fr" data-mam-href-en="legal.html?lang=en#legal-en"><span data-mam-text-fr="Mentions légales" data-mam-text-en="Legal notices">Mentions légales</span></a>
+      <a href="legal.html?lang=fr#privacy-fr" data-mam-href-fr="legal.html?lang=fr#privacy-fr" data-mam-href-en="legal.html?lang=en#privacy-en"><span data-mam-text-fr="Confidentialité" data-mam-text-en="Privacy">Confidentialité</span></a>
+    </nav>
+  </div>
+</footer>
 <script>
   function setLegalLanguage(lang){
     if(lang !== 'fr' && lang !== 'en') lang='fr';
     document.querySelectorAll('[data-legal-lang]').forEach(function(section){section.hidden=section.dataset.legalLang!==lang;});
-    document.getElementById('legalFr').setAttribute('aria-pressed', String(lang==='fr'));
-    document.getElementById('legalEn').setAttribute('aria-pressed', String(lang==='en'));
-    document.querySelectorAll('a[href^="index.html"],a[href^="en.html"]').forEach(a=>{a.href=(lang==='en'?'en.html':'index.html')+'#contact'});
     document.documentElement.lang=lang;
     document.title=lang==='fr'?'Mamourart — Mentions légales et confidentialité':'Mamourart — Legal notice and privacy';
     const section=window.location.hash;
@@ -142,9 +180,16 @@
       if(target) target.scrollIntoView();
     }
   }
+  for(const [id,locale] of [['legalFr','fr'],['legalEn','en']]){
+    document.getElementById(id).addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      setLegalLanguage(locale);
+    });
+  }
   (function(){
     const requested=new URLSearchParams(window.location.search).get('lang');
-    setLegalLanguage(requested==='en'?'en':'fr');
+    setLegalLanguage(requested || (/-en$/.test(location.hash) ? 'en' : 'fr'));
   })();
 </script>
 </body>

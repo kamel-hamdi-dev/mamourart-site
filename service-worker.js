@@ -2,20 +2,40 @@
 // Separate format variants so a failed replacement cannot delete an active cache.
 const PNG_BANNER = new URL(self.location.href).searchParams.get("banner") === "png";
 const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
-const CACHE_NAME = "mamourart-v14" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v20" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
+  "/mamourart-home.css", "/mamourart-home.js", "/software-studio.html", "/software-studio-en.html",
+  "/mamourart-liquid.css", "/mamourart-liquid.js", "/mamourart-nav.css", "/mamourart-nav.js",
   "/gps-ai-demo.html", "/fret-alerts-demo.html",
   "/ai-agent-orchestrator.html", "/ai-agent-orchestrator-en.html",
   "/3d-studio.html", "/3d-studio-en.html", "/3d-studio.css", "/3d-studio.js",
-  "/3d-studio-sculpture.svg", "/3d-studio-process.svg", "/3d-studio-lab.svg", "/3d-studio-icons.svg",
+  "/3d-studio-icons.svg", "/sapphire-process.svg",
   "/manifest.json",
   "/icon-192.png", "/icon-512.png", "/favicon.ico"
 ];
-FILES_TO_CACHE.push(PNG_BANNER ? "/banner.png" : "/banner.webp", PNG_LOGO ? "/logo.png" : "/logo.webp");
+function atPublicImagePath(stem, extension) {
+  return "/" + stem + "." + extension;
+}
+// The film streams directly from the server. Only its still is needed offline.
+FILES_TO_CACHE.push(
+  PNG_BANNER ? "/banner.png" : "/banner.webp",
+  PNG_LOGO ? "/logo.png" : "/logo.webp",
+  PNG_LOGO ? "/mamourart-logo-180.png" : "/mamourart-logo-180.webp",
+  ...[
+    "sapphire-liquid-glass", "sapphire-liquid-glass-portrait",
+    "mamourart-profil-accueil", "mamourart-profil-logiciel", "mamourart-profil-eau"
+  ].map(stem => atPublicImagePath(stem, PNG_BANNER || PNG_LOGO ? "png" : "webp"))
+);
 const PUBLIC_PATHS = new Set(FILES_TO_CACHE.concat([
   "/dashboard.webp", "/gps-ai-preview.webp", "/fret-alerts-preview.webp",
   "/logo.webp", "/logo.png", "/banner.webp", "/banner.png", "/dashboard.png", "/apple-touch-icon.png",
+  "/sapphire-liquid-glass.webp", "/sapphire-liquid-glass.png",
+  "/sapphire-liquid-glass-portrait.webp", "/sapphire-liquid-glass-portrait.png",
+  "/mamourart-profil-accueil.webp", "/mamourart-profil-accueil.png",
+  "/mamourart-profil-logiciel.webp", "/mamourart-profil-logiciel.png",
+  "/mamourart-profil-eau.webp", "/mamourart-profil-eau.png",
+  "/mamourart-logo-180.webp", "/mamourart-logo-180.png",
   "/favicon-16x16.png", "/favicon-32x32.png", "/favicon-48x48.png", "/favicon-192.png"
 ]));
 function isPublicUrl(url) {
@@ -212,7 +232,7 @@ self.addEventListener("fetch", event => {
       const cached = cache ? await cache.match(key).catch(() => undefined) : undefined;
       if (cached) return cached;
       if (request.mode === "navigate") {
-        const english = ["/en.html", "/ai-agent-orchestrator-en.html", "/3d-studio-en.html"].includes(url.pathname) || url.searchParams.get("lang") === "en";
+        const english = ["/en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html", "/3d-studio-en.html"].includes(url.pathname) || url.searchParams.get("lang") === "en";
         return new Response(english
           ? '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Offline — Mamourart</title><h1>This page is unavailable offline</h1><p>Reconnect and try again.</p><a href="/en.html">Home</a></html>'
           : '<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Hors ligne — Mamourart</title><h1>Cette page est indisponible hors ligne</h1><p>Reconnectez-vous puis réessayez.</p><a href="/">Accueil</a></html>',

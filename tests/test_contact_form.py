@@ -4,7 +4,7 @@ from tests.checks import ROOT, read_text
 
 
 def test_contact_form_is_bilingual_and_safe_by_default():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     assert 'action="contact-submit.php"' in html
     assert 'method="post"' in html
     for key in ("name", "company", "email", "service", "details", "privacy_ack", "website"):
@@ -28,7 +28,7 @@ def test_contact_form_is_bilingual_and_safe_by_default():
 
 
 def test_browser_limits_match_documented_utf16_server_limits():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     assert 'name="name" autocomplete="name" minlength="2" maxlength="120"' in html
     assert 'minlength="20" maxlength="3500"' in html
     php = read_text("contact-submit.php")

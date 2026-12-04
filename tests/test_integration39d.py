@@ -47,7 +47,7 @@ def assert_secure_form(html, lang):
     assert 'data-i18n="quoteFallback"' in html
 
 def test_both_forms_keep_security_semantics():
-    for name, lang in [('index.html','fr'), ('en.html','en')]: assert_secure_form(read_text(name), lang)
+    for name, lang in [('software-studio.html','fr'), ('software-studio-en.html','en')]: assert_secure_form(read_text(name), lang)
 
 @pytest.mark.parametrize('old,new', [
     ('minlength="2"','minlength="1"'), ('maxlength="120"','maxlength="121"'),
@@ -56,4 +56,4 @@ def test_both_forms_keep_security_semantics():
     ('value="transport"','value="untrusted"'), ('method="post"','method="get"'),
 ])
 def test_semantic_contract_detects_security_regression(old, new):
-    with pytest.raises(AssertionError): assert_secure_form(read_text('index.html').replace(old,new), 'fr')
+    with pytest.raises(AssertionError): assert_secure_form(read_text('software-studio.html').replace(old,new), 'fr')

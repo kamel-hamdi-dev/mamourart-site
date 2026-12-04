@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html data-liquid="project" lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,14 +19,42 @@
     @media(max-width:390px){.filters{grid-template-columns:1fr}.back{display:none}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
+  <link rel="stylesheet" href="mamourart-liquid.css">
+  <script src="mamourart-liquid.js" defer></script>
+  <link rel="stylesheet" href="mamourart-nav.css">
+  <script defer src="mamourart-nav.js"></script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="#" aria-label="Mamourart"><span class="mark">M</span><span>Mamourart <b>Fret Alerts</b></span></a>
-    <div class="right"><a class="back" href="#features" data-t="discover">↓ Découvrir le concept</a><div class="languages" role="group" aria-label="Language / Langue"><button type="button" id="fr" aria-pressed="true">FR</button><button type="button" id="en" aria-pressed="false">EN</button></div></div>
-  </header>
+  <header class="mam-nav-header" data-mam-nav-localized>
+  <div class="mam-nav-wrap">
+    <a class="mam-nav-brand" href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html">
+      <picture>
+        <source srcset="mamourart-logo-180.webp" type="image/webp">
+        <img src="mamourart-logo-180.png" alt="Mamourart" width="180" height="180" decoding="async">
+      </picture>
+      <span aria-hidden="true">MAMOURART</span>
+    </a>
+    <button class="mam-nav-toggle" id="mam-nav-toggle" type="button" aria-controls="mam-nav-links" aria-expanded="false" aria-label="Menu" data-mam-label-fr="Menu" data-mam-label-en="Menu">
+      <span class="mam-nav-menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="mam-nav-links" id="mam-nav-links" aria-label="Navigation principale" data-mam-label-fr="Navigation principale" data-mam-label-en="Main navigation">
+      <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
+      <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
+      <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
+      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+    </nav>
+    <nav class="mam-nav-languages" aria-label="Langue" data-mam-label-fr="Langue" data-mam-label-en="Language">
+      <a id="fr" href="fret-alerts-demo.html?lang=fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+      <a id="en" href="fret-alerts-demo.html?lang=en" lang="en" hreflang="en" aria-label="English">EN</a>
+    </nav>
+  </div>
+</header>
   <main class="wrap">
     <section class="hero" aria-labelledby="hero-title">
+      <a class="mam-back-home" href="#features" data-t="discover">↓ Découvrir le concept</a>
       <p class="eyebrow" data-t="eyebrow">Concept logiciel B2B · Transport routier</p>
       <h1 id="hero-title" data-t="hero">Le bon fret, au bon moment. <span class="accent">Sans chercher pendant des heures.</span></h1>
       <p class="lead" data-t="lead">Un assistant de veille pour les sociétés de transport : il filtre les opportunités selon vos trajets et vos véhicules, puis prépare des alertes pertinentes.</p>
@@ -77,7 +105,25 @@
       <article class="feature"><span class="glyph">◈</span><h3 data-t="feat3Title">Alertes par abonnement</h3><p data-t="feat3">Prévenir les transporteurs des opportunités à examiner, sans négocier ni organiser les transports.</p></article>
     </div></section>
   </main>
-  <footer class="footer wrap"><span data-t="footer">© Mamourart · Fret Alerts — concept en préparation, non commercialisé.</span><a href="#demo" data-t="backTop">↑ Retour à la démonstration</a></footer>
+  <footer class="mam-nav-footer">
+  <div class="mam-nav-wrap">
+    <p>© 2026 Mamourart</p>
+    <nav aria-label="Liens utiles" data-mam-label-fr="Liens utiles" data-mam-label-en="Useful links">
+      <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
+      <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
+      <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
+      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+      <a href="software-studio.html#services" data-mam-href-fr="software-studio.html#services" data-mam-href-en="software-studio-en.html#services"><span data-mam-text-fr="Services" data-mam-text-en="Services">Services</span></a>
+      <a href="software-studio.html#approach" data-mam-href-fr="software-studio.html#approach" data-mam-href-en="software-studio-en.html#approach"><span data-mam-text-fr="Approche" data-mam-text-en="Approach">Approche</span></a>
+      <a href="legal.html?lang=fr#legal-fr" data-mam-href-fr="legal.html?lang=fr#legal-fr" data-mam-href-en="legal.html?lang=en#legal-en"><span data-mam-text-fr="Mentions légales" data-mam-text-en="Legal notices">Mentions légales</span></a>
+      <a href="legal.html?lang=fr#privacy-fr" data-mam-href-fr="legal.html?lang=fr#privacy-fr" data-mam-href-en="legal.html?lang=en#privacy-en"><span data-mam-text-fr="Confidentialité" data-mam-text-en="Privacy">Confidentialité</span></a>
+    </nav>
+    <p class="mam-nav-footer-note"><span data-t="footer">Fret Alerts — concept en préparation, non commercialisé.</span> <a href="#demo" data-t="backTop">↑ Retour à la démonstration</a></p>
+  </div>
+</footer>
   <script>
   'use strict';
   // Data below is fully invented for UI demonstration, not sourced from any freight exchange.
@@ -92,7 +138,7 @@
     {id:8,from:'Lyon',to:'Paris',type:'refrigerated',km:465,price:890,date:'2026-10-23',score:90}
   ];
   const cityNames=[...new Set(routes.flatMap(r=>[r.from,r.to]))].sort((a,b)=>a.localeCompare(b));
-  const d={fr:{eyebrow:'Concept logiciel B2B · Transport routier',hero:'Le bon fret, au bon moment. <span class="accent">Sans chercher pendant des heures.</span>',lead:'Un assistant de veille pour les sociétés de transport : il filtre les opportunités selon vos trajets et vos véhicules, puis prépare des alertes pertinentes.',sim:'Prototype interactif · 100 % fictif',service:"Service d'information uniquement",discover:'↓ Découvrir le concept',metric1:'Offres simulées',metric1sub:'Base de démonstration',metric2:'Types de véhicules',metric2sub:'Profils fictifs',metric3:'Zones couvertes',metric3sub:"Villes d'exemple",metric4:'Contrats négociés',metric4sub:'Aucune intermédiation',deskTitle:'Tableau de veille des opportunités',deskSub:'Filtrez les offres fictives et simulez une alerte personnalisée.',sample:'● MODE DÉMONSTRATION',filterTitle:'Vos critères de recherche',origin:'Ville de départ',destination:"Ville d'arrivée",vehicle:'Type de véhicule',minRate:'Tarif minimum (€/km)',reset:'Réinitialiser',panelIntro:'Choisissez une offre pour découvrir les critères analysés par Mamourart.',selectedHeading:'Offre sélectionnée',kind:'Véhicule requis',distance:'Distance indicative',price:'Prix proposé fictif',rate:'Prix indicatif/km',decision:'La décision commerciale reste entièrement entre les entreprises.',notify:'Simuler une notification pour cette offre',notifyNote:"Aucun e-mail, SMS ou message n'est envoyé.",alertTitle:'Créer une alerte de veille',alertBody:"Conservez les critères actuels dans cette simulation pour visualiser une future alerte d'abonnement.",alertButton:'Créer une alerte fictive',alertNote:'Aucun compte, paiement ni abonnement réel.',legal:"Maquette de présentation : les annonces, distances, montants et correspondances sont inventés. Mamourart ne met pas en relation des parties et n'organise aucun transport dans cette démonstration.",howTitle:'Comment fonctionnerait le service ?',feat1Title:'Veille autorisée',feat1:'Consulter des annonces uniquement depuis des partenaires et sources autorisés à cette fin.',feat2Title:'Filtrage intelligent',feat2:'Comparer les trajets, types de véhicules et montants, avec des scores uniquement indicatifs.',feat3Title:'Alertes par abonnement',feat3:'Prévenir les transporteurs des opportunités à examiner, sans négocier ni organiser les transports.',footer:'© Mamourart · Fret Alerts — concept en préparation, non commercialisé.',backTop:'↑ Retour à la démonstration',all:'Toutes les villes',allTypes:'Tous les véhicules',tautliner:'Semi-remorque bâchée',van:'Utilitaire',refrigerated:'Frigorifique',flatbed:'Plateau',matching:'correspondance simulée',results:'offre(s) fictive(s)',empty:'Aucune offre fictive ne correspond aux filtres.',date:'Chargement fictif',demoNotice:'Notification fictive préparée pour',created:'Alerte fictive créée avec les filtres actuels. Aucun envoi programmé.',none:'Choisissez une offre',rateShort:'€/km'},en:{eyebrow:'B2B software concept · Road freight',hero:'The right load, at the right time. <span class="accent">Without hours of searching.</span>',lead:'A freight monitoring assistant for transport companies: filters opportunities by routes and vehicles, then prepares relevant alerts.',sim:'Interactive prototype · 100% fictional',service:'Information service only',discover:'↓ Explore the concept',metric1:'Simulated listings',metric1sub:'Sample data only',metric2:'Vehicle categories',metric2sub:'Fictional profiles',metric3:'Sample regions',metric3sub:'Example cities',metric4:'Contracts negotiated',metric4sub:'No brokerage',deskTitle:'Freight opportunity dashboard',deskSub:'Filter fictional listings and simulate a custom alert.',sample:'● DEMO MODE',filterTitle:'Your search criteria',origin:'Departure city',destination:'Destination city',vehicle:'Vehicle category',minRate:'Minimum rate (€/km)',reset:'Reset filters',panelIntro:'Select a sample listing to see the criteria Mamourart could analyse.',selectedHeading:'Selected listing',kind:'Required vehicle',distance:'Illustrative distance',price:'Fictional asking price',rate:'Illustrative price/km',decision:'Commercial decisions remain entirely with the companies.',notify:'Simulate notification for this listing',notifyNote:'No email, SMS or message is sent.',alertTitle:'Create a freight watch alert',alertBody:'Use the current filters to preview a future subscription alert.',alertButton:'Create a fictional alert',alertNote:'No account, payment or real subscription.',legal:'Presentation mock-up: listings, distances, prices and matches are invented. Mamourart neither connects parties nor arranges any transport in this demonstration.',howTitle:'How could the service work?',feat1Title:'Authorised monitoring',feat1:'Read listings only from partners and data sources that explicitly allow this use.',feat2Title:'Smart filtering',feat2:'Compare routes, vehicle types and prices using illustrative scores only.',feat3Title:'Subscription alerts',feat3:'Notify carriers of opportunities to assess, without negotiating or arranging transport.',footer:'© Mamourart · Fret Alerts — concept under development, not on sale.',backTop:'↑ Back to the demo',all:'All cities',allTypes:'All vehicles',tautliner:'Curtainsider',van:'Light commercial van',refrigerated:'Refrigerated',flatbed:'Flatbed',matching:'simulated match',results:'fictional listing(s)',empty:'No fictional listings match these filters.',date:'Fictional loading',demoNotice:'Fictional notification prepared for',created:'Fictional alert created with your current filters. No delivery scheduled.',none:'Select a listing',rateShort:'€/km'}};
+  const d={fr:{eyebrow:'Concept logiciel B2B · Transport routier',hero:'Le bon fret, au bon moment. <span class="accent">Sans chercher pendant des heures.</span>',lead:'Un assistant de veille pour les sociétés de transport : il filtre les opportunités selon vos trajets et vos véhicules, puis prépare des alertes pertinentes.',sim:'Prototype interactif · 100 % fictif',service:"Service d'information uniquement",discover:'↓ Découvrir le concept',metric1:'Offres simulées',metric1sub:'Base de démonstration',metric2:'Types de véhicules',metric2sub:'Profils fictifs',metric3:'Zones couvertes',metric3sub:"Villes d'exemple",metric4:'Contrats négociés',metric4sub:'Aucune intermédiation',deskTitle:'Tableau de veille des opportunités',deskSub:'Filtrez les offres fictives et simulez une alerte personnalisée.',sample:'● MODE DÉMONSTRATION',filterTitle:'Vos critères de recherche',origin:'Ville de départ',destination:"Ville d'arrivée",vehicle:'Type de véhicule',minRate:'Tarif minimum (€/km)',reset:'Réinitialiser',panelIntro:'Choisissez une offre pour découvrir les critères analysés par Mamourart.',selectedHeading:'Offre sélectionnée',kind:'Véhicule requis',distance:'Distance indicative',price:'Prix proposé fictif',rate:'Prix indicatif/km',decision:'La décision commerciale reste entièrement entre les entreprises.',notify:'Simuler une notification pour cette offre',notifyNote:"Aucun e-mail, SMS ou message n'est envoyé.",alertTitle:'Créer une alerte de veille',alertBody:"Conservez les critères actuels dans cette simulation pour visualiser une future alerte d'abonnement.",alertButton:'Créer une alerte fictive',alertNote:'Aucun compte, paiement ni abonnement réel.',legal:"Maquette de présentation : les annonces, distances, montants et correspondances sont inventés. Mamourart ne met pas en relation des parties et n'organise aucun transport dans cette démonstration.",howTitle:'Comment fonctionnerait le service ?',feat1Title:'Veille autorisée',feat1:'Consulter des annonces uniquement depuis des partenaires et sources autorisés à cette fin.',feat2Title:'Filtrage intelligent',feat2:'Comparer les trajets, types de véhicules et montants, avec des scores uniquement indicatifs.',feat3Title:'Alertes par abonnement',feat3:'Prévenir les transporteurs des opportunités à examiner, sans négocier ni organiser les transports.',footer:'Fret Alerts — concept en préparation, non commercialisé.',backTop:'↑ Retour à la démonstration',all:'Toutes les villes',allTypes:'Tous les véhicules',tautliner:'Semi-remorque bâchée',van:'Utilitaire',refrigerated:'Frigorifique',flatbed:'Plateau',matching:'correspondance simulée',results:'offre(s) fictive(s)',empty:'Aucune offre fictive ne correspond aux filtres.',date:'Chargement fictif',demoNotice:'Notification fictive préparée pour',created:'Alerte fictive créée avec les filtres actuels. Aucun envoi programmé.',none:'Choisissez une offre',rateShort:'€/km'},en:{eyebrow:'B2B software concept · Road freight',hero:'The right load, at the right time. <span class="accent">Without hours of searching.</span>',lead:'A freight monitoring assistant for transport companies: filters opportunities by routes and vehicles, then prepares relevant alerts.',sim:'Interactive prototype · 100% fictional',service:'Information service only',discover:'↓ Explore the concept',metric1:'Simulated listings',metric1sub:'Sample data only',metric2:'Vehicle categories',metric2sub:'Fictional profiles',metric3:'Sample regions',metric3sub:'Example cities',metric4:'Contracts negotiated',metric4sub:'No brokerage',deskTitle:'Freight opportunity dashboard',deskSub:'Filter fictional listings and simulate a custom alert.',sample:'● DEMO MODE',filterTitle:'Your search criteria',origin:'Departure city',destination:'Destination city',vehicle:'Vehicle category',minRate:'Minimum rate (€/km)',reset:'Reset filters',panelIntro:'Select a sample listing to see the criteria Mamourart could analyse.',selectedHeading:'Selected listing',kind:'Required vehicle',distance:'Illustrative distance',price:'Fictional asking price',rate:'Illustrative price/km',decision:'Commercial decisions remain entirely with the companies.',notify:'Simulate notification for this listing',notifyNote:'No email, SMS or message is sent.',alertTitle:'Create a freight watch alert',alertBody:'Use the current filters to preview a future subscription alert.',alertButton:'Create a fictional alert',alertNote:'No account, payment or real subscription.',legal:'Presentation mock-up: listings, distances, prices and matches are invented. Mamourart neither connects parties nor arranges any transport in this demonstration.',howTitle:'How could the service work?',feat1Title:'Authorised monitoring',feat1:'Read listings only from partners and data sources that explicitly allow this use.',feat2Title:'Smart filtering',feat2:'Compare routes, vehicle types and prices using illustrative scores only.',feat3Title:'Subscription alerts',feat3:'Notify carriers of opportunities to assess, without negotiating or arranging transport.',footer:'Fret Alerts — concept under development, not on sale.',backTop:'↑ Back to the demo',all:'All cities',allTypes:'All vehicles',tautliner:'Curtainsider',van:'Light commercial van',refrigerated:'Refrigerated',flatbed:'Flatbed',matching:'simulated match',results:'fictional listing(s)',empty:'No fictional listings match these filters.',date:'Fictional loading',demoNotice:'Fictional notification prepared for',created:'Fictional alert created with your current filters. No delivery scheduled.',none:'Select a listing',rateShort:'€/km'}};
   let lang='fr',selected=1;
   const el=id=>document.getElementById(id);
   const currency=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
@@ -117,10 +163,19 @@
     for(const r of arr){const b=document.createElement('button');b.type='button';b.className='offer'+(r.id===selected?' active':'');b.setAttribute('aria-pressed',String(r.id===selected));b.innerHTML=`<div class="offer-head"><span class="route">${escapeHTML(r.from)} <span>→</span> ${escapeHTML(r.to)}</span><span class="match">${r.score}%</span></div><div class="offer-sub">${escapeHTML(translatedVehicle(r.type))} · ${r.km} km · ${escapeHTML(d[lang].matching)}</div><div class="offer-footer"><span class="offer-price">${currency.format(r.price)} <small>${(r.price/r.km).toFixed(2).replace('.',',')} €/km</small></span><span class="offer-date">${escapeHTML(d[lang].date)} ${r.date.slice(8)}/${r.date.slice(5,7)}</span></div>`;b.addEventListener('click',()=>{selected=r.id;showOffers()});container.append(b)}
     showSelected();
   }
-  function setLanguage(next){document.querySelectorAll('a[href^="index.html"],a[href^="en.html"]').forEach(a=>{a.href=(next==='en'?'en.html':'index.html')+'#projects'});lang=next;document.documentElement.lang=next;for(const node of document.querySelectorAll('[data-t]')){const key=node.dataset.t;node.innerHTML=d[lang][key]||''}el('fr').setAttribute('aria-pressed',String(next==='fr'));el('en').setAttribute('aria-pressed',String(next==='en'));buildOptions();showOffers();el('toast').classList.remove('show')}
+  function setLanguage(next){lang=next;document.documentElement.lang=next;for(const node of document.querySelectorAll('[data-t]')){const key=node.dataset.t;node.innerHTML=d[lang][key]||''}buildOptions();showOffers();el('toast').classList.remove('show')}
   for(const id of ['origin','destination','vehicle','minRate'])el(id).addEventListener('change',()=>{showOffers();el('toast').classList.remove('show')});
   el('reset').addEventListener('click',()=>{for(const id of ['origin','destination','vehicle','minRate'])el(id).selectedIndex=0;showOffers();el('toast').classList.remove('show')});
-  el('fr').addEventListener('click',()=>setLanguage('fr'));el('en').addEventListener('click',()=>setLanguage('en'));
+  for(const locale of ['fr','en']){
+    document.getElementById(locale).addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      const url=new URL(location.href);
+      url.searchParams.set('lang',locale);
+      history.replaceState(null,'',url);
+      setLanguage(locale);
+    });
+  }
   function toast(s){el('toast').textContent=s;el('toast').classList.add('show')}
   el('notify').addEventListener('click',()=>{const r=routes.find(x=>x.id===selected);if(r)toast(`${d[lang].demoNotice} ${r.from} → ${r.to}.`)});
   el('createAlert').addEventListener('click',()=>toast(d[lang].created));

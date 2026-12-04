@@ -1,12 +1,12 @@
 {
   "name": "Mamourart",
   "short_name": "Mamourart",
-  "description": "Logiciels sur mesure, applications et automatisation pour les entreprises.",
+  "description": "Les univers logiciel et 3D de Mamourart et leur laboratoire d’innovation.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
+  "background_color": "#080c13",
+  "theme_color": "#080c13",
   "icons": [
     {
       "src": "/icon-192.png",

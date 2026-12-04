@@ -13,7 +13,7 @@ PUBLISHED_LINKS = {
 
 
 def page():
-    return parse_page(read_text("index.html"))
+    return parse_page(read_text("software-studio.html"))
 
 
 def test_section_links_point_at_existing_ids():

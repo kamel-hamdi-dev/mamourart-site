@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-liquid="concept" lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mamourart AI Agent Orchestrator — In design</title>
@@ -33,11 +33,47 @@ body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}.hero
 
 .top{position:relative;z-index:10}.skip{z-index:30}.mobile-nav{display:none}.mobile-nav summary{cursor:pointer;list-style:none;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}.mobile-nav summary::-webkit-details-marker{display:none}.mobile-nav-links{position:absolute;right:0;top:100%;width:240px;padding:12px;border:1px solid #28415b;border-radius:8px;background:#0d1c2e;z-index:5;display:flex;flex-direction:column}.mobile-nav-links a{padding:10px 12px;text-decoration:none}.mobile-nav[open] summary{background:#142c46;border-radius:6px}@media(max-width:700px){.top .nav{display:none}.mobile-nav{display:block;position:relative}.top .wrap{flex-wrap:nowrap;gap:10px}.top .lang{margin-left:auto;align-items:center}.top .lang a{min-height:44px;display:flex;align-items:center}.top .wrap{min-height:80px;padding:12px 0}}
 </style>
+  <link rel="stylesheet" href="mamourart-liquid.css">
+  <script src="mamourart-liquid.js" defer></script>
+  <link rel="stylesheet" href="mamourart-nav.css">
+  <script defer src="mamourart-nav.js"></script>
 </head>
 <body>
 <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icon-brain" viewBox="0 0 24 24"><path d="M12 4v16m0-14C8 1 4 5 5 9c-4 2-2 8 1 8 0 4 5 5 6 2m0-13c4-5 8-1 7 3 4 2 2 8-1 8 0 4-5 5-6 2M5 9l3 1m11-1-3 1M6 17l3-2m9 2-3-2"/></symbol><symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></symbol><symbol id="icon-audit" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5m-9-9 3 3 7-7"/></symbol><symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol><symbol id="icon-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13-1 5.5 5.5 0 0 1 0 11Z"/></symbol><symbol id="icon-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 7v10M18 7c0 6-12 4-12 10"/></symbol><symbol id="icon-list" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m3 2h10M3 14l2 2 3-4m3 2h10M3 21h18"/></symbol><symbol id="icon-logs" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8m-8 4h5"/></symbol><symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-3-3 3-3m-6 0 3-3"/></symbol><symbol id="icon-parallel" viewBox="0 0 24 24"><path d="M5 3v5l7 4 7-4V3M5 21v-5l7-4 7 4v5M12 3v18"/></symbol><symbol id="icon-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h9v9M6 9v9h9"/></symbol><symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></symbol></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top dark"><div class="wrap"><a class="brand" href="en.html#projects">mamourart <small>/ PORTFOLIO</small></a><nav class="nav" aria-label="Main navigation"><a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#simulation">Simulation</a><a href="#contact">Contact</a></nav><div class="lang"><span aria-current="page">EN</span><span>/</span><a href="ai-agent-orchestrator.html" lang="fr" hreflang="fr" aria-label="Lire cette page en français">FR</a></div><details class="mobile-nav"><summary aria-label="Open navigation"><svg class="local-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav class="mobile-nav-links" aria-label="Main navigation"><a href="#concept">Concept</a><a href="#architecture">Architecture</a><a href="#simulation">Simulation</a><a href="#contact">Contact</a></nav></details></div></header>
+<header class="mam-nav-header">
+  <div class="mam-nav-wrap">
+    <a class="mam-nav-brand" href="en.html">
+      <picture>
+        <source srcset="mamourart-logo-180.webp" type="image/webp">
+        <img src="mamourart-logo-180.png" alt="Mamourart" width="180" height="180" decoding="async">
+      </picture>
+      <span aria-hidden="true">MAMOURART</span>
+    </a>
+    <button class="mam-nav-toggle" id="mam-nav-toggle" type="button" aria-controls="mam-nav-links" aria-expanded="false" aria-label="Menu">
+      <span class="mam-nav-menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="mam-nav-links" id="mam-nav-links" aria-label="Main navigation">
+      <a href="en.html"><span>Home</span></a>
+      <a href="software-studio-en.html"><span>Software Studio</span></a>
+      <a href="3d-studio-en.html"><span>3D Studio</span></a>
+      <a href="software-studio-en.html#projects"><span>Projects</span></a>
+      <a href="en.html#innovation"><span>Innovation Lab</span></a>
+      <a href="software-studio-en.html#about"><span>About</span></a>
+      <a href="software-studio-en.html#contact"><span>Contact</span></a>
+    </nav>
+    <nav class="mam-nav-languages" aria-label="Language">
+      <a id="mam-nav-fr" href="ai-agent-orchestrator.html" lang="fr" hreflang="fr" aria-label="Français">FR</a>
+      <a id="mam-nav-en" href="ai-agent-orchestrator-en.html" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
+    </nav>
+  </div>
+</header>
+<nav class="mam-nav-subnav" aria-label="Project sections">
+  <a href="#concept">Concept</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#simulation">Simulation</a>
+  <a href="#contact">Contact</a>
+</nav>
 <main id="main">
 <div class="dark"><div class="wrap hero-body"><div class="breadcrumb"><a class="portfolio-back" href="en.html#projects">← Back to portfolio</a><br><a href="en.html#projects">Portfolio</a> / AI Agent Orchestrator</div><div class="hero-grid"><div><p><span class="status">In design</span> <small>CONCEPT R&amp;D</small></p><h1>Mamourart AI Agent Orchestrator</h1><p class="tagline">Multiple agents. One direction.<br>People stay in control.</p><p class="hero-copy">A proposed multi-agent AI orchestration platform for development and automation. A concept for coordinating tasks, verifying outputs and submitting every sensitive operation for human approval.</p><div class="actions"><a class="button" href="#architecture">Explore the architecture ↓</a><a class="button secondary" href="#contact">Discuss the concept →</a></div></div><figure class="topology"><p class="label">MAMOURART / ORCHESTRATOR · CONCEPT 01</p><div class="network"><svg class="network-lines" viewBox="0 0 560 410" preserveAspectRatio="none" aria-hidden="true"><ellipse class="orbit" cx="280" cy="205" rx="175" ry="160"/><path d="M280 96v69M81 165v-37h398v37M81 229v46h398v-46M280 229v78"/></svg><div class="node center"><strong><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-brain"></use></svg><span>AI supervisor</span></strong><small>ORCHESTRATION</small></div><div class="node "><strong><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-code"></use></svg><span>Code agent</span></strong><small>CLOUD / A</small></div><div class="node "><strong><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-audit"></use></svg><span>Audit agent</span></strong><small>CLOUD / B</small></div><div class="node "><strong><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-monitor"></use></svg><span>Windows</span></strong><small>LOCAL / C</small></div><div class="node center"><strong><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-shield"></use></svg><span>Approval</span></strong><small>HUMAN</small></div><p class="network-annotation">CONCEPT TOPOLOGY · HUMAN OVERSIGHT</p></div><figcaption>Proposed architecture. The supervisor would coordinate agents; sensitive decisions would remain with people.</figcaption></figure></div></div><div class="principles"><div class="wrap"><span>Multi-agent coordination</span><span>Cloud + Windows</span><span>Mandatory human approval</span></div></div></div>
 <section id="concept" class="section"><div class="wrap"><p class="label">01 — Intent</p><h2>Orchestrate complexity. Stay in control.</h2><div class="grid two"><article class="card"><p class="label">The problem</p><h3>Powerful tools.<br>Scattered effort.</h3><p class="muted">Moving from code to tests, scripts to reports: each tool adds coordination work. Without shared supervision, dependencies, errors and decisions become hard to track.</p></article><article class="card blue-card"><p class="label">The proposed solution</p><h3>One shared framework.<br>Clear responsibilities.</h3><p class="muted">An AI supervisor would break down missions and coordinate specialist agents. Outputs would be tested, documented and reviewed by a person before any sensitive operation.</p></article></div><p class="note">In design: this presentation describes a vision, not developed or marketed software. No integration is claimed as implemented.</p></div></section>
@@ -47,7 +83,25 @@ body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}.hero
 <section id="governance" class="section"><div class="wrap"><p class="label">05 — Governance and security</p><div class="grid two"><div><h2>People have the final say.</h2><p class="intro">Before a publication, merge, restricted access or local script, a person would review the exact action, its scope, tests and risks.</p><p class="note">No response ≠ approval. No timeout implies GO. A scope change would require a new review.</p></div><div><ol class="governance-steps"><li>Prepare: documented proposal and scope.</li><li>Verify: reviewable tests, audit and report.</li><li>Decide: mandatory human approval.</li></ol><div class="grid two decision"><article class="card green"><strong>GO</strong><h3>Authorise the reviewed scope</h3><p>The decision and execution would be logged.</p></article><article class="card red"><strong>NO-GO</strong><h3>Block and correct</h3><p>No execution. A new proposal and a new human review.</p></article></div></div></div></div></section>
 <section class="section band"><div class="wrap"><p class="label">06 — Benefits and use cases</p><h2>A useful ambition. Concrete use cases.</h2><p class="intro">Intended benefits to test during prototyping: less manual coordination, better prepared reviews and explicit control. These scenarios are not existing deployments.</p><div class="grid three benefits"><article><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-workflow"></use></svg><h3>Less manual coordination</h3><p>Centralise task assignment and dependency tracking.</p></article><article><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-list"></use></svg><h3>Better prepared reviews</h3><p>Bring tests, reports and diffs together to inform human decisions.</p></article><article><svg class="local-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#icon-shield"></use></svg><h3>Control that stays explicit</h3><p>Bounded permissions and a history to understand each operation.</p></article></div><div class="cases"><article><h3>Software development</h3><p>Divide code and tests, then submit a merge proposal.</p></article><article><h3>Local automation</h3><p>Consider Windows scripts after explicit approval of the resources.</p></article><article><h3>Audit and documentation</h3><p>Consolidate findings and prepare a report for human review.</p></article></div></div></section>
 <section id="contact" class="section dark"><div class="wrap"><p><span class="status">In design · Open to discussion</span></p><p class="label">Clients · Partners · Investors</p><h2>Let’s shape the next chapter together.</h2><p class="intro muted">A business need, technical expertise or a partnership idea? Let’s discuss use cases, security and the next design steps.</p><a class="button" href="en.html#contact">Contact Mamourart →</a></div></section>
-</main><footer class="dark"><div class="wrap"><span>© 2026 Mamourart · R&D concept in design. Simulated data.</span><a href="en.html#projects">Back to portfolio</a><a href="legal.html?lang=en#legal-en">Legal notices</a><a href="ai-agent-orchestrator.html" hreflang="fr">Version française</a></div></footer>
+</main><footer class="mam-nav-footer">
+  <div class="mam-nav-wrap">
+    <p>© 2026 Mamourart</p>
+    <nav aria-label="Useful links">
+      <a href="en.html"><span>Home</span></a>
+      <a href="software-studio-en.html"><span>Software Studio</span></a>
+      <a href="3d-studio-en.html"><span>3D Studio</span></a>
+      <a href="software-studio-en.html#projects"><span>Projects</span></a>
+      <a href="en.html#innovation"><span>Innovation Lab</span></a>
+      <a href="software-studio-en.html#about"><span>About</span></a>
+      <a href="software-studio-en.html#contact"><span>Contact</span></a>
+      <a href="software-studio-en.html#services"><span>Services</span></a>
+      <a href="software-studio-en.html#approach"><span>Approach</span></a>
+      <a href="legal.html?lang=en#legal-en"><span>Legal notices</span></a>
+      <a href="legal.html?lang=en#privacy-en"><span>Privacy</span></a>
+    </nav>
+    <p class="mam-nav-footer-note">R&amp;D concept in design. Simulated data. <a href="software-studio-en.html#projects"><span>Back to portfolio</span></a></p>
+  </div>
+</footer>
 <script>
 'use strict';
 const messages = {"go": "Fictional GO recorded for M-03 only. No real merge or execution.", "no-go": "Fictional NO-GO recorded for M-03. Proposal blocked; correction and a new review required. No real action.", "reset": "No simulated decision. No real action."};

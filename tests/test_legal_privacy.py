@@ -19,7 +19,7 @@ def test_legal_page_bilingual_details():
 
 
 def test_homepage_links_legal_privacy_both_languages():
-    page = read_text("index.html")
+    page = read_text("software-studio.html")
     assert page.count('data-legal-link="privacy"') == 2
     assert page.count('data-legal-link="legal"') == 1
     assert 'href="legal.html?lang=fr#privacy-fr"' in page

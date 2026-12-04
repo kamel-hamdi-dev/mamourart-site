@@ -12,11 +12,13 @@ import re
 from pathlib import Path
 
 ALLOWED_EXTENSIONS = {".html", ".php", ".png", ".webp", ".ico", ".js", ".json", ".txt", ".xml"}
-# CSS and SVG are public only for these explicit studio assets.
-STUDIO_STYLES_AND_VECTORS = {
+# CSS and SVG are public only for these explicit assets.
+PUBLIC_STYLES_AND_VECTORS = {
     "3d-studio.css", "3d-studio-icons.svg", "3d-studio-lab.svg",
-    "3d-studio-process.svg", "3d-studio-sculpture.svg",
+    "3d-studio-process.svg", "3d-studio-sculpture.svg", "mamourart-home.css", "sapphire-etude.svg",
+    "mamourart-liquid.css", "mamourart-nav.css", "sapphire-process.svg",
 }
+PUBLIC_FILMS = {"sapphire-liquid-glass-film.mp4"}
 REQUIRED = {"index.html", "contact-submit.php", "contact-rate-limit.php", "legal.html", "service-worker.js"}
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 
@@ -36,7 +38,11 @@ def build_plan(root: Path):
         raise ValueError("Manifest: fichiers indispensables manquants: " + ", ".join(sorted(missing)))
     rows = []
     for name in names:
-        authorized_type = Path(name).suffix.lower() in ALLOWED_EXTENSIONS or name in STUDIO_STYLES_AND_VECTORS
+        authorized_type = (
+            Path(name).suffix.lower() in ALLOWED_EXTENSIONS
+            or name in PUBLIC_STYLES_AND_VECTORS
+            or name in PUBLIC_FILMS
+        )
         if not SAFE_NAME.fullmatch(name) or ".." in name or not authorized_type:
             raise ValueError(f"Nom non autorise dans le manifest: {name!r}")
         path = root / name

@@ -10,7 +10,7 @@ def test_php_redirects_to_visible_status_in_public_site():
 
 
 def test_status_is_focusable_and_scrolls_after_load():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     assert 'id="quoteResult" role="status" aria-live="polite" tabindex="-1"' in html
     assert "scroll-margin-top:calc(var(--header) + 28px)" in html
     assert 'window.location.hash === "#quoteResult"' in html
