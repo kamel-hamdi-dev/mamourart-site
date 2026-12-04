@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" itemscope itemtype="https://schema.org/WebPage">
+<html data-liquid="studio" lang="fr" itemscope itemtype="https://schema.org/WebPage">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,6 +21,8 @@
   <meta property="og:title" content="Mamourart — Studio de conception 3D et modelage">
   <meta property="og:description" content="Studio Mamourart de conception et modélisation 3D, sculpture numérique et développement géométrique, de l’idée à la préparation au prototypage.">
   <meta property="og:url" content="https://mamourart.com/3d-studio.html">
+  <meta property="og:image" content="https://mamourart.com/sapphire-liquid-glass.webp">
+  <meta property="og:image:alt" content="Ruban hélicoïdal en verre bleu saphir aux bords chromés">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Mamourart — Studio de conception 3D et modelage">
   <meta name="twitter:description" content="Studio Mamourart de conception et modélisation 3D, sculpture numérique et développement géométrique, de l’idée à la préparation au prototypage.">
@@ -28,59 +30,79 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="3d-studio.css">
   <script src="3d-studio.js" defer></script>
+  <link rel="stylesheet" href="mamourart-liquid.css">
+  <script src="mamourart-liquid.js" defer></script>
+  <link rel="stylesheet" href="mamourart-nav.css">
+  <script defer src="mamourart-nav.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Aller au contenu</a>
 
-  <header class="studio-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span class="brand-text"><strong>MAMOURART</strong><small>Studio 3D</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="studio-navigation" aria-expanded="false" hidden>Menu</button>
-      <nav class="site-nav" id="studio-navigation" aria-label="Navigation du studio">
-        <a href="#studio">Studio</a>
-        <a href="#disciplines">Expertises</a>
-        <a href="#process">Processus</a>
-        <a href="#lab">3D Lab</a>
-      </nav>
-      <nav class="language-switch" aria-label="Langue">
-        <a href="3d-studio.html" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
-        <a href="3d-studio-en.html" lang="en" hreflang="en" aria-label="English">EN</a>
-      </nav>
-      <a class="portfolio-link" href="index.html#projects">Retour au portfolio</a>
-    </div>
-  </header>
+  <header class="mam-nav-header">
+  <div class="mam-nav-wrap">
+    <a class="mam-nav-brand" href="index.html">
+      <picture>
+        <source srcset="mamourart-logo-180.webp" type="image/webp">
+        <img src="mamourart-logo-180.png" alt="Mamourart" width="180" height="180" decoding="async">
+      </picture>
+      <span aria-hidden="true">MAMOURART</span>
+    </a>
+    <button class="mam-nav-toggle" id="mam-nav-toggle" type="button" aria-controls="mam-nav-links" aria-expanded="false" aria-label="Menu">
+      <span class="mam-nav-menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="mam-nav-links" id="mam-nav-links" aria-label="Navigation principale">
+      <a href="index.html"><span>Accueil</span></a>
+      <a href="software-studio.html"><span>Studio logiciel</span></a>
+      <a href="3d-studio.html" aria-current="page"><span>Studio 3D</span></a>
+      <a href="software-studio.html#projects"><span>Projets</span></a>
+      <a href="index.html#innovation"><span>Innovation Lab</span></a>
+      <a href="software-studio.html#about"><span>À propos</span></a>
+      <a href="software-studio.html#contact"><span>Contact</span></a>
+    </nav>
+    <nav class="mam-nav-languages" aria-label="Langue">
+      <a id="mam-nav-fr" href="3d-studio.html" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+      <a id="mam-nav-en" href="3d-studio-en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+    </nav>
+  </div>
+</header>
 
   <main id="main-content" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="shell hero-inner">
-        <div class="hero-art" aria-hidden="true">
-          <svg class="hero-wire" viewBox="0 0 720 640" aria-hidden="true" focusable="false">
-            <use href="3d-studio-sculpture.svg#hero-wire"></use>
-          </svg>
-          <img src="3d-studio-sculpture.svg" alt="" width="720" height="640" fetchpriority="high">
-          <span class="art-index">Étude de forme</span>
-          <span class="art-caption" lang="en">3D DESIGN &amp; MODELING STUDIO</span>
-        </div>
-
         <div class="hero-content">
-          <p class="eyebrow" lang="en">ART — DESIGN — ENGINEERING — INNOVATION</p>
+          <p class="eyebrow">Art, design et ingénierie</p>
           <h1 class="hero-title" id="hero-title">
-            <span class="hero-wordmark"><span class="hero-wordmark-face">MAMOURART</span><span class="hero-wordmark-effect" data-text="MAMOURART" aria-hidden="true"><span class="hero-wordmark-glint" data-text="MAMOURART"></span></span></span>
+            <span class="hero-wordmark"><span class="hero-wordmark-face">MAMOURART</span><span class="hero-wordmark-effect" data-text="MAMOURART" aria-hidden="true"></span></span>
             <span class="hero-subtitle">Studio de conception 3D et modelage</span>
           </h1>
           <p class="hero-lead">L’art de donner forme à l’imagination.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#studio">Découvrir le studio</a>
-            <a class="button button-secondary" href="index.html#contact">Parlons de votre projet</a>
+            <a class="button button-secondary" href="software-studio.html#contact">Parlons de votre projet</a>
           </div>
+          <a class="button button-return" href="index.html"><span aria-hidden="true">←</span> Retour à l’accueil</a>
         </div>
 
-        <div class="hero-footer">
-          <p lang="en">IMAGINE. DESIGN. CREATE.</p>
-        </div>
+        <figure class="hero-art" data-studio-film>
+          <div class="sculpture-media">
+            <picture>
+              <source type="image/webp" srcset="sapphire-liquid-glass-portrait.webp">
+              <img src="sapphire-liquid-glass-portrait.png" alt="Ruban hélicoïdal en verre bleu saphir aux bords chromés" width="720" height="900" fetchpriority="high" decoding="async" data-sculpture>
+            </picture>
+            <video muted loop playsinline preload="none" data-src="sapphire-liquid-glass-film.mp4" aria-hidden="true"></video>
+          </div>
+          <figcaption class="art-caption">
+            <span lang="en">Sapphire Liquid Glass</span>
+            <button type="button" class="sculpture-film-toggle" data-play="Lire le film" data-pause="Mettre en pause" hidden>Lire le film</button>
+          </figcaption>
+        </figure>
+
+        <nav class="hero-footer" aria-label="Sections du Studio 3D">
+          <a href="#disciplines">Expertises</a>
+          <a href="#process">Processus</a>
+          <a href="#lab">Laboratoire 3D</a>
+          <a href="#project">Contact 3D</a>
+        </nav>
       </div>
     </section>
 
@@ -91,7 +113,7 @@
           <h2 class="section-title" id="studio-title">Art, ingénierie et création numérique.</h2>
         </div>
         <div class="intro-copy">
-          <p>Mamourart développe un studio indépendant dédié à la conception, à la modélisation, au modelage, à la sculpture numérique et au développement de modèles tridimensionnels.</p>
+          <p>Le Studio 3D de Mamourart est dédié à la conception, à la modélisation, au modelage, à la sculpture numérique et au développement de modèles tridimensionnels.</p>
           <p>À la croisée de l’art, de l’artisanat, de l’ingénierie et de l’intelligence artificielle, le studio explore de nouvelles méthodes de création numérique et de préparation à la fabrication.</p>
           <p>Notre démarche associe créativité artistique, précision géométrique et innovation technologique, depuis l’idée initiale jusqu’au développement du modèle, son optimisation et sa préparation au prototypage.</p>
         </div>
@@ -181,12 +203,12 @@
         <div class="section-heading">
           <p class="section-index">Processus de création</p>
           <h2 class="section-title" id="process-title">De la conception à la matière.</h2>
-          <p class="section-lead">Sept études du même volume retracent son développement. La dernière illustre une finition possible en métal poli.</p>
+          <p class="section-lead">Sept études numériques du même ruban retracent son développement, de l’esquisse à une simulation de finition en verre saphir et chrome.</p>
         </div>
         <ol class="process-steps" role="list">
           <li class="process-step">
             <div class="stage-visual">
-              <img src="3d-studio-process.svg#view-stage-imagination" width="160" height="148" alt="" loading="lazy" decoding="async">
+              <img src="sapphire-process.svg#view-stage-imagination" width="160" height="148" alt="" loading="lazy" decoding="async">
             </div>
             <span class="step-number" aria-hidden="true">01</span>
             <h3>Imagination</h3>
@@ -194,7 +216,7 @@
           </li>
           <li class="process-step">
             <div class="stage-visual">
-              <img src="3d-studio-process.svg#view-stage-design" width="160" height="148" alt="" loading="lazy" decoding="async">
+              <img src="sapphire-process.svg#view-stage-design" width="160" height="148" alt="" loading="lazy" decoding="async">
             </div>
             <span class="step-number" aria-hidden="true">02</span>
             <h3>Conception</h3>
@@ -202,7 +224,7 @@
           </li>
           <li class="process-step">
             <div class="stage-visual">
-              <img src="3d-studio-process.svg#view-stage-modeling" width="160" height="148" alt="" loading="lazy" decoding="async">
+              <img src="sapphire-process.svg#view-stage-modeling" width="160" height="148" alt="" loading="lazy" decoding="async">
             </div>
             <span class="step-number" aria-hidden="true">03</span>
             <h3>Modélisation</h3>
@@ -210,7 +232,7 @@
           </li>
           <li class="process-step">
             <div class="stage-visual">
-              <img src="3d-studio-process.svg#view-stage-development" width="160" height="148" alt="" loading="lazy" decoding="async">
+              <img src="sapphire-process.svg#view-stage-development" width="160" height="148" alt="" loading="lazy" decoding="async">
             </div>
             <span class="step-number" aria-hidden="true">04</span>
             <h3>Développement</h3>
@@ -218,7 +240,7 @@
           </li>
           <li class="process-step">
             <div class="stage-visual">
-              <img src="3d-studio-process.svg#view-stage-validation" width="160" height="148" alt="" loading="lazy" decoding="async">
+              <img src="sapphire-process.svg#view-stage-validation" width="160" height="148" alt="" loading="lazy" decoding="async">
             </div>
             <span class="step-number" aria-hidden="true">05</span>
             <h3>Validation</h3>
@@ -226,7 +248,7 @@
           </li>
           <li class="process-step">
             <div class="stage-visual">
-              <img src="3d-studio-process.svg#view-stage-prototyping" width="160" height="148" alt="" loading="lazy" decoding="async">
+              <img src="sapphire-process.svg#view-stage-prototyping" width="160" height="148" alt="" loading="lazy" decoding="async">
             </div>
             <span class="step-number" aria-hidden="true">06</span>
             <h3>Prototypage</h3>
@@ -234,11 +256,11 @@
           </li>
           <li class="process-step">
             <div class="stage-visual">
-              <img src="3d-studio-process.svg#view-stage-manufacturing" width="160" height="148" alt="" loading="lazy" decoding="async">
+              <img src="sapphire-process.svg#view-stage-manufacturing" width="160" height="148" alt="" loading="lazy" decoding="async">
             </div>
             <span class="step-number" aria-hidden="true">07</span>
             <h3>Fabrication</h3>
-            <p>Fabrication et validation physique sur pièce.</p>
+            <p>Rendu de la finition envisagée en verre saphir et chrome.</p>
           </li>
         </ol>
       </div>
@@ -264,7 +286,7 @@
           </ul>
         </div>
         <div class="lab-visual">
-          <img src="3d-studio-lab.svg" alt="" width="600" height="490" loading="lazy" decoding="async">
+          <img src="sapphire-process.svg#view-stage-development" alt="" width="160" height="148" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -303,18 +325,30 @@
           <h2 class="section-title" id="project-title">Donnons forme à votre imagination.</h2>
         </div>
         <div class="contact-actions">
-          <a class="button button-primary" href="index.html#contact">Parlons de votre projet 3D</a>
+          <a class="button button-primary" href="software-studio.html#contact">Parlons de votre projet 3D</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="studio-footer">
-    <div class="shell footer-inner">
-      <p>MAMOURART <span>— Studio 3D</span></p>
-      <a href="index.html#projects">Retour au portfolio</a>
-      <a href="#top">Haut de page</a>
-    </div>
-  </footer>
+  <footer class="mam-nav-footer">
+  <div class="mam-nav-wrap">
+    <p>© 2026 Mamourart</p>
+    <nav aria-label="Liens utiles">
+      <a href="index.html"><span>Accueil</span></a>
+      <a href="software-studio.html"><span>Studio logiciel</span></a>
+      <a href="3d-studio.html"><span>Studio 3D</span></a>
+      <a href="software-studio.html#projects"><span>Projets</span></a>
+      <a href="index.html#innovation"><span>Innovation Lab</span></a>
+      <a href="software-studio.html#about"><span>À propos</span></a>
+      <a href="software-studio.html#contact"><span>Contact</span></a>
+      <a href="software-studio.html#services"><span>Services</span></a>
+      <a href="software-studio.html#approach"><span>Approche</span></a>
+      <a href="legal.html?lang=fr#legal-fr"><span>Mentions légales</span></a>
+      <a href="legal.html?lang=fr#privacy-fr"><span>Confidentialité</span></a>
+      <a href="#top"><span>Haut de page</span></a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

@@ -88,8 +88,8 @@ for (const [language, control, other] of [['en', en, fr], ['fr', fr, en]]) {
   control.focus(); context.setLanguage(language);
   assert.equal(document.activeElement, control);
   assert.equal(document.documentElement.lang, language);
-  assert.equal(control.getAttribute('aria-pressed'), 'true');
-  assert.equal(other.getAttribute('aria-pressed'), 'false');
+  assert.equal(control.getAttribute('aria-current'), 'page');
+  assert.equal(other.getAttribute('aria-current'), 'false');
 }
 console.log('PASS mobile menu focus: ' + lang);
 """
@@ -99,7 +99,7 @@ console.log('PASS mobile menu focus: ' + lang);
 def test_mobile_menu_focus_behavior(language):
     node = shutil.which("node")
     assert node, "node is required to execute the homepage menu regression test"
-    scripts = re.findall(r"<script>(.*?)</script>", read_text("index.html"), re.S)
+    scripts = re.findall(r"<script>(.*?)</script>", read_text("software-studio.html"), re.S)
     assert len(scripts) == 1
     with tempfile.TemporaryDirectory() as directory:
         script = Path(directory) / "homepage.js"

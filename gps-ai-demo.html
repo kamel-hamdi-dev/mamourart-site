@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html data-liquid="project" lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,14 +21,42 @@
     @media(max-width:390px){.top{gap:8px}.nav{flex-shrink:0}.brand{font-size:1rem;gap:6px}.nav .back{display:none}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
+  <link rel="stylesheet" href="mamourart-liquid.css">
+  <script src="mamourart-liquid.js" defer></script>
+  <link rel="stylesheet" href="mamourart-nav.css">
+  <script defer src="mamourart-nav.js"></script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="index.html#projects" aria-label="Mamourart - Portfolio"><span class="mark"><b>M</b></span><span>Mamourart <strong>GPS AI</strong></span></a>
-    <nav class="nav"><a class="back" href="index.html#projects" data-t="back">← Retour au portfolio</a><div class="lang" role="group" aria-label="Langue"><button type="button" id="fr" aria-pressed="true">FR</button><button type="button" id="en" aria-pressed="false">EN</button></div></nav>
-  </header>
+  <header class="mam-nav-header" data-mam-nav-localized>
+  <div class="mam-nav-wrap">
+    <a class="mam-nav-brand" href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html">
+      <picture>
+        <source srcset="mamourart-logo-180.webp" type="image/webp">
+        <img src="mamourart-logo-180.png" alt="Mamourart" width="180" height="180" decoding="async">
+      </picture>
+      <span aria-hidden="true">MAMOURART</span>
+    </a>
+    <button class="mam-nav-toggle" id="mam-nav-toggle" type="button" aria-controls="mam-nav-links" aria-expanded="false" aria-label="Menu" data-mam-label-fr="Menu" data-mam-label-en="Menu">
+      <span class="mam-nav-menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="mam-nav-links" id="mam-nav-links" aria-label="Navigation principale" data-mam-label-fr="Navigation principale" data-mam-label-en="Main navigation">
+      <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
+      <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
+      <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
+      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+    </nav>
+    <nav class="mam-nav-languages" aria-label="Langue" data-mam-label-fr="Langue" data-mam-label-en="Language">
+      <a id="fr" href="gps-ai-demo.html?lang=fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+      <a id="en" href="gps-ai-demo.html?lang=en" lang="en" hreflang="en" aria-label="English">EN</a>
+    </nav>
+  </div>
+</header>
   <main>
     <section class="hero wrap" aria-labelledby="hero-title">
+      <a class="mam-back-home" href="software-studio.html#projects" data-t="back">← Retour au portfolio</a>
       <p class="eyebrow" data-t="eyebrow">Mamourart · Mobilité intelligente</p>
       <h1 id="hero-title" data-t="heroTitle">Vos véhicules, <span class="accent">une seule intelligence.</span></h1>
       <p class="lead" data-t="heroLead">Navigation adaptée, gestion de flotte et aide au diagnostic à distance, réunies dans un cockpit conçu pour voitures, utilitaires et poids lourds.</p>
@@ -99,7 +127,25 @@
       <div class="features"><article class="feature"><div class="icon">↗</div><h3 data-t="ft1">Navigation intelligente</h3><p data-t="fc1">Itinéraires adaptés aux voitures et aux poids lourds, avec restrictions spécifiques et assistance.</p></article><article class="feature"><div class="icon">▦</div><h3 data-t="ft2">Gestion de flotte</h3><p data-t="fc2">Suivi GPS, missions, conducteurs, historique et alertes depuis une plateforme unique.</p></article><article class="feature"><div class="icon">✧</div><h3 data-t="ft3">Diagnostic assisté</h3><p data-t="fc3">Lecture de données compatibles, aide à l'interprétation et orientation vers un professionnel.</p></article></div>
     </section>
   </main>
-  <footer class="bottom wrap"><span data-t="footerNote">Concept de démonstration · Aucune connexion GPS, aucun diagnostic réel ni calcul d'itinéraire en direct.</span><a href="index.html#projects" data-t="footerBack">Retour aux projets Mamourart ↗</a></footer>
+  <footer class="mam-nav-footer">
+  <div class="mam-nav-wrap">
+    <p>© 2026 Mamourart</p>
+    <nav aria-label="Liens utiles" data-mam-label-fr="Liens utiles" data-mam-label-en="Useful links">
+      <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
+      <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
+      <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
+      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+      <a href="software-studio.html#services" data-mam-href-fr="software-studio.html#services" data-mam-href-en="software-studio-en.html#services"><span data-mam-text-fr="Services" data-mam-text-en="Services">Services</span></a>
+      <a href="software-studio.html#approach" data-mam-href-fr="software-studio.html#approach" data-mam-href-en="software-studio-en.html#approach"><span data-mam-text-fr="Approche" data-mam-text-en="Approach">Approche</span></a>
+      <a href="legal.html?lang=fr#legal-fr" data-mam-href-fr="legal.html?lang=fr#legal-fr" data-mam-href-en="legal.html?lang=en#legal-en"><span data-mam-text-fr="Mentions légales" data-mam-text-en="Legal notices">Mentions légales</span></a>
+      <a href="legal.html?lang=fr#privacy-fr" data-mam-href-fr="legal.html?lang=fr#privacy-fr" data-mam-href-en="legal.html?lang=en#privacy-en"><span data-mam-text-fr="Confidentialité" data-mam-text-en="Privacy">Confidentialité</span></a>
+    </nav>
+    <p class="mam-nav-footer-note"><span data-t="footerNote">Concept de démonstration · Aucune connexion GPS, aucun diagnostic réel ni calcul d’itinéraire en direct.</span> <a href="software-studio.html#projects" data-t="footerBack">Retour aux projets Mamourart ↗</a></p>
+  </div>
+</footer>
 <script>
 'use strict';
 const COPY={
@@ -115,7 +161,7 @@ const VEHICLES=[
 ];
 let lang='fr',selected='TR-102',activeTab='fleet';
 function tr(k){return COPY[lang][k]||k}
-function language(next){document.querySelectorAll('a[href^="index.html"],a[href^="en.html"]').forEach(a=>{a.href=(next==='en'?'en.html':'index.html')+'#projects'});lang=next;document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{const key=el.dataset.t;if(key==='heroTitle')el.innerHTML=tr(key);else el.textContent=tr(key)});for(const l of ['fr','en'])document.getElementById(l).setAttribute('aria-pressed',String(l===lang));document.title=lang==='fr'?'Mamourart GPS AI | Prototype interactif':'Mamourart GPS AI | Interactive concept';document.querySelector('#diagResult').textContent=tr('diagResult');document.querySelector('#navResult').textContent='';render()}
+function language(next){document.querySelectorAll('[data-t="back"],[data-t="footerBack"]').forEach(link=>{link.href=(next==='en'?'software-studio-en.html':'software-studio.html')+'#projects'});lang=next;document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{const key=el.dataset.t;if(key==='heroTitle')el.innerHTML=tr(key);else el.textContent=tr(key)});document.title=lang==='fr'?'Mamourart GPS AI | Prototype interactif':'Mamourart GPS AI | Interactive concept';document.querySelector('#diagResult').textContent=tr('diagResult');document.querySelector('#navResult').textContent='';render()}
 function render(){const list=document.getElementById('vehicleList');list.replaceChildren();for(const v of VEHICLES){const btn=document.createElement('button');btn.type='button';btn.className='vehicle'+(v.id===selected?' selected':'');btn.setAttribute('aria-pressed',String(v.id===selected));const left=document.createElement('span');const nm=document.createElement('b');nm.textContent=v.id+' · '+v.model;const place=document.createElement('small');place.textContent=v.city;left.append(nm,place);const stat=document.createElement('span');stat.className='status'+(v.status==='moving'?'':v.status==='parked'?' parked':' alert');stat.textContent=tr(v.status);btn.append(left,stat);btn.addEventListener('click',()=>select(v.id));list.append(btn)};const v=VEHICLES.find(x=>x.id===selected);document.getElementById('selectedName').textContent=v.model;document.getElementById('selectedCity').textContent=v.city;document.getElementById('selectedMission').textContent=v.mission;document.getElementById('selectedState').textContent=tr(v.status);document.getElementById('navClass').textContent=tr(v.kind);document.querySelectorAll('[data-map-vehicle]').forEach(p=>p.classList.toggle('active',p.dataset.mapVehicle===selected))}
 function select(id){selected=id;render();document.getElementById('navResult').textContent='';document.getElementById('diagResult').classList.add('no-show')}
 function tab(next){activeTab=next;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===next)));document.getElementById('fleetPanel').classList.toggle('no-show',next!=='fleet');document.getElementById('selectedPanel').classList.toggle('no-show',next!=='fleet');document.getElementById('navPanel').classList.toggle('no-show',next!=='nav');document.getElementById('diagPanel').classList.toggle('no-show',next!=='diag')}
@@ -123,7 +169,17 @@ document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click
 document.querySelectorAll('[data-map-vehicle]').forEach(n=>{n.addEventListener('click',()=>select(n.dataset.mapVehicle));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.dataset.mapVehicle)}})});
 document.getElementById('navBtn').addEventListener('click',()=>{document.getElementById('navResult').textContent=tr('navResult')});
 document.getElementById('diagBtn').addEventListener('click',()=>{const n=document.getElementById('diagResult');n.textContent=tr('diagResult');n.classList.remove('no-show')});
-document.getElementById('fr').addEventListener('click',()=>language('fr'));document.getElementById('en').addEventListener('click',()=>language('en'));language(new URLSearchParams(location.search).get('lang')==='en'?'en':'fr');tab('fleet');
+for(const locale of ['fr','en']){
+  document.getElementById(locale).addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    const url=new URL(location.href);
+    url.searchParams.set('lang',locale);
+    history.replaceState(null,'',url);
+    language(locale);
+  });
+}
+language(new URLSearchParams(location.search).get('lang')==='en'?'en':'fr');tab('fleet');
 </script>
 </body>
 </html>

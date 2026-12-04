@@ -69,7 +69,7 @@ def main():
         )
         for width in (320, 390, 768, 1440):
             for blocked in (False, True):
-                for name, lang in (("index.html", "fr"), ("en.html", "en")):
+                for name, lang in (("software-studio.html", "fr"), ("software-studio-en.html", "en")):
                     context = browser.new_context(service_workers="block", viewport={"width": width, "height": 900})
 
                     def route(request):
@@ -103,7 +103,7 @@ def main():
                         totals["result_matrix"] += 1
                         other = "en" if lang == "fr" else "fr"
                         page.locator(f"#{other}Button").click()
-                        expected_path = "/en.html" if other == "en" else "/"
+                        expected_path = "/software-studio-en.html" if other == "en" else "/software-studio.html"
                         page.wait_for_url(f"{ORIGIN}{expected_path}?contact_status={status}#quoteResult")
                         assert_result(page, other, status)
                         page.go_back()
@@ -113,12 +113,13 @@ def main():
                         totals["language_and_back_cycles"] += 1
                     assert_keyboard_form(page)
                     totals["keyboard_forms"] += 1
-                    if lang == "fr":
-                        page.goto(f"{ORIGIN}/?contact_status=sent#quoteResult")
-                        assert_result(page, "fr", "sent")
-                        page.goto(f"{ORIGIN}/index.html?contact_status=error#quoteResult")
-                        assert_result(page, "fr", "error")
-                        totals["legacy_urls"] += 2
+                    legacy_returns = (("", "sent"), ("index.html", "error")) if lang == "fr" else (("en.html", "sent"),)
+                    for legacy_page, status in legacy_returns:
+                        query = f"?contact_status={status}#quoteResult"
+                        page.goto(f"{ORIGIN}/{legacy_page}{query}", wait_until="commit")
+                        page.wait_for_url(f"{ORIGIN}/{name}{query}")
+                        assert_result(page, lang, status)
+                        totals["legacy_urls"] += 1
                     if (width, lang, blocked) in ((1440, "fr", False), (390, "en", True)):
                         page.goto(f"{ORIGIN}/{name}")
                         page.screenshot(path=str(OUTPUT / f"homepage-{lang}-{width}.png"), full_page=True)

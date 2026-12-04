@@ -1,0 +1,176 @@
+html[data-liquid] {
+  color-scheme: dark;
+  --liquid-text: #e4f3ff;
+  --liquid-muted: #b6cadf;
+  --liquid-accent: #9acbfb;
+  --liquid-edge: #658ab454;
+  --liquid-panel: linear-gradient(150deg, #142740e8, #080f1bee 68%, #112138ed);
+  --liquid-band: linear-gradient(155deg, #0d1b2c88, #080d1575 69%);
+  --liquid-art: url('mamourart-profil-eau.png');
+  --liquid-shade: linear-gradient(140deg, #050b156e, #04081178 52%, #02060dc4);
+  background-color: #080e19;
+  background-image: var(--liquid-shade), var(--liquid-art);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+html[data-liquid='home'] { --liquid-art: url('mamourart-profil-accueil.png'); --liquid-shade: linear-gradient(135deg, #02061140, #02061100 64%, #02061166); }
+html[data-liquid='software'] { --liquid-art: url('mamourart-profil-logiciel.png'); --liquid-shade: linear-gradient(150deg, #03081278, #030812c0); }
+html[data-liquid='studio'] { --liquid-shade: linear-gradient(135deg, #040811c7, #040811d0 60%, #040811f0); }
+
+.liquid-scene[data-liquid-scene='software'] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #071323 url('mamourart-profil-logiciel.png') center / cover no-repeat;
+}
+
+.liquid-scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+@supports (background-image: image-set(url('mamourart-profil-eau.webp') type('image/webp'))) {
+  html[data-liquid] { --liquid-art: image-set(url('mamourart-profil-eau.webp') type('image/webp'), url('mamourart-profil-eau.png') type('image/png')); }
+  html[data-liquid='home'] { --liquid-art: image-set(url('mamourart-profil-accueil.webp') type('image/webp'), url('mamourart-profil-accueil.png') type('image/png')); }
+  html[data-liquid='software'] { --liquid-art: image-set(url('mamourart-profil-logiciel.webp') type('image/webp'), url('mamourart-profil-logiciel.png') type('image/png')); }
+  .liquid-scene[data-liquid-scene='software'] { background-image: image-set(url('mamourart-profil-logiciel.webp') type('image/webp'), url('mamourart-profil-logiciel.png') type('image/png')); }
+}
+
+html[data-liquid] body { isolation: isolate; background: transparent; }
+html[data-liquid-motion] body { padding-bottom: 54px; }
+
+.liquid-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.liquid-control {
+  position: fixed;
+  z-index: 20;
+  inset: auto max(13px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid #6f9dcf6e;
+  border-radius: 40px;
+  background: #0b1524f2;
+  color: var(--liquid-text);
+  box-shadow: 0 6px 22px #03070f8c, inset 0 1px #e4f3ff18;
+  font: 620 .72rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.liquid-control::before {
+  content: '';
+  width: 8px;
+  height: 10px;
+  border-radius: 65% 35% 64% 36%;
+  transform: rotate(38deg);
+  border: 1px solid #a7c7e4;
+  background: linear-gradient(155deg, #fff 8%, #659fdc 38%, #174e91 69%, #8ec7f5);
+}
+
+.liquid-control[aria-pressed='false']::before { background: #526579; }
+.liquid-control-state { color: #b8d7f3; font-weight: 500; }
+.liquid-control:hover { background: #213e5c; }
+.liquid-control:focus-visible { outline: 2px solid #b5dfff; outline-offset: 3px; }
+
+html[data-liquid-motion='off'] { scroll-behavior: auto !important; }
+html[data-liquid-motion='off'] *,
+html[data-liquid-motion='off'] *::before,
+html[data-liquid-motion='off'] *::after { animation: none !important; transition: none !important; }
+
+html[data-liquid='home'] main { background: transparent; }
+html[data-liquid='home'] .introduction { background: radial-gradient(ellipse at 64% 53%, #101c3077, #080c1338 78%); }
+html[data-liquid='home'] .capabilities { background: var(--liquid-band); }
+html[data-liquid='home'] :is(.studio-card, .exhibit, .lab-item) { background: var(--liquid-panel); border-color: var(--liquid-edge); }
+
+html[data-liquid='software'] {
+  --bg: #080c13;
+  --bg-2: #0b172874;
+  --surface: var(--liquid-panel);
+  --surface-2: #122840;
+  --text: var(--liquid-text);
+  --muted: var(--liquid-muted);
+  --soft: #9ebcd9;
+  --line: var(--liquid-edge);
+  --cyan: var(--liquid-accent);
+}
+
+html[data-liquid='software'] .band { background: var(--liquid-band); }
+html[data-liquid='software'] .hero { background-color: #07111f68; }
+html[data-liquid='software'] .hero > .liquid-scene { z-index: -2; }
+html[data-liquid='software'] .hero::before { background: linear-gradient(90deg, #040b16e0, #040b16ac 51%, #040b161f 94%); }
+html[data-liquid='software'] :is(.secondary-projects .project-card, .principles li, .preview) { background: var(--liquid-panel); }
+html[data-liquid='software'] :is(.project-note, .orchestrator-summary .tag) { color: var(--liquid-muted); }
+html[data-liquid='software'] .tag { background: #213d59; color: #d3e7fb; }
+html[data-liquid='software'] .text-link:not(.orchestrator-link) { color: var(--liquid-accent); }
+html[data-liquid='software'] .text-link:not(.orchestrator-link):hover { color: #f0f8ff; }
+html[data-liquid='software'] .step { border-top-color: var(--liquid-edge); }
+html[data-liquid='software'] .project-card.orchestrator-card { background: var(--liquid-panel); border-color: var(--liquid-edge); }
+html[data-liquid='software'] .orchestrator-summary h3 { color: var(--liquid-text); }
+html[data-liquid='software'] .orchestrator-summary .tag { background: transparent; }
+html[data-liquid='software'] .orchestrator-summary .text-link { color: #fff; }
+html[data-liquid='software'] .status { background: #173c36; color: #b5ead4; border-color: #3c7263; }
+html[data-liquid='software'] .status.dev { background: #393020; color: #f3d9a8; border-color: #7a6542; }
+html[data-liquid='software'] .status.live { background: #1b3853; color: #c1e1ff; border-color: #597b9b; }
+html[data-liquid='software'] :is(.status.prep, .orchestrator-summary .status.prep) { background: #2f2c51; color: #ddd4fa; border-color: #6a6292; }
+
+html[data-liquid='studio'] .hero { background: radial-gradient(ellipse at 74% 40%, #122946a0, #0b172850 50%, #080c132b 78%); }
+html[data-liquid='studio'] :is(.intro, .disciplines, .process, .philosophy) { background: var(--liquid-band); }
+html[data-liquid='studio'] .contact { background: radial-gradient(ellipse at 38% 0%, #174e915b, #0b1728a8 72%); }
+html[data-liquid='studio'] :is(.stage-visual, .pillar) { background-color: #101e30af; }
+
+html[data-liquid='concept'] {
+  --bg: #0b1728;
+  --text: var(--liquid-text);
+  --muted: var(--liquid-muted);
+  --line: var(--liquid-edge);
+  --pale: #152942e6;
+}
+
+html[data-liquid='concept'] :is(.dark, .band) { background: var(--liquid-band); }
+html[data-liquid='concept'] :is(.card, .card.dark, .blue-card, .architecture-diagram, .dash, .note, .flow li, .flow li:first-child, .flow li:last-child, .branch-node, .governance-steps li) {
+  background: var(--liquid-panel);
+  border-color: var(--liquid-edge);
+}
+html[data-liquid='concept'] .flow .branch-stack { background: transparent; }
+html[data-liquid='concept'] :is(.label, .flow .local-icon, .capabilities .card > .local-icon, .modes .card > .local-icon, .governance-steps li::before, .benefits .local-icon, .metric strong) { color: var(--liquid-accent); }
+html[data-liquid='concept'] :is(.flow-heading, .branch-stack .label, .benefits p) { color: var(--liquid-muted); }
+html[data-liquid='concept'] .flow li:not(:last-child)::after { color: #9acbfb; }
+html[data-liquid='concept'] .badge { background: #234667; color: #d2eaff; }
+html[data-liquid='concept'] .badge.amber { background: #40311e; color: #ffda98; }
+html[data-liquid='concept'] .badge.red { background: #48262e; color: #ffc0c6; }
+html[data-liquid='concept'] .badge.green { background: #193e35; color: #bcf4d8; }
+html[data-liquid='concept'] .demo-buttons button:not(:first-child) { background: #273951; color: #f4d7a4; }
+
+html[data-liquid='project'] :is(.feature, .metric, .stat, .workspace, .cockpit) { background: var(--liquid-panel); }
+html[data-liquid='calm'] .section { background: var(--liquid-panel); }
+
+@media (max-width: 760px) {
+  html[data-liquid='software'] .hero::before { background: linear-gradient(180deg, #07111fe0, #07111f78); }
+  .liquid-control { inset-inline-end: max(8px, env(safe-area-inset-right)); }
+}
+
+@media (pointer: coarse) {
+  .liquid-control { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-liquid]:not([data-liquid-motion='on']) { scroll-behavior: auto !important; }
+}
+
+@media (forced-colors: active) {
+  html[data-liquid], .liquid-scene[data-liquid-scene='software'] { background-image: none; }
+  .liquid-canvas, .liquid-scene > canvas { display: none; }
+  .liquid-control { border-color: ButtonText; }
+}

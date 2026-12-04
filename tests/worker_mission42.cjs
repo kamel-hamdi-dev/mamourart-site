@@ -15,16 +15,18 @@ function mimeFor(url) {
 }
 
 const ORIGIN = 'https://mamourart.test';
-const STUDIO_PAGES = ['/3d-studio.html', '/3d-studio-en.html'];
-const STUDIO_ASSETS = ['/3d-studio.css', '/3d-studio.js', '/3d-studio-sculpture.svg',
-  '/3d-studio-process.svg', '/3d-studio-lab.svg', '/3d-studio-icons.svg'];
+const STUDIO_PAGES = ['/software-studio.html', '/software-studio-en.html', '/3d-studio.html', '/3d-studio-en.html'];
+const STUDIO_ASSETS = ['/3d-studio.css', '/3d-studio.js', '/3d-studio-icons.svg',
+  '/sapphire-liquid-glass.webp', '/mamourart-home.css', '/mamourart-home.js', '/mamourart-logo-180.webp',
+  '/mamourart-liquid.css', '/mamourart-liquid.js', '/mamourart-nav.css', '/mamourart-nav.js', '/sapphire-process.svg',
+  '/sapphire-liquid-glass-portrait.webp', '/mamourart-profil-accueil.webp', '/mamourart-profil-logiciel.webp', '/mamourart-profil-eau.webp'];
 const PRECACHE = ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html',
   '/fret-alerts-demo.html', '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', '/logo.webp', '/banner.webp', '/manifest.json',
   '/icon-192.png', '/icon-512.png', '/favicon.ico', ...STUDIO_PAGES, ...STUDIO_ASSETS];
 const [workerPath, scenario = 'runtime'] = process.argv.slice(2);
 let source = fs.readFileSync(workerPath, 'utf8');
 const pngVariant = scenario === 'png-variant';
-if (pngVariant) for (const stem of ['logo', 'banner']) PRECACHE[PRECACHE.indexOf('/' + stem + '.webp')] = '/' + stem + '.png';
+if (pngVariant) for (const stem of ['logo', 'banner', 'sapphire-liquid-glass', 'mamourart-logo-180', 'sapphire-liquid-glass-portrait', 'mamourart-profil-accueil', 'mamourart-profil-logiciel', 'mamourart-profil-eau']) PRECACHE[PRECACHE.indexOf('/' + stem + '.webp')] = '/' + stem + '.png';
 const current = source.match(/CACHE_NAME\s*=\s*['"]([^'"]+)/)[1] + (pngVariant ? '-png-logo-png' : '');
 const version = Number(current.match(/\d+/)[0]);
 const previous = `mamourart-v${version - 1}`;
@@ -110,7 +112,7 @@ async function fetchResponse(request, options = {}) {
     'studio-css-wrong-mime': ['/3d-studio.css', {headers: {'Content-Type': 'text/html'}}],
     'studio-css-invalid': ['/3d-studio.css', {body: '<html>missing stylesheet</html>'}],
     'studio-js-invalid': ['/3d-studio.js', {body: '<html>missing script</html>'}],
-    'studio-svg-truncated': ['/3d-studio-sculpture.svg', {body: '<svg xmlns="http://www.w3.org/2000/svg"><path'}]
+    'studio-svg-truncated': ['/sapphire-process.svg', {body: '<svg xmlns="http://www.w3.org/2000/svg"><path'}]
   }[scenario];
   if (studioAsset?.[0] === new URL(url).pathname) Object.assign(config, studioAsset[1]);
   const response = makeResponse(url, config);
@@ -175,7 +177,9 @@ const context = {
   createImageBitmap: async blob => {
     if (pngVariant) assert.notEqual(blob.type, 'image/webp', 'a browser without WebP must never need to decode a precache WebP');
     const bytes = Buffer.from(await blob.arrayBuffer());
-    assert.ok(['logo.png','logo.webp','banner.webp','banner.png','icon-192.png','icon-512.png','favicon.ico','dashboard.webp']
+    assert.ok(['logo.png','logo.webp','banner.webp','banner.png','icon-192.png','icon-512.png','favicon.ico','dashboard.webp',
+      'sapphire-liquid-glass.webp','sapphire-liquid-glass.png','mamourart-logo-180.webp','mamourart-logo-180.png',
+      'sapphire-liquid-glass-portrait.webp', 'sapphire-liquid-glass-portrait.png', 'mamourart-profil-accueil.webp', 'mamourart-profil-accueil.png', 'mamourart-profil-logiciel.webp', 'mamourart-profil-logiciel.png', 'mamourart-profil-eau.webp', 'mamourart-profil-eau.png']
       .some(name => bytes.equals(fs.readFileSync(path.join(ROOT, name)))), 'invalid image fixture');
     return {width:1,height:1,close(){}};
   },
@@ -371,6 +375,7 @@ async function runtimeScenario() {
   online = true; await request('/legal.html?lang=en'); online = false;
   assert.equal(await (await request('/legal.html?lang=fr')).text(), expectedText('/legal.html'));
   assert.equal(await request('/unknown.png', 'GET', 'cors'), null);
+  assert.equal(await request('/sapphire-liquid-glass-film.mp4', 'GET', 'cors'), null);
   data.delete(ORIGIN + '/dashboard.webp');
   assert.equal((await request('/dashboard.webp', 'GET', 'cors')).type, 'error');
   online = true; assert.equal(await (await request('/dashboard.webp', 'GET', 'cors')).text(), expectedText('/dashboard.webp'));

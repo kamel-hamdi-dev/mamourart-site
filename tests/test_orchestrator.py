@@ -12,6 +12,7 @@ import pytest
 from tests.checks import ROOT, parse_page, read_text, site_file
 
 PAGES = {"fr": "ai-agent-orchestrator.html", "en": "ai-agent-orchestrator-en.html"}
+SHARED_SCRIPTS = {"mamourart-liquid.js", "mamourart-nav.js"}
 
 
 class PresentationContract(HTMLParser):
@@ -39,9 +40,13 @@ class PresentationContract(HTMLParser):
             value = attributes[key] or ""
             assert not re.search(r"url\s*\(|@\s*import|\\", value, re.I), "Unreviewed CSS presentation resource"
         if tag == "script":
-            assert not attributes, "External or unreviewed script attributes"
-            self.scripts.append("")
-            self.in_script = True
+            if attributes:
+                assert attributes == {"src": attributes.get("src"), "defer": None} and (
+                    attributes["src"] in SHARED_SCRIPTS
+                ), "External or unreviewed script attributes"
+            else:
+                self.scripts.append("")
+                self.in_script = True
         for key in ("href", "xlink:href", "src", "data", "action", "formaction", "poster"):
             if key not in attributes:
                 continue
@@ -52,7 +57,11 @@ class PresentationContract(HTMLParser):
             else:
                 assert value and not url.scheme and not url.netloc and not value.startswith("//"), "Non-local resource or active URL"
                 assert ".." not in url.path.split("/"), "Path traversal"
-        assert "srcset" not in attributes, "Unreviewed alternate resources"
+        if "srcset" in attributes:
+            assert tag == "source" and attributes == {
+                "srcset": "mamourart-logo-180.webp",
+                "type": "image/webp",
+            }, "Unreviewed alternate resources"
 
     def handle_endtag(self, tag):
         if tag == "script":
@@ -73,7 +82,7 @@ def reviewed_script(html):
 
 def run_runtime(script, lang, scenario, tmp_path):
     path = tmp_path / "presentation.js"
-    path.write_text(script)
+    path.write_text(script, encoding="utf-8")
     run_id = secrets.token_hex(16)
     result = subprocess.run(["node", str(ROOT / "tests/orchestrator_runtime.cjs"), str(path), lang, scenario, run_id],
                             capture_output=True, text=True, timeout=10)
@@ -125,7 +134,7 @@ def test_seo_and_links_resolve(lang):
         target = site_file(url.path or PAGES[lang])
         assert target.is_file(), anchor
         if url.fragment:
-            assert url.fragment in parse_page(target.read_text()).ids, anchor
+            assert url.fragment in parse_page(target.read_text(encoding="utf-8")).ids, anchor
 
 
 @pytest.mark.parametrize("lang", PAGES)
@@ -274,12 +283,12 @@ def assert_home_network_annotation(html, lang):
         assert value and json.loads(value.group(1)) == expected, "Network annotation " + language + " translation"
 
 
-@pytest.mark.parametrize("home,lang", [("index.html", "fr"), ("en.html", "en")])
+@pytest.mark.parametrize("home,lang", [("software-studio.html", "fr"), ("software-studio-en.html", "en")])
 def test_network_annotation_bindings_and_translations(home, lang):
     assert_home_network_annotation(read_text(home), lang)
 
 
-@pytest.mark.parametrize("home,lang", [("index.html", "fr"), ("en.html", "en")])
+@pytest.mark.parametrize("home,lang", [("software-studio.html", "fr"), ("software-studio-en.html", "en")])
 def test_network_annotation_rejects_original_unsynced_markup(home, lang):
     html = read_text(home)
     mutant = html.replace(f' data-i18n="{NETWORK_KEY}"', "", 1)
@@ -309,12 +318,19 @@ def test_runtime_rejects_wrong_decision_and_operational_io(lang, fault, tmp_path
     assert expected in result.stderr, result.stderr
 
 
-@pytest.mark.parametrize("home", ["index.html", "en.html"])
-def test_six_historical_cards_are_byte_identical_to_authorized_base(home):
-    base = subprocess.check_output(["git", "show", "65c0be14db79355deb9153ad1e7de221254b40c1:" + home], cwd=ROOT, text=True)
+@pytest.mark.parametrize("base_page,studio", [
+    ("index.html", "software-studio.html"),
+    ("en.html", "software-studio-en.html"),
+])
+def test_six_historical_cards_are_byte_identical_to_authorized_base(base_page, studio):
+    base = subprocess.check_output(
+        ["git", "show", "65c0be14db79355deb9153ad1e7de221254b40c1:" + base_page],
+        cwd=ROOT,
+        encoding="utf-8",
+    )
     pattern = r'<article class="project-card(?: featured)?">.*?</article>'
     original = re.findall(pattern, base, re.S)
-    current = re.findall(pattern, read_text(home), re.S)
+    current = re.findall(pattern, read_text(studio), re.S)
     assert len(original) == 6
     assert current == original
 
@@ -333,7 +349,7 @@ def test_public_inventory_precache_and_sitemap_include_both_languages():
     assert int(re.search(r'CACHE_NAME\s*=\s*"mamourart-v(\d+)"', worker).group(1)) >= 12
 
 
-@pytest.mark.parametrize("lang,home", [("fr", "index.html"), ("en", "en.html")])
+@pytest.mark.parametrize("lang,home", [("fr", "software-studio.html"), ("en", "software-studio-en.html")])
 def test_portfolio_card_is_localized_and_points_to_matching_page(lang, home):
     html = read_text(home)
     card = next(card for card in re.findall(r'<article class="project-card(?: featured)?(?: orchestrator-card)?">(.*?)</article>', html, re.S) if "Mamourart AI Agent Orchestrator" in card)

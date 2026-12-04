@@ -80,7 +80,7 @@ def _pairs(block: str) -> dict[str, str]:
 
 
 def test_hero_service_and_approach_copy():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     for lang, hero in HERO.items():
         pairs = _pairs(_language_block(html, lang))
         for key, value in hero.items():
@@ -92,7 +92,7 @@ def test_hero_service_and_approach_copy():
 
 
 def test_visible_french_matches_the_translation_table():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     french = _pairs(_language_block(html, "fr"))
     english = _pairs(_language_block(html, "en"))
     assert set(french) == set(english)
@@ -110,7 +110,7 @@ def test_visible_french_matches_the_translation_table():
 
 
 def test_calls_to_action_and_contact_channels():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     assert 'href="#projects" data-i18n="ctaServices"' in html
     assert 'href="#contact" data-i18n="ctaProject"' in html
     assert 'href="mailto:contact@mamourart.com"' in html
@@ -120,7 +120,7 @@ def test_calls_to_action_and_contact_channels():
 
 
 def test_about_presents_a_brand_without_invented_credentials():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     french = _pairs(_language_block(html, "fr"))
     english = _pairs(_language_block(html, "en"))
     assert "marque" in french["aboutText"]
@@ -133,11 +133,11 @@ def test_about_presents_a_brand_without_invented_credentials():
 
 
 def test_mobile_navigation_and_document_outline():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     page = parse_page(html)
     assert 'id="menuToggle"' in html
     assert 'aria-controls="navLinks"' in html
-    assert 'rel="canonical" href="https://mamourart.com/"' in html
+    assert 'rel="canonical" href="https://mamourart.com/software-studio.html"' in html
     assert 'rel="manifest" href="manifest.json"' in html
     assert html.lower().count("<h1") == 1
     assert {"top", "services", "projects", "approach", "about", "contact"} <= set(page.ids)

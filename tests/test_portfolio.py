@@ -53,7 +53,7 @@ def _language_block(html: str, lang: str) -> str:
 
 
 def test_existing_portfolio_projects_remain():
-    titles = [re.search(r"<h3>(.*?)</h3>", article).group(1) for article in _articles(read_text("index.html"))]
+    titles = [re.search(r"<h3>(.*?)</h3>", article).group(1) for article in _articles(read_text("software-studio.html"))]
     assert titles == [
         "Mamourart Transport Automation",
         "Mamourart Website",
@@ -66,7 +66,7 @@ def test_existing_portfolio_projects_remain():
 
 
 def test_mes_heures_is_in_preparation_without_a_download():
-    card = _hours_card(read_text("index.html"))
+    card = _hours_card(read_text("software-studio.html"))
     assert 'class="status prep"' in card
     assert ">En préparation<" in card
     assert ">Android<" in card
@@ -81,7 +81,7 @@ def test_mes_heures_is_in_preparation_without_a_download():
 
 
 def test_mes_heures_copy_exists_in_french_and_english():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     for lang, copy in HOURS_COPY.items():
         block = _language_block(html, lang)
         for key, value in copy.items():
@@ -89,7 +89,7 @@ def test_mes_heures_copy_exists_in_french_and_english():
 
 
 def test_logo_and_favicon_references_stay():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     assert re.search(r'<img src="logo\.png" alt="Mamourart"[^>]*width="1254" height="1254"', html)
     assert '<source srcset="logo.webp" type="image/webp">' in html
     assert '<link rel="icon" href="favicon.ico" sizes="any">' in html
@@ -103,7 +103,7 @@ def test_logo_and_favicon_references_stay():
 def test_homepage_script_parses():
     node = shutil.which("node")
     assert node, "node is required to syntax-check the homepage script"
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
     assert len(scripts) == 1
     with tempfile.TemporaryDirectory() as directory:
@@ -114,7 +114,7 @@ def test_homepage_script_parses():
 
 
 def test_fret_alerts_concept_and_demo_are_explicit():
-    html = read_text("index.html")
+    html = read_text("software-studio.html")
     matches = [card for card in _articles(html) if "Mamourart Fret Alerts" in card]
     assert len(matches) == 1
     card = matches[0]
