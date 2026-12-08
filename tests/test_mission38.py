@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from tests.checks import ROOT, parse_page, read_text
 
 PAGE_PAIRS = (
-    (("index.html", "/"), ("en.html", "/en.html")),
+    (("index.html", "/index.html"), ("en.html", "/en.html")),
     (("software-studio.html", "/software-studio.html"), ("software-studio-en.html", "/software-studio-en.html")),
     (("3d-studio.html", "/3d-studio.html"), ("3d-studio-en.html", "/3d-studio-en.html")),
 )
