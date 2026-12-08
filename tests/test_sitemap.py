@@ -12,7 +12,7 @@ def test_sitemap_lists_the_homepage():
     root = ET.fromstring(read_text("sitemap.xml"))
     assert root.tag == f"{{{SITEMAP_NS['sm']}}}urlset"
     locs = [node.text.strip() for node in root.findall("sm:url/sm:loc", SITEMAP_NS)]
-    assert "https://mamourart.com/" in locs
+    assert "https://mamourart.com/index.html" in locs
     for loc in locs:
         parsed = urlparse(loc)
         assert parsed.scheme == "https", loc

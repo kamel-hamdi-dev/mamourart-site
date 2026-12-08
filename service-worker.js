@@ -7,7 +7,7 @@ const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
 // The combined historical fallback requests HTML, code and PNG artwork on a
 // client that cannot decode WebP. The standard cache keeps the full artwork.
 const PNG_ONLY = PNG_BANNER && PNG_LOGO;
-const CACHE_NAME = "mamourart-v38" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v40" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
   "/portal.html", "/portal-en.html", "/v05-portal.css", "/v05-portal.js", "/v05-media/diamond-water.webp",
@@ -275,7 +275,7 @@ self.addEventListener("fetch", event => {
     const english = ENGLISH_ROUTES.has(url.pathname) || url.searchParams.get("lang") === "en";
     return new Response(english
       ? '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Offline — Mamourart</title><h1>This page is unavailable offline</h1><p>Reconnect and try again.</p><a href="/en.html">Home</a></html>'
-      : '<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Hors ligne — Mamourart</title><h1>Cette page est indisponible hors ligne</h1><p>Reconnectez-vous puis réessayez.</p><a href="/">Accueil</a></html>',
+      : '<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Hors ligne — Mamourart</title><h1>Cette page est indisponible hors ligne</h1><p>Reconnectez-vous puis réessayez.</p><a href="/index.html">Accueil</a></html>',
       {status: 503, headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"}});
   }));
 });

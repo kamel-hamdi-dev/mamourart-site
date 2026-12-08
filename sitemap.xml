@@ -1,16 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://mamourart.com/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/" />
+    <loc>https://mamourart.com/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/index.html" />
   </url>
   <url>
     <loc>https://mamourart.com/en.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/index.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/index.html" />
   </url>
   <url>
     <loc>https://mamourart.com/software-studio.html</loc>
