@@ -1,0 +1,136 @@
+.v062-chrome {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background: #101d39;
+}
+
+.v062-chrome-optics,
+.v062-chrome-poster,
+.v062-chrome-poster img,
+.v062-chrome-video {
+  position: absolute;
+  display: block;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.v062-chrome-optics {
+  transform: translate(var(--chrome-x, 0), var(--chrome-y, 0)) scale(1.035);
+  transition: transform 650ms cubic-bezier(.16,.68,.28,1);
+}
+
+.v062-chrome-poster img,
+.v062-chrome-video { object-fit: cover; object-position: var(--chrome-position, 50% 50%); }
+.v062-chrome-video { opacity: 0; transition: opacity 380ms ease-out; }
+.v062-chrome[data-chrome-playing] .v062-chrome-video { opacity: 1; }
+
+.v062-chrome::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--chrome-scrim, linear-gradient(90deg, #0b152add 8%, #0c193079 55%, #1a284a25));
+}
+
+.v062-chrome[data-chrome-scene="home"] {
+  --chrome-position: 50% 46%;
+  --chrome-scrim: radial-gradient(ellipse at 50% 23%, #0d1a42b8 0, #12214570 42%, transparent 88%),
+    linear-gradient(180deg, #1d234791 0%, #171e450a 51%, #101b37a3 81%, #0c1930 100%);
+}
+
+.v06-broadcast .v05-wordmark picture img {
+  filter: brightness(1.075) contrast(1.035) saturate(.91) drop-shadow(0 6px 12px #080f32ab);
+}
+.v06-broadcast .v05-signature { isolation: isolate; }
+.v06-broadcast .v05-signature::before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  inset: 14% 0 -7%;
+  background: radial-gradient(ellipse 49% 47% at 50% 58%, #09163fc7, #09163f70 63%, transparent);
+}
+
+.v062-chrome[data-chrome-scene="portal"] {
+  position: fixed;
+  z-index: -1;
+  --chrome-scrim: radial-gradient(ellipse at 50% 47%, #141e4422 20%, #141e4470 72%, #0e173bd1),
+    linear-gradient(0deg,#101d3ba8 0%,transparent 23% 78%,#101d3b86);
+}
+
+body:has(> [data-chrome-scene="portal"])::before { content: none; }
+body:has(> [data-chrome-scene="portal"]) .portal-atmosphere { opacity: .46; }
+
+.v05-hero > .v062-chrome { z-index: -1; }
+.v05-hero > .v062-chrome[data-chrome-scene="studio"] { --chrome-position: 64% 51%; }
+.v05-hero > .v062-chrome[data-chrome-scene="3d"] { --chrome-position: 60% 48%; }
+.v05-hero > .v062-chrome[data-chrome-scene="lab"] { --chrome-position: 60% 54%; }
+
+.v06-broadcast .v05-hero-sculpture .v05-hero-art {
+  background: radial-gradient(ellipse at 59% 32%, #779ac354, #26355b76 45%, #101b38c2 82%);
+}
+.v06-broadcast .v05-hero-lab .v05-hero-art {
+  background: radial-gradient(ellipse at 52% 66%, #819fca59, transparent 48%),
+    radial-gradient(ellipse at 46% 41%, #3c48896a, #19294ba8 54%, #0e1930c2 91%);
+}
+
+.v062-chrome[data-chrome-scene="editorial"] {
+  --chrome-scrim: linear-gradient(0deg,#0c1930 0%,#0c1930b3 37%,transparent 100%),
+    linear-gradient(90deg,#0c1930eb 3%,#112344b0 44%,#14204532 89%);
+  inset: 0 0 auto;
+  height: clamp(26rem, 70svh, 42rem);
+  z-index: -2;
+}
+
+body.v05-legacy-skin:has(> .v062-chrome) { isolation: isolate; }
+body.v05-legacy-skin > .v062-chrome { z-index: -1; }
+body.v05-legacy-skin:has(> .v062-chrome) #main > .dark:first-child {
+  background: linear-gradient(90deg, #0d1930bb 10%, #15234134 100%);
+}
+.v05-page-about .v062-chrome { --chrome-position: 71% 57%; }
+.v05-page-contact .v062-chrome { --chrome-position: 40% 36%; }
+.v05-page-projects .v062-chrome { --chrome-position: 57% 64%; }
+.v06-broadcast .v05-index-hero {
+  background: linear-gradient(117deg,#0b172cd6,#132747a8 80%);
+}
+
+/* Slow framing around the Blender render. Paused outside the viewport. */
+.v062-chrome[data-chrome-drift] .v062-chrome-poster {
+  animation: chrome-drift 19s ease-in-out infinite;
+}
+.v062-chrome[data-chrome-drift]:not([data-broadcast-active]) .v062-chrome-poster {
+  animation-play-state: paused;
+}
+@keyframes chrome-drift {
+  0%, 100% { transform: scale(1) translate(0,0); }
+  50% { transform: scale(1.05) translate(-.5%,.55%); }
+}
+
+@media (max-width: 680px) {
+  .v06-broadcast .v05-signature::before {
+    inset-inline: -3%;
+    background: radial-gradient(ellipse 65% 49% at 50% 58%, #09163fbb, #09163f6b 63%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 13% 87%, transparent);
+  }
+  .v062-chrome[data-chrome-scene="editorial"] {
+    --chrome-scrim: linear-gradient(0deg,#0c1930 0%,#0c1930b0 57%,transparent 100%),
+      linear-gradient(90deg,#0d193bc4,#16275560);
+  }
+  .v05-hero > .v062-chrome {
+    --chrome-scrim: linear-gradient(180deg,#0c1930d9 0%,#142749a6 56%,#182c5140 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v062-chrome :is(.v062-chrome-optics, .v062-chrome-poster, .v062-chrome-video) {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .v062-chrome { display: none; }
+}

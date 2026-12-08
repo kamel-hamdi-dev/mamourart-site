@@ -1,0 +1,169 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+  color: #eef7ff;
+  background: #101f41;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(330px,1fr) auto;
+  background: radial-gradient(ellipse at 50% 46%, #234d87 0, #14294e 50%, #101b39 82%);
+}
+body::before {
+  position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
+  background: linear-gradient(180deg,#0d19379e,#1b315329 37%,#10204466 74%,#0d1937b9),
+    url("v05-media/diamond-atmosphere.webp") center / cover no-repeat;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid #d5eeff; outline-offset: 4px; }
+.visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.portal-bar {
+  position: relative; z-index: 3; width: min(1320px, calc(100% - 72px)); margin-inline: auto; min-height: 62px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.portal-bar nav, .portal-brand, .portal-controls > div, .portal-identity, .v05-flags { display: flex; align-items: center; gap: 12px; }
+.portal-brand { font-size: 13px; font-weight: 680; letter-spacing: .14em; }
+.portal-bar nav a { display: inline-grid; place-items: center; min-width: 39px; min-height: 44px; font: 13px Consolas, monospace; color: #c6daf1; }
+.portal-bar nav a[aria-current] { color: #fff; text-decoration: underline; text-underline-offset: .36em; }
+.v05-flags { gap: 7px; }
+.v05-flags svg { display: block; width: 29px; height: 19px; filter: drop-shadow(0 2px 6px #050915b2); }
+
+.portal-stage {
+  position: relative; min-width: 0; overflow: clip; isolation: isolate; container-type: size; display: grid;
+  justify-items: center; align-items: end; padding-bottom: 24px;
+}
+.portal-crossing { overflow: clip; }
+.portal-stage.is-entering { overflow: visible; z-index: 4; }
+.portal-atmosphere {
+  position: absolute; z-index: -2; inset: -10%; pointer-events: none;
+  mask-image: radial-gradient(ellipse 58% 49% at center, #000 20%, transparent 98%);
+  background:
+    radial-gradient(ellipse at 48% 47%, #769dd05e, transparent 53%),
+    radial-gradient(ellipse at 28% 42%, #4f88dc61, transparent 51%),
+    radial-gradient(ellipse at 77% 49%, #8570bd55, transparent 54%);
+}
+.portal-atmosphere::after {
+  content: ""; position: absolute; inset: 3%; opacity: .43;
+  background:
+    radial-gradient(ellipse at 23% 30%, #c4deff95, transparent 2.2%),
+    radial-gradient(ellipse at 29% 56%, #75b9ff85, transparent 4.4%),
+    radial-gradient(ellipse at 36% 34%, #bac5ff7a, transparent 3.2%),
+    radial-gradient(ellipse at 63% 28%, #aad7ffc1, transparent 2.7%),
+    radial-gradient(ellipse at 77% 42%, #d0a8f3a6, transparent 4.1%),
+    radial-gradient(ellipse at 71% 64%, #92caff8c, transparent 2.1%);
+  filter: blur(clamp(7px, 1vw, 17px));
+}
+.is-live .portal-atmosphere::after { animation: sapphire-light 14s ease-in-out infinite alternate; }
+@keyframes sapphire-light {
+  from { opacity: .32; transform: translate(-2%, 1%) scale(.98); }
+  to { opacity: .69; transform: translate(2%, -1.5%) scale(1.09); }
+}
+.portal-aperture {
+  --scene-height: min(100cqh, 116vw);
+  --orb-y: 46%;
+  --orb-width: 46%;
+  --orb-height: 81.8%;
+  width: calc(var(--scene-height) * 16 / 9); height: var(--scene-height);
+  position: absolute; left: 50%; top: 48%; translate: -50% -50%;
+}
+.portal-water { position: absolute; inset: 0; transform-origin: var(--water-x,50%) var(--water-y,var(--orb-y)); }
+.portal-media {
+  position: absolute; inset: 0;
+  mask-image: radial-gradient(ellipse 49.8% 49.8% at 50% 50%, #000 70%, #000e 82%, transparent 100%);
+  translate: 0 0;
+}
+.is-live .portal-media {
+  translate: var(--drift-x,0) var(--drift-y,0);
+  transition: translate .42s ease-out;
+}
+.portal-media > :is(img, video, canvas) {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill;
+}
+.portal-film, .portal-optics { opacity: 0; }
+.has-film .portal-film, .has-optics .portal-optics { opacity: 1; }
+.has-film .portal-poster, .has-optics :is(.portal-poster, .portal-film) { opacity: 0; }
+.portal-hit {
+  position: absolute; left: 50%; top: var(--orb-y); translate: -50% -50%;
+  width: var(--orb-width); height: var(--orb-height);
+  clip-path: ellipse(50% 50%); cursor: pointer; touch-action: manipulation;
+}
+.portal-hit:focus-visible { outline: none; }
+.portal-aperture:has(.portal-hit:focus-visible) .portal-water::after {
+  position: absolute; content: ""; left: 50%; top: var(--orb-y); translate: -50% -50%;
+  width: calc(var(--orb-width) + 1%); height: calc(var(--orb-height) + 1.8%);
+  border-radius: 50%; border: 2px solid #d5eeff; pointer-events: none;
+}
+.portal-enter {
+  position: relative; z-index: 1; display: inline-flex; gap: 18px; align-items: center;
+  min-height: 46px; padding: 10px 24px; outline-offset: 3px; border: 1px solid #b9d8f087; border-radius: 30px;
+  color: #f0f9ff; background: #102041ea; font-size: 15px; box-shadow: 0 6px 26px #0e162a75;
+}
+.portal-enter:hover, .portal-direct:hover { color: #fff; text-decoration: underline; text-underline-offset: .3em; }
+.portal-controls { flex-wrap: wrap; color: #d3e4f6; font-size: 13px; }
+.portal-controls :is(button,select) {
+  min-height: 36px; border: 1px solid #9ab6cd66; border-radius: 18px; background: #112345;
+  color: #eef7ff; padding: 6px 11px; font: inherit; cursor: pointer;
+}
+.portal-controls > div { flex-wrap: wrap; gap: 7px; }
+.portal-light {
+  position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: 0;
+  background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,43%), #e9f9ff, #87bce8 39%, #211e4c 83%);
+}
+.portal-ripple {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  clip-path: ellipse(calc(var(--orb-width) / 2) calc(var(--orb-height) / 2) at 50% var(--orb-y));
+}
+.portal-ripple::after {
+  content: ""; position: absolute; width: 22%; aspect-ratio: 1; top: var(--water-y, var(--orb-y)); left: var(--water-x,50%);
+  translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, transparent 40%, #96cbf33b 45%, transparent 48%, #ecf9ffae 52%, #8ec3fac7 54%, transparent 59%);
+}
+.is-entering .portal-water { animation: portal-depth var(--passage-time) cubic-bezier(.49,.04,.65,1) both; }
+.is-entering .portal-media { translate: 0 0; }
+.is-entering .portal-ripple::after { animation: portal-wave .92s cubic-bezier(.14,.43,.57,.97) both; }
+.is-entering .portal-ripple { opacity: 1; }
+.is-entering.has-optics .portal-ripple { opacity: .35; }
+.is-entering .portal-atmosphere { animation: portal-parallax var(--passage-time) ease-in both; }
+.portal-crossing .portal-light { animation: portal-light var(--passage-time) ease-in both; }
+.portal-crossing :is(.portal-bar,.portal-controls) { animation: portal-clear .65s ease-out both; }
+.is-entering .portal-enter { animation: portal-clear .45s ease-out both; }
+@keyframes portal-depth {
+  0% { transform: scale(1); filter: blur(0); }
+  20% { transform: scale(1.06); filter: blur(.25px); }
+  54% { transform: scale(1.82); filter: blur(.65px) brightness(1.1); }
+  78% { transform: scale(3.55); filter: blur(1.5px) brightness(1.32); }
+  100% { transform: scale(6.6); filter: blur(12px) brightness(1.52); }
+}
+@keyframes portal-parallax {
+  0% { transform: scale(1); filter: blur(0); }
+  100% { transform: scale(1.48); filter: blur(20px) brightness(1.48); }
+}
+@keyframes portal-wave { from { opacity: .92; transform: scale(.06); } to { opacity: 0; transform: scale(4.3); } }
+@keyframes portal-light {
+  0%, 47% { opacity: 0; }
+  66% { opacity: .17; }
+  84% { opacity: .59; }
+  100% { opacity: .94; }
+}
+@keyframes portal-clear { to { opacity: 0; } }
+@media (max-width: 600px) {
+  .portal-bar { width: calc(100% - 28px); }
+  .portal-controls { padding: 9px 0; gap: 9px; }
+  .portal-brand, .portal-identity { gap: 7px; }
+  .v05-flags svg { width: 23px; height: 15px; }
+  .portal-bar nav { gap: 4px; }
+  .portal-bar nav a { min-width: 28px; }
+  .portal-stage { padding-bottom: clamp(22px, 8svh, 66px); }
+}
+@media (forced-colors: active) {
+  .portal-aperture:has(.portal-hit:focus-visible) .portal-water::after { border-color: Highlight; }
+  .portal-enter, .portal-controls :is(button,select) { border-color: ButtonText; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

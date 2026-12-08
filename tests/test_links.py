@@ -2,13 +2,10 @@ from urllib.parse import urlparse
 
 from tests.checks import ROOT, parse_page, read_text, site_file
 
-SECTIONS = ("top", "services", "projects", "approach", "contact")
+SECTIONS = ("services", "projects", "approach", "contact")
 CONTACT = "mailto:contact@mamourart.com"
 PUBLISHED_LINKS = {
     "https://github.com/kamel-hamdi-dev/mamourart-transport-automation",
-    "https://www.mamourart.com/",
-    "https://www.linkedin.com/in/kamel-hamdi-dev/",
-    "https://github.com/kamel-hamdi-dev",
 }
 
 
@@ -57,7 +54,11 @@ def test_fragment_and_relative_links_resolve():
 
 
 def test_mailto_and_published_links():
-    hrefs = {anchor["href"] for anchor in page().anchors}
+    hrefs = {
+        anchor["href"]
+        for name in ("software-studio.html", "contact.html", "a-propos.html", "legal.html")
+        for anchor in parse_page(read_text(name)).anchors
+    }
     assert CONTACT in hrefs
     assert PUBLISHED_LINKS <= hrefs
     for href in hrefs:

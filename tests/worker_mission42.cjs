@@ -1,5 +1,6 @@
 // Behavioral service-worker model. No network request is made by this harness.
 const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
@@ -16,17 +17,36 @@ function mimeFor(url) {
 
 const ORIGIN = 'https://mamourart.test';
 const STUDIO_PAGES = ['/software-studio.html', '/software-studio-en.html', '/3d-studio.html', '/3d-studio-en.html'];
-const STUDIO_ASSETS = ['/3d-studio.css', '/3d-studio.js', '/3d-studio-icons.svg',
-  '/sapphire-liquid-glass.webp', '/mamourart-home.css', '/mamourart-home.js', '/mamourart-logo-180.webp',
-  '/mamourart-liquid.css', '/mamourart-liquid.js', '/mamourart-nav.css', '/mamourart-nav.js', '/sapphire-process.svg',
-  '/sapphire-liquid-glass-portrait.webp', '/mamourart-profil-accueil.webp', '/mamourart-profil-logiciel.webp', '/mamourart-profil-eau.webp'];
-const PRECACHE = ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html',
-  '/fret-alerts-demo.html', '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', '/logo.webp', '/banner.webp', '/manifest.json',
-  '/icon-192.png', '/icon-512.png', '/favicon.ico', ...STUDIO_PAGES, ...STUDIO_ASSETS];
 const [workerPath, scenario = 'runtime'] = process.argv.slice(2);
 let source = fs.readFileSync(workerPath, 'utf8');
 const pngVariant = scenario === 'png-variant';
-if (pngVariant) for (const stem of ['logo', 'banner', 'sapphire-liquid-glass', 'mamourart-logo-180', 'sapphire-liquid-glass-portrait', 'mamourart-profil-accueil', 'mamourart-profil-logiciel', 'mamourart-profil-eau']) PRECACHE[PRECACHE.indexOf('/' + stem + '.webp')] = '/' + stem + '.png';
+const VARIANT_IMAGES = ['banner', 'sapphire-liquid-glass', 'sapphire-liquid-glass-portrait',
+  'mamourart-profil-accueil', 'mamourart-profil-logiciel', 'mamourart-profil-eau'];
+const EXTRA_PAGES = ['/portal.html', '/portal-en.html', '/projets.html', '/projects.html', '/innovation.html',
+  '/innovation-en.html', '/a-propos.html', '/about.html', '/contact.html', '/contact-en.html'];
+const OFFLINE_PAGES = ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html', '/fret-alerts-demo.html',
+  '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', ...STUDIO_PAGES, ...EXTRA_PAGES];
+const CHROME_POSTERS = ['home', 'portal', 'studio', '3d', 'lab', 'editorial']
+  .flatMap(stem => [`/v05-media/chrome-${stem}.webp`, `/v05-media/chrome-${stem}-mobile.webp`]);
+const OFFLINE_ASSETS = [
+  '/v05-portal.css', '/v05-portal.js', '/v05-media/diamond-water.webp', '/v05-media/diamond-atmosphere.webp',
+  '/v06-broadcast.js', '/v06-broadcast.css', '/v06-portal.css', '/v06-portal.js', '/v05-media/broadcast-water.webp',
+  '/v05-media/broadcast-atmosphere.webp', '/v05-media/broadcast-crystal.webp', '/v05-media/broadcast-crystal-mobile.webp',
+  '/v062-chrome.css', '/v062-chrome.js', ...CHROME_POSTERS, '/v05-media/broadcast-innovation.webp',
+  '/v05-media/broadcast-network.webp', '/v05-media/broadcast-network-mobile.webp', '/v05-crystal.js',
+  '/v05-media/crystal-wordmark.webp', '/v05-media/crystal-wordmark-mobile.webp', '/v05-media/crystal-liquid.webp',
+  '/v05-media/crystal-liquid-mobile.webp', '/v05.css', '/v05.js', '/v05-studios.css', '/v05-showroom.js', '/v05-liquid.js',
+  '/mamourart-nav.css', '/mamourart-nav.js', '/mamourart-logo-180.png', '/mamourart-logo-180.webp', '/3d-studio-icons.svg',
+  '/sapphire-process.svg', '/v05-media/mamourart-wordmark.webp', '/v05-media/liquid-metal-wide.webp', '/v05-media/sapphire-full.webp',
+  '/v05-media/software-landscape.webp', '/v05-media/software-landscape-mobile.webp', '/v05-media/lab-optics.webp',
+  '/dashboard.webp', '/gps-ai-preview.webp', '/fret-alerts-preview.webp', '/manifest.json', '/icon-192.png', '/icon-512.png',
+  '/favicon.ico', '/apple-touch-icon.png', '/favicon-32x32.png', ...VARIANT_IMAGES.map(stem => `/${stem}.${pngVariant ? 'png' : 'webp'}`),
+  ...(pngVariant ? ['/logo.png'] : []),
+].filter(name => !pngVariant || !name.endsWith('.webp'));
+const PRECACHE = [...OFFLINE_PAGES, ...OFFLINE_ASSETS];
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const rasterFixtures = new Set(OFFLINE_ASSETS.filter(name => /\.(webp|png)$/.test(name))
+  .map(name => `${mimeFor(ORIGIN + name)}:${digest(resource(name))}`));
 const current = source.match(/CACHE_NAME\s*=\s*['"]([^'"]+)/)[1] + (pngVariant ? '-png-logo-png' : '');
 const version = Number(current.match(/\d+/)[0]);
 const previous = `mamourart-v${version - 1}`;
@@ -71,7 +91,7 @@ async function fetchResponse(request, options = {}) {
   const method = options.method ?? request.method ?? 'GET';
   fetched.push({url, method, options});
   assert.equal(method, 'GET', 'precache and runtime network requests must remain GET');
-  assert.equal(options.cache ?? request.cache, /^\/(banner|logo)\./.test(new URL(url).pathname) ? 'force-cache' : 'no-cache', 'only selected banner/logo may reuse HTTP cache');
+  assert.equal(options.cache ?? request.cache, 'no-cache', 'the public response must be revalidated');
   if (!online || (scenario === 'network' && new URL(url).pathname === '/legal.html')) throw Error('network unavailable');
   const candidate = new URL(url).pathname === '/legal.html';
   let config = {status, headers, redirected, type: responseType};
@@ -109,9 +129,9 @@ async function fetchResponse(request, options = {}) {
     if (scenario === 'image-wrong-mime') config.headers = {'Content-Type': 'text/html'};
   }
   const studioAsset = {
-    'studio-css-wrong-mime': ['/3d-studio.css', {headers: {'Content-Type': 'text/html'}}],
-    'studio-css-invalid': ['/3d-studio.css', {body: '<html>missing stylesheet</html>'}],
-    'studio-js-invalid': ['/3d-studio.js', {body: '<html>missing script</html>'}],
+    'studio-css-wrong-mime': ['/v05-studios.css', {headers: {'Content-Type': 'text/html'}}],
+    'studio-css-invalid': ['/v05-studios.css', {body: '<html>missing stylesheet</html>'}],
+    'studio-js-invalid': ['/v05-showroom.js', {body: '<html>missing script</html>'}],
     'studio-svg-truncated': ['/sapphire-process.svg', {body: '<svg xmlns="http://www.w3.org/2000/svg"><path'}]
   }[scenario];
   if (studioAsset?.[0] === new URL(url).pathname) Object.assign(config, studioAsset[1]);
@@ -131,11 +151,11 @@ function cacheFor(name) {
         const response = await fetchResponse(request, {cache: 'no-cache'});
         if (!response.ok || response.headers.get('Vary')?.includes('*')) throw Error('addAll rejected response');
         const body = await response.arrayBuffer();
-        return [requestURL(request), makeResponse(requestURL(request), {body, url:response.url,
+        return [requestURL(request), body, makeResponse(requestURL(request), {body, url:response.url,
           type:response.type, redirected:response.redirected, status:response.status,
           headers:Object.fromEntries(response.headers)})];
       }));
-      for (const [url, response] of candidates) { entries.set(url, response.clone()); writes.push({url, response, body: Buffer.from(body)}); }
+      for (const [url, body, response] of candidates) { entries.set(url, response.clone()); writes.push({url, response, body: Buffer.from(body)}); }
     },
     async put(request, response) {
       if (failPut || (failPutAt && ++putAttempts === failPutAt)) throw Error('cache write failed');
@@ -150,7 +170,7 @@ function cacheFor(name) {
         entries.set(url, makeResponse(url, {body: 'corrupt stored bytes'}));
       }
     },
-    async keys() { return [...entries.keys()]; },
+    async keys() { return [...entries.keys()].map(url => new Request(url)); },
     async delete(request) { return failEntryDelete ? Promise.reject(Error('entry cleanup failed')) : entries.delete(requestURL(request)); },
     async match(request) {
       if (failMatch) throw Error('cache read failed');
@@ -175,18 +195,15 @@ const context = {
   // Node has no browser image decoder. Accept only the exact official image
   // fixtures here; Chromium tests exercise createImageBitmap on real payloads.
   createImageBitmap: async blob => {
-    if (pngVariant) assert.notEqual(blob.type, 'image/webp', 'a browser without WebP must never need to decode a precache WebP');
     const bytes = Buffer.from(await blob.arrayBuffer());
-    assert.ok(['logo.png','logo.webp','banner.webp','banner.png','icon-192.png','icon-512.png','favicon.ico','dashboard.webp',
-      'sapphire-liquid-glass.webp','sapphire-liquid-glass.png','mamourart-logo-180.webp','mamourart-logo-180.png',
-      'sapphire-liquid-glass-portrait.webp', 'sapphire-liquid-glass-portrait.png', 'mamourart-profil-accueil.webp', 'mamourart-profil-accueil.png', 'mamourart-profil-logiciel.webp', 'mamourart-profil-logiciel.png', 'mamourart-profil-eau.webp', 'mamourart-profil-eau.png']
-      .some(name => bytes.equals(fs.readFileSync(path.join(ROOT, name)))), 'invalid image fixture');
+    assert.ok(rasterFixtures.has(`${blob.type}:${digest(bytes)}`), 'invalid image fixture');
     return {width:1,height:1,close(){}};
   },
   self: {location: {origin: ORIGIN, href: ORIGIN + '/service-worker.js' + (pngVariant ? '?banner=png&logo=png' : '')}, addEventListener: (name, callback) => events[name] = callback,
     skipWaiting: async () => { skipWaiting++; }, clients: {claim: async () => { claimed++; }}},
   caches: {
     open: async name => { if (failOpen) throw Error('cache unavailable'); return cacheFor(name); },
+    match: async (request, {cacheName}) => stores.has(cacheName) ? cacheFor(cacheName).match(request) : undefined,
     keys: async () => [...stores.keys()],
     delete: async name => { if (failDelete) throw Error('cache cleanup failed'); removed.push(name); return stores.delete(name); }
   },
@@ -204,10 +221,14 @@ async function lifecycle(name) {
   return completion;
 }
 
-async function request(path, method = 'GET', mode = 'navigate') {
+async function request(path, method = 'GET', mode = 'navigate', headers = {}) {
   let completion;
-  events.fetch({request: {url: new URL(path, ORIGIN).href, method, mode}, respondWith: promise => completion = promise});
-  return completion ? await completion : null;
+  const pending = [];
+  events.fetch({request: {url: new URL(path, ORIGIN).href, method, mode, headers: new Headers(headers)},
+    respondWith: promise => completion = promise, waitUntil: promise => pending.push(promise)});
+  const result = completion ? await completion : null;
+  await Promise.all(pending);
+  return result;
 }
 
 function previousPreserved() {
@@ -241,7 +262,7 @@ async function installScenario() {
       return;
     }
     await lifecycle('activate');
-    assert.equal(claimed, 1); assert.ok(!stores.has(previous));
+    assert.equal(claimed, 1); previousPreserved();
     assert.ok(stores.has(current));
     for (const name of ['other-app', 'mamourart-vx', 'mamourart-v5-extra']) assert.ok(stores.has(name), name);
     online = false;
@@ -252,11 +273,11 @@ async function installScenario() {
     assert.equal((await request('/index.html')).status, 200);
     return;
   }
-  const expectedError = injection[scenario] ? /^Invalid public precache URL$/ :
+  const expectedError = injection[scenario] ? /^Invalid precache route$/ :
     scenario === 'network' ? /^network unavailable$/ :
     scenario === 'stored-corruption' ? /^Invalid stored precache response$/ :
     scenario === 'cache-open' ? /^cache unavailable$/ :
-    ['cache-write', 'cleanup-failure', 'cleanup-total-failure'].includes(scenario) ? /^cache write failed$/ : /^Unsafe precache response$/;
+    ['cache-write', 'cleanup-failure', 'cleanup-total-failure'].includes(scenario) ? /^cache write failed$/ : /^Unreadable precache response for \//;
   await assert.rejects(lifecycle('install'), error => {
     assert.match(error.message, expectedError, scenario + ' must fail for its intended cause');
     return true;
@@ -302,17 +323,17 @@ async function runtimeScenario() {
   online = true;
   await lifecycle('install'); await lifecycle('activate');
   assert.equal(skipWaiting, 1); assert.equal(claimed, 1);
-  assert.ok(removed.includes(previous)); assert.ok(removed.includes('mamourart-v4'));
+  previousPreserved(); assert.ok(stores.has('mamourart-v4'));
   for (const name of ['other-app', 'mamourart-vx', 'mamourart-v5-extra']) assert.ok(stores.has(name));
   const data = stores.get(current);
   assert.deepEqual([...data.keys()].sort(), PRECACHE.map(path => ORIGIN + path).sort());
   online = false;
-  for (const path of STUDIO_ASSETS) {
+  for (const path of OFFLINE_ASSETS) {
     const offline = await request(path, 'GET', 'cors');
     assert.equal(await offline.text(), expectedText(path));
     assert.equal(offline.headers.get('Content-Type'), mimeFor(ORIGIN + path));
   }
-  for (const path of ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html', '/fret-alerts-demo.html', '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', ...STUDIO_PAGES]) {
+  for (const path of OFFLINE_PAGES) {
     assert.equal(await (await request(path)).text(), expectedText(path));
     data.delete(ORIGIN + path);
     const missing = await request(path); assert.equal(missing.status, 503);
@@ -334,6 +355,7 @@ async function runtimeScenario() {
   for (const path of ['/', '/index.html', '/en.html']) for (const result of ['sent', 'error'])
     assert.equal(await request(path + '?contact_status=' + result), null);
   for (const method of ['POST', 'HEAD', 'OPTIONS']) assert.equal(await request('/index.html', method), null);
+  assert.equal(await request('/v05-media/chrome-loop.mp4', 'GET', 'cors', {Range: 'bytes=0-64'}), null);
   assert.equal(fetched.length, beforeBypass);
   // Invalid runtime bodies must never replace a previously valid offline page.
   online = true; await request('/legal.html');

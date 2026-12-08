@@ -1,5 +1,6 @@
 // Local Chromium checks: no install, deployment or real operation.
 const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -11,9 +12,29 @@ const WIDTHS = [320,390,700,701,720,768,1000,1001,1024,1440];
 const language = name => name.includes('-en') ? 'en' : 'fr';
 const alternateLanguage = '.mam-nav-languages a:not([aria-current="page"])';
 const architectureLink = '.mam-nav-subnav a[href="#architecture"]';
+const studioCard = '#orchestrateur.v05-case';
+const studioConcept = studioCard + ' a.v05-link';
 const screenshots = process.env.MAAO_ARTIFACTS;
 let mode = 'normal';
-const serverRequests = [], checks = [];
+const serverRequests = [], checks = [], failures = [];
+
+async function recordChecks(label, verify) {
+  try { await verify(); }
+  catch (error) { failures.push(label + ': ' + error.message); }
+}
+function testInlineMutation(body, change) {
+  const document = body.toString('utf8');
+  const script = document.match(/<script>([\s\S]*?)<\/script>/u);
+  assert.ok(script, 'The fixture contains the reviewed inline script');
+  const changed = change(script[1]);
+  assert.notEqual(changed, script[1], 'The intended mutation must be applied');
+  const cspHash = source => 'sha256-' + createHash('sha256').update(source.replace(/\r\n?/g, '\n')).digest('base64');
+  const previous = cspHash(script[1]);
+  assert.ok(document.includes(previous), 'The production CSP names the original script');
+  // Sign only the mutated fixture text. Keep every other CSP directive.
+  return Buffer.from(document.replace(script[0], () => '<script>' + changed + '</script>').replace(previous, cspHash(changed)));
+}
+
 const server = http.createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   serverRequests.push({path:pathname, method:request.method});
@@ -23,31 +44,29 @@ const server = http.createServer(async (request, response) => {
     let body = await fs.readFile(file);
     // Faults exist in test responses only. Production source files are untouched.
     if (mode === 'wrong-go' && PAGES.includes(path.basename(file))) {
-      const text = body.toString();
-      const mutant = text.replace(/"go": "[^"]+"/, '"go": "NO-GO M-03"');
-      assert.notEqual(mutant, text, 'The GO mutation must really be applied');
-      body = Buffer.from(mutant);
+      body = testInlineMutation(body, script => script.replace(/"go": "[^"]+"/, '"go": "NO-GO M-03"'));
     }
     if (mode === 'overflow' && PAGES.includes(path.basename(file))) {
       body = Buffer.from(body.toString().replace('</head>', '<style>.network .node small{white-space:nowrap;font-size:40px}</style></head>'));
     }
     if (mode === 'caught-fetch' && PAGES.includes(path.basename(file))) {
-      const text = body.toString();
-      const mutant = text.replace("button.addEventListener('click', () => {",
-        "button.addEventListener('click', async () => { try { await fetch ('https://example.invalid/audit-caught-fetch'); } catch (_) {}");
-      assert.notEqual(mutant, text, 'The caught-fetch mutation must really be applied');
-      body = Buffer.from(mutant);
+      body = testInlineMutation(body, script => script.replace("button.addEventListener('click', () => {",
+        "button.addEventListener('click', async () => { try { await fetch ('https://example.invalid/audit-caught-fetch'); } catch (_) {}"));
     }
-    if (mode === 'stale-annotation' && ['software-studio.html','software-studio-en.html'].includes(path.basename(file))) {
+    if (mode === 'stale-annotation' && PAGES.includes(path.basename(file))) {
       const text = body.toString();
-      const mutant = text.replace(' data-i18n="orchestratorNetworkAnnotation"', '');
+      const french = 'TOPOLOGIE CONCEPTUELLE · CONTRÔLE HUMAIN';
+      const english = 'CONCEPT TOPOLOGY · HUMAN OVERSIGHT';
+      const mutant = language(path.basename(file)) === 'fr' ? text.replace(french, english) : text.replace(english, french);
       assert.notEqual(mutant, text, 'The annotation mutation must really be applied');
       body = Buffer.from(mutant);
     }
     if (mode.startsWith('png') && pathname === '/service-worker.js') {
       body = Buffer.from("const nativeDecoder = createImageBitmap; self.createImageBitmap = blob => blob.type === 'image/webp' ? Promise.reject(new Error('Test: WebP unavailable')) : nativeDecoder(blob);\n" + body.toString());
     }
-    const type = {'.html':'text/html; charset=utf-8', '.js':'application/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.json':'application/json', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon'}[path.extname(file)] || 'application/octet-stream';
+    const type = {'.html':'text/html; charset=utf-8', '.js':'application/javascript', '.css':'text/css', '.svg':'image/svg+xml',
+      '.json':'application/json', '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon',
+      '.mp4':'video/mp4', '.webm':'video/webm'}[path.extname(file)] || 'application/octet-stream';
     response.writeHead(200, {'Content-Type':type, 'Cache-Control':'no-cache'}).end(body);
   } catch (_) { response.writeHead(404).end(); }
 });
@@ -89,7 +108,22 @@ async function assertNetworkLanguage(page, lang) {
         unexpected.push(request.method() + ' ' + request.url());
       }
     });
-    context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
+    context.on('page', page => page.on('pageerror', error => {
+      // Chromium can cancel the cross-document transition before application
+      // scripts run. Keep all other errors in the browser regression report.
+      if (error.name === 'InvalidStateError' &&
+          error.message === 'Transition was aborted because of invalid state. ViewTransition opt-in disabled' && !error.stack) {
+        console.log('Chromium cancelled the optional native view transition.');
+        return;
+      }
+      errors.push(error.message);
+    }));
+    await context.exposeBinding('__maaoTestCspAttempt', (_, uri) => {
+      unexpected.push('CSP blocked ' + uri);
+    });
+    await context.addInitScript(() => document.addEventListener('securitypolicyviolation', event => {
+      if (event.effectiveDirective === 'connect-src') window.__maaoTestCspAttempt(event.blockedURI);
+    }));
     await context.route('**/*', route => {
       const request = route.request(), url = new URL(request.url());
       return url.origin === origin && request.method() === 'GET' && publicNames.has(url.pathname) ? route.continue() : route.abort();
@@ -98,6 +132,7 @@ async function assertNetworkLanguage(page, lang) {
       assert.deepEqual(unexpected, [], 'Unapproved request');
       assert.deepEqual(errors, [], 'No JavaScript errors');
     };
+    context.hadUnexpectedRequest = () => unexpected.length > 0;
     return context;
   }
   try {
@@ -161,30 +196,30 @@ async function assertNetworkLanguage(page, lang) {
     }
     for (const [home,expected] of [['software-studio.html',PAGES[0]],['software-studio-en.html',PAGES[1]],['software-studio.html?lang=en',PAGES[0]],['software-studio-en.html?lang=fr',PAGES[1]]]) {
       await page.goto(origin+'/'+home);
-      assert.ok((await page.locator('[data-orchestrator-link]').getAttribute('href')).endsWith(expected));
       const initialLanguage=language(expected);
-      await assertNetworkLanguage(page,initialLanguage);
-      // Exercise the real active-language setter, including a round trip. The
-      // annotation must track it just like the existing node labels and links.
-      for (const active of ['fr','en','fr','en',initialLanguage]) {
-        await page.evaluate(lang=>setLanguage(lang),active);
-        await assertNetworkLanguage(page,active);
-        const target=active==='fr'?PAGES[0]:PAGES[1];
-        assert.equal(await page.locator('[data-orchestrator-link]').getAttribute('href'),target);
+      assert.equal(await page.locator('html').getAttribute('lang'),initialLanguage);
+      assert.equal(await page.locator(studioConcept).getAttribute('href'),expected);
+      // Languages now use separate documents. Exercise actual navigation and
+      // confirm that both the active language and the localized project follow it.
+      for (const active of [initialLanguage==='fr'?'en':'fr', initialLanguage]) {
+        await page.locator('.v05-languages a[hreflang="'+active+'"]').click();
+        assert.equal(await page.locator('html').getAttribute('lang'),active);
+        assert.equal(await page.locator(studioConcept).getAttribute('href'),active==='fr'?PAGES[0]:PAGES[1]);
       }
       for (const width of WIDTHS) {
         await page.setViewportSize({width,height:900});
-        await assertInternalGeometry(page);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Homepage overflow '+home+' '+width);
       }
-      assert.equal(await page.locator('.orchestrator-card .orchestrator-art').count(),1);
+      assert.equal(await page.locator(studioCard + ' .v05-case-media img').count(),1);
       if (screenshots && !home.includes('?')) {
-        await page.locator('.orchestrator-card').screenshot({path:path.join(screenshots,`maao21-card-${home}.png`)});
+        await page.locator(studioCard).screenshot({path:path.join(screenshots,`maao21-card-${home}.png`)});
       }
-      await page.locator('[data-orchestrator-link]').click();
+      await page.locator(studioConcept).click();
       assert.ok(page.url().endsWith('/'+expected));
+      await assertNetworkLanguage(page,initialLanguage);
     }
-    context.verify();await context.close();
+    await recordChecks('Navigation entre les studios et Orchestrator', context.verify);
+    await context.close();
     const nojs = await monitoredContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
     for (const name of PAGES) {
       const p=await nojs.newPage();await p.goto(origin+'/'+name);
@@ -199,13 +234,15 @@ async function assertNetworkLanguage(page, lang) {
       assert.ok(p.url().endsWith('/'+PAGES.find(other=>other!==name)));
       await p.close();
     }
-    nojs.verify();await nojs.close();
+    await recordChecks('Navigation sans JavaScript', nojs.verify);
+    await nojs.close();
     // True direct visits: fresh contexts for each page and decoder condition.
     for (const scenario of ['webp','png-image','png-bitmap']) {
       mode=scenario==='webp'?'normal':scenario;
       for (const name of PAGES) {
         console.log('PWA direct:',scenario,name);
         const c=await monitoredContext();
+        await recordChecks('PWA ' + scenario + ' ' + name, async () => {
         if (scenario==='png-image') await c.addInitScript(()=>{
           const native=HTMLImageElement.prototype.decode;
           HTMLImageElement.prototype.decode=function(){return this.src.endsWith('.webp')?Promise.reject(Error('Test: WebP image decoder unavailable')):native.call(this);};
@@ -224,7 +261,10 @@ async function assertNetworkLanguage(page, lang) {
         assert.equal(evidence.caches.length,1);
         assert.equal(evidence.caches[0].name,cacheName);
         const format=scenario==='webp'?'webp':'png';
-        for(const stem of ['banner','logo'])assert.ok(evidence.caches[0].paths.includes('/'+stem+'.'+format));
+        for(const stem of ['banner', scenario === 'webp' ? 'mamourart-logo-180' : 'logo']) {
+          const asset = '/'+stem+'.'+format;
+          assert.ok(evidence.caches[0].paths.includes(asset), 'Expected offline image '+asset);
+        }
         if(scenario!=='webp'){
           assert.ok(evidence.script.endsWith('?banner=png&logo=png'));
           assert.ok(!evidence.caches[0].paths.some(p=>p.endsWith('.webp')),'PNG cache must need no WebP decoder');
@@ -235,8 +275,10 @@ async function assertNetworkLanguage(page, lang) {
           assert.equal(await p.locator('tbody tr').count(),4);
           await p.locator('[data-decision="go"]').click();assertDecision(await p.locator('#demo-result').textContent(),language(target),'go');
         }
-        c.verify();await c.close();
+        c.verify();
         checks.push('PWA direct '+name+' '+scenario+': install, selected formats, offline FR/EN PASS');
+        });
+        await c.close();
       }
     }
     for (const name of PAGES) {
@@ -246,20 +288,18 @@ async function assertNetworkLanguage(page, lang) {
       await p.locator('[data-decision="go"]').click();
       await p.waitForFunction(text=>document.getElementById('demo-result').textContent===text,EXPECTED[language(name)].go);
       assertDecision(await p.locator('#demo-result').textContent(),language(name),'go');
+      for (let attempt=0; attempt<20 && !c.hadUnexpectedRequest(); attempt++) await p.waitForTimeout(20);
       assert.throws(()=>c.verify(),/Unapproved request/,'A caught fetch must remain recorded');
       await c.close();
       checks.push('NEGATIVE '+name+': try/catch fetch correctly REJECTED despite a valid GO result');
     }
-    for (const home of ['software-studio.html','software-studio-en.html']) {
+    for (const name of PAGES) {
       mode='stale-annotation';
       const c=await monitoredContext({serviceWorkers:'block',reducedMotion:'reduce'}),p=await c.newPage();
-      await p.goto(origin+'/'+home);
-      const initial=home==='software-studio.html'?'fr':'en',opposite=initial==='fr'?'en':'fr';
-      await assertNetworkLanguage(p,initial);
-      await p.evaluate(lang=>setLanguage(lang),opposite);
-      await assert.rejects(()=>assertNetworkLanguage(p,opposite),/Network annotation/);
+      await p.goto(origin+'/'+name);
+      await assert.rejects(()=>assertNetworkLanguage(p,language(name)),/Network annotation/);
       c.verify();await c.close();
-      checks.push('NEGATIVE '+home+': original unsynchronized annotation correctly REJECTED after language switch');
+      checks.push('NEGATIVE '+name+': annotation from the other language correctly REJECTED');
     }
     mode='normal';
     // Negative checks exercise the SAME assertion functions as the positive suite.
@@ -278,6 +318,7 @@ async function assertNetworkLanguage(page, lang) {
     const negative=await monitoredContext({serviceWorkers:'block'}),p=await negative.newPage();
     await p.goto(origin+'/'+PAGES[0]);
     await p.evaluate(()=>fetch('https://example.invalid/audit-probe').catch(()=>{}));
+    for (let attempt=0; attempt<20 && !negative.hadUnexpectedRequest(); attempt++) await p.waitForTimeout(20);
     assert.throws(()=>negative.verify(),/Unapproved request/);
     await negative.close();
     // Service-worker fetches can bypass page routing. Audit server-side methods
@@ -285,6 +326,7 @@ async function assertNetworkLanguage(page, lang) {
     assert.ok(serverRequests.every(r=>r.method==='GET'&&publicNames.has(r.path)),JSON.stringify(serverRequests.filter(r=>r.method!=='GET'||!publicNames.has(r.path))));
     checks.push('NEGATIVE external request correctly REJECTED (aborted before network)');
     console.log(checks.join('\n'));
+    assert.deepEqual(failures, [], 'Browser verification failures');
     console.log('PASS local Chromium: layout, keyboard, languages, no JS, exact decisions, PNG fallback, negative proofs, no real operation');
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

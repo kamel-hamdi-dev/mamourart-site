@@ -10,10 +10,14 @@ def test_php_redirects_to_visible_status_in_public_site():
 
 
 def test_status_is_focusable_and_scrolls_after_load():
-    html = read_text("software-studio.html")
-    assert 'id="quoteResult" role="status" aria-live="polite" tabindex="-1"' in html
-    assert "scroll-margin-top:calc(var(--header) + 28px)" in html
-    assert 'window.location.hash === "#quoteResult"' in html
-    assert 'result.scrollIntoView({block: "center", behavior: "auto"});' in html
-    assert 'result.focus({preventScroll: true});' in html
-    assert 'submittedStatus === "sent" || submittedStatus === "error"' in html
+    for name in ("index.html", "en.html"):
+        html = read_text(name)
+        assert 'id="quoteResult" role="status" tabindex="-1" hidden' in html
+        assert 'data-sent=' in html and 'data-error=' in html
+        assert 'src="v05.js" defer' in html
+    script = read_text("v05.js")
+    assert "status === 'sent' || status === 'error'" in script
+    assert "result.textContent = result.dataset[status]" in script
+    assert "result.hidden = false" in script
+    assert "requestAnimationFrame(() => result.focus())" in script
+

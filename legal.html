@@ -2,6 +2,9 @@
 <html data-liquid="calm" lang="fr">
 <head>
   <meta charset="utf-8">
+<meta data-v06-csp http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-tbD3m/tN8IRmFLP2nQH85AQBnx+lh0sQ9tsJp/n/uNA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
+
+
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="index,follow">
   <meta name="description" content="Mentions légales et politique de confidentialité du formulaire de contact Mamourart.">
@@ -23,11 +26,16 @@
   </style>
   <noscript><style>article[hidden]{display:block!important}</style></noscript>
   <link rel="stylesheet" href="mamourart-liquid.css">
-  <script src="mamourart-liquid.js" defer></script>
+  <link rel="stylesheet" href="v05.css">
+  <script src="v05-liquid.js" defer></script><script src="v06-broadcast.js" defer></script>
   <link rel="stylesheet" href="mamourart-nav.css">
   <script defer src="mamourart-nav.js"></script>
+<link rel="stylesheet" href="v06-broadcast.css">
+<link rel="stylesheet" href="v062-chrome.css">
+<script src="v062-chrome.js" defer></script>
 </head>
-<body>
+<body class="v06-broadcast v05-legacy-skin">
+<div class="v062-chrome" data-chrome-scene="editorial" aria-hidden="true"><div class="v062-chrome-optics"><picture class="v062-chrome-poster"><source media="(max-width: 680px)" srcset="v05-media/chrome-editorial-mobile.webp"><img src="v05-media/chrome-editorial.webp" width="1440" height="810" alt="" decoding="async" fetchpriority="low"></picture></div></div>
 <header class="mam-nav-header" data-mam-nav-localized>
   <div class="mam-nav-wrap">
     <a class="mam-nav-brand" href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html">
@@ -44,10 +52,10 @@
       <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
       <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
       <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
-      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
-      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
-      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
-      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+      <a href="projets.html" data-mam-href-fr="projets.html" data-mam-href-en="projects.html"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="innovation.html" data-mam-href-fr="innovation.html" data-mam-href-en="innovation-en.html"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="a-propos.html" data-mam-href-fr="a-propos.html" data-mam-href-en="about.html"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="contact.html" data-mam-href-fr="contact.html" data-mam-href-en="contact-en.html"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
     </nav>
     <nav class="mam-nav-languages" aria-label="Langue" data-mam-label-fr="Langue" data-mam-label-en="Language">
       <a id="legalFr" href="legal.html?lang=fr#legal-fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
@@ -57,7 +65,7 @@
 </header>
 <main class="wrap">
   <article data-legal-lang="fr">
-    <h1>Mentions légales et confidentialité</h1>
+    <h1 data-broadcast-reveal>Mentions légales et confidentialité</h1>
     <p class="intro">Mamourart — informations relatives à l'éditeur du site et aux données envoyées par le formulaire de contact.</p>
     <section class="section" aria-labelledby="legal-fr-title">
       <h2 id="legal-fr">Mentions légales</h2>
@@ -150,17 +158,24 @@
       <a href="index.html" data-mam-href-fr="index.html" data-mam-href-en="en.html"><span data-mam-text-fr="Accueil" data-mam-text-en="Home">Accueil</span></a>
       <a href="software-studio.html" data-mam-href-fr="software-studio.html" data-mam-href-en="software-studio-en.html"><span data-mam-text-fr="Studio logiciel" data-mam-text-en="Software Studio">Studio logiciel</span></a>
       <a href="3d-studio.html" data-mam-href-fr="3d-studio.html" data-mam-href-en="3d-studio-en.html"><span data-mam-text-fr="Studio 3D" data-mam-text-en="3D Studio">Studio 3D</span></a>
-      <a href="software-studio.html#projects" data-mam-href-fr="software-studio.html#projects" data-mam-href-en="software-studio-en.html#projects"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
-      <a href="index.html#innovation" data-mam-href-fr="index.html#innovation" data-mam-href-en="en.html#innovation"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
-      <a href="software-studio.html#about" data-mam-href-fr="software-studio.html#about" data-mam-href-en="software-studio-en.html#about"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
-      <a href="software-studio.html#contact" data-mam-href-fr="software-studio.html#contact" data-mam-href-en="software-studio-en.html#contact"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
+      <a href="projets.html" data-mam-href-fr="projets.html" data-mam-href-en="projects.html"><span data-mam-text-fr="Projets" data-mam-text-en="Projects">Projets</span></a>
+      <a href="innovation.html" data-mam-href-fr="innovation.html" data-mam-href-en="innovation-en.html"><span data-mam-text-fr="Innovation Lab" data-mam-text-en="Innovation Lab">Innovation Lab</span></a>
+      <a href="a-propos.html" data-mam-href-fr="a-propos.html" data-mam-href-en="about.html"><span data-mam-text-fr="À propos" data-mam-text-en="About">À propos</span></a>
+      <a href="contact.html" data-mam-href-fr="contact.html" data-mam-href-en="contact-en.html"><span data-mam-text-fr="Contact" data-mam-text-en="Contact">Contact</span></a>
       <a href="software-studio.html#services" data-mam-href-fr="software-studio.html#services" data-mam-href-en="software-studio-en.html#services"><span data-mam-text-fr="Services" data-mam-text-en="Services">Services</span></a>
       <a href="software-studio.html#approach" data-mam-href-fr="software-studio.html#approach" data-mam-href-en="software-studio-en.html#approach"><span data-mam-text-fr="Approche" data-mam-text-en="Approach">Approche</span></a>
       <a href="legal.html?lang=fr#legal-fr" data-mam-href-fr="legal.html?lang=fr#legal-fr" data-mam-href-en="legal.html?lang=en#legal-en"><span data-mam-text-fr="Mentions légales" data-mam-text-en="Legal notices">Mentions légales</span></a>
       <a href="legal.html?lang=fr#privacy-fr" data-mam-href-fr="legal.html?lang=fr#privacy-fr" data-mam-href-en="legal.html?lang=en#privacy-en"><span data-mam-text-fr="Confidentialité" data-mam-text-en="Privacy">Confidentialité</span></a>
     </nav>
   </div>
-</footer>
+
+        <div class="v05-secondary-controls">
+          <button type="button" data-motion-toggle hidden aria-pressed="false">Animations <span data-motion-state></span></button>
+          <select data-liquid-quality hidden aria-label="Qualité graphique / Graphics quality">
+            <option value="auto">Auto</option><option value="eco">Éco / Eco</option>
+            <option value="standard">Standard</option><option value="ultra">Ultra</option>
+          </select>
+        </div></footer>
 <script>
   function setLegalLanguage(lang){
     if(lang !== 'fr' && lang !== 'en') lang='fr';

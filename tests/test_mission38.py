@@ -31,8 +31,7 @@ class Resources(HTMLParser):
 
 def test_all_public_html_resources_and_language_urls_are_deployable():
     public = set(json.loads(read_text('deploy-manifest.json'))['files'])
-    localized_pages = [name for pair in PAGE_PAIRS for name, _ in pair]
-    for name in (*localized_pages, 'legal.html', 'gps-ai-demo.html', 'fret-alerts-demo.html'):
+    for name in sorted(name for name in public if name.endswith('.html')):
         parser = Resources()
         parser.feed(read_text(name))
         for url in parser.urls:
@@ -52,11 +51,11 @@ def test_all_public_html_resources_and_language_urls_are_deployable():
             assert 'navigator.language' not in html
     software_fr = read_text('software-studio.html')
     software_en = read_text('software-studio-en.html')
-    assert 'Custom software for your business operations.' in software_en.split('<script>')[0]
-    assert software_fr.split('<script>')[1] == software_en.split('<script>')[1]
+    assert 'Software built around your operations.' in software_en
+    assert re.findall(r'<script src="([^"]+)"', software_fr) == re.findall(r'<script src="([^"]+)"', software_en)
     from tests.test_integration39d import assert_secure_form
-    assert_secure_form(software_fr, 'fr')
-    assert_secure_form(software_en, 'en')
+    assert_secure_form(read_text('contact.html'), 'fr')
+    assert_secure_form(read_text('contact-en.html'), 'en')
 
 
 

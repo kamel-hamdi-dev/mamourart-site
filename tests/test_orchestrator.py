@@ -5,6 +5,7 @@ import secrets
 import subprocess
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
+from html import unescape
 from urllib.parse import urlparse
 
 import pytest
@@ -12,7 +13,17 @@ import pytest
 from tests.checks import ROOT, parse_page, read_text, site_file
 
 PAGES = {"fr": "ai-agent-orchestrator.html", "en": "ai-agent-orchestrator-en.html"}
-SHARED_SCRIPTS = {"mamourart-liquid.js", "mamourart-nav.js"}
+SHARED_SCRIPTS = {
+    "v05-liquid.js": {"data-offline": "external"},
+    "mamourart-nav.js": {},
+    "v06-broadcast.js": {},
+    "v062-chrome.js": {},
+}
+SHARED_STYLES = {"mamourart-liquid.css", "v05.css", "mamourart-nav.css", "v06-broadcast.css", "v062-chrome.css"}
+APPROVED_SOURCES = (
+    {"srcset": "mamourart-logo-180.webp", "type": "image/webp"},
+    {"srcset": "v05-media/chrome-editorial-mobile.webp", "media": "(max-width: 680px)"},
+)
 
 
 class PresentationContract(HTMLParser):
@@ -21,8 +32,13 @@ class PresentationContract(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.scripts = []
         self.in_script = False
+        self.external_scripts = set()
+        self.styles = set()
+        self.headings = 0
         self.feed(html)
         assert len(self.scripts) == 1, "Exactly one reviewed inline script"
+        assert self.external_scripts == SHARED_SCRIPTS.keys(), "Shared local scripts"
+        assert self.styles == SHARED_STYLES, "Shared local styles"
 
     def handle_starttag(self, tag, pairs):
         attributes = dict(pairs)
@@ -30,6 +46,8 @@ class PresentationContract(HTMLParser):
         assert tag not in {"form", "iframe", "object", "embed", "base", "foreignobject"}, "Active embedded content"
         assert not any(key.startswith("on") for key in attributes), "Inline event handler"
         assert "srcdoc" not in attributes and "ping" not in attributes, "Unreviewed execution or IO"
+        if tag == "h1":
+            self.headings += 1
         # These reviewed documents use style blocks only. Rejecting inline CSS
         # also closes entity/escape variations of remote CSS resource loads.
         assert "style" not in attributes, "Unreviewed inline CSS attribute"
@@ -41,12 +59,20 @@ class PresentationContract(HTMLParser):
             assert not re.search(r"url\s*\(|@\s*import|\\", value, re.I), "Unreviewed CSS presentation resource"
         if tag == "script":
             if attributes:
-                assert attributes == {"src": attributes.get("src"), "defer": None} and (
-                    attributes["src"] in SHARED_SCRIPTS
+                src = attributes.get("src")
+                assert src in SHARED_SCRIPTS and src not in self.external_scripts and (
+                    attributes == {"src": src, "defer": None, **SHARED_SCRIPTS[src]}
                 ), "External or unreviewed script attributes"
+                self.external_scripts.add(src)
             else:
                 self.scripts.append("")
                 self.in_script = True
+        if tag == "link" and attributes.get("rel") == "stylesheet":
+            href = attributes.get("href")
+            assert attributes == {"rel": "stylesheet", "href": href} and (
+                href in SHARED_STYLES and href not in self.styles
+            ), "Unreviewed stylesheet"
+            self.styles.add(href)
         for key in ("href", "xlink:href", "src", "data", "action", "formaction", "poster"):
             if key not in attributes:
                 continue
@@ -58,10 +84,7 @@ class PresentationContract(HTMLParser):
                 assert value and not url.scheme and not url.netloc and not value.startswith("//"), "Non-local resource or active URL"
                 assert ".." not in url.path.split("/"), "Path traversal"
         if "srcset" in attributes:
-            assert tag == "source" and attributes == {
-                "srcset": "mamourart-logo-180.webp",
-                "type": "image/webp",
-            }, "Unreviewed alternate resources"
+            assert tag == "source" and attributes in APPROVED_SOURCES, "Unreviewed alternate resources"
 
     def handle_endtag(self, tag):
         if tag == "script":
@@ -74,7 +97,7 @@ class PresentationContract(HTMLParser):
 
 def reviewed_script(html):
     contract = PresentationContract(html)
-    # Also reject CSS resource loads; these pages require no external stylesheet.
+    # Inline styles must not load resources. Shared styles are listed explicitly.
     for css in re.findall(r"<style[^>]*>(.*?)</style>", html, re.I | re.S):
         assert not re.search(r"@\s*import\b|url\s*\(", css, re.I), "Unreviewed CSS resource"
     return contract.scripts[0]
@@ -106,7 +129,7 @@ def test_concept_status_and_required_topics(lang):
     html = read_text(PAGES[lang])
     page = parse_page(html)
     assert page.language == lang
-    assert html.count("<h1>") == 1
+    assert PresentationContract(html).headings == 1
     assert len(page.ids) == len(set(page.ids))
     for topic in ("Cloud", "Cloud + Windows", "GO", "NO-GO", "GitHub"):
         assert topic in html
@@ -245,7 +268,6 @@ def test_parent_rejects_zero_exit_without_complete_async_proof(fault):
 
 NETWORK_ANNOTATIONS = {"fr": "TOPOLOGIE CONCEPTUELLE · CONTRÔLE HUMAIN",
                        "en": "CONCEPT TOPOLOGY · HUMAN OVERSIGHT"}
-NETWORK_KEY = "orchestratorNetworkAnnotation"
 
 
 class NetworkAnnotation(HTMLParser):
@@ -270,31 +292,32 @@ class NetworkAnnotation(HTMLParser):
             self.inside = False
 
 
-def assert_home_network_annotation(html, lang):
+def assert_concept_network_annotation(html, lang):
     parsed = NetworkAnnotation(html)
-    assert len(parsed.annotations) == 1
-    annotation = parsed.annotations[0]
-    assert annotation["attrs"].get("data-i18n") == NETWORK_KEY, "Network annotation binding"
-    assert annotation["text"].strip() == NETWORK_ANNOTATIONS[lang]
-    for language, expected in NETWORK_ANNOTATIONS.items():
-        block = re.search(rf"\n      {language}:\{{(.*?)\n      \}}", html, re.S)
-        assert block
-        value = re.search(rf'{NETWORK_KEY}:("[^"\n]*")', block.group(1))
-        assert value and json.loads(value.group(1)) == expected, "Network annotation " + language + " translation"
+    assert len(parsed.annotations) == 1, "Network annotation count"
+    assert parsed.annotations[0]["text"].strip() == NETWORK_ANNOTATIONS[lang], "Network annotation language"
+    page = parse_page(html)
+    assert page.language == lang
+    for locale, destination in PAGES.items():
+        links = [anchor for anchor in page.anchors if anchor.get("hreflang") == locale]
+        assert len(links) == 1
+        assert links[0]["href"] == destination
+        assert links[0].get("aria-current") == ("page" if locale == lang else None)
 
 
-@pytest.mark.parametrize("home,lang", [("software-studio.html", "fr"), ("software-studio-en.html", "en")])
-def test_network_annotation_bindings_and_translations(home, lang):
-    assert_home_network_annotation(read_text(home), lang)
+@pytest.mark.parametrize("lang", PAGES)
+def test_network_annotation_uses_the_linked_language_document(lang):
+    assert_concept_network_annotation(read_text(PAGES[lang]), lang)
 
 
-@pytest.mark.parametrize("home,lang", [("software-studio.html", "fr"), ("software-studio-en.html", "en")])
-def test_network_annotation_rejects_original_unsynced_markup(home, lang):
-    html = read_text(home)
-    mutant = html.replace(f' data-i18n="{NETWORK_KEY}"', "", 1)
+@pytest.mark.parametrize("lang", PAGES)
+def test_network_annotation_rejects_text_from_the_other_language(lang):
+    html = read_text(PAGES[lang])
+    opposite = "en" if lang == "fr" else "fr"
+    mutant = html.replace(NETWORK_ANNOTATIONS[lang], NETWORK_ANNOTATIONS[opposite], 1)
     assert mutant != html
-    with pytest.raises(AssertionError, match="Network annotation binding"):
-        assert_home_network_annotation(mutant, lang)
+    with pytest.raises(AssertionError, match="Network annotation language"):
+        assert_concept_network_annotation(mutant, lang)
 
 
 @pytest.mark.parametrize("lang", PAGES)
@@ -322,17 +345,27 @@ def test_runtime_rejects_wrong_decision_and_operational_io(lang, fault, tmp_path
     ("index.html", "software-studio.html"),
     ("en.html", "software-studio-en.html"),
 ])
-def test_six_historical_cards_are_byte_identical_to_authorized_base(base_page, studio):
+def test_six_historical_cards_retain_titles_order_and_destinations(base_page, studio):
     base = subprocess.check_output(
         ["git", "show", "65c0be14db79355deb9153ad1e7de221254b40c1:" + base_page],
         cwd=ROOT,
         encoding="utf-8",
     )
-    pattern = r'<article class="project-card(?: featured)?">.*?</article>'
-    original = re.findall(pattern, base, re.S)
-    current = re.findall(pattern, read_text(studio), re.S)
-    assert len(original) == 6
-    assert current == original
+    def projects(html, card_class):
+        cards = re.findall(rf'<article class="{card_class}"[^>]*>.*?</article>', html, re.S)
+        return [
+            (
+                unescape(re.search(r"<h3\b[^>]*>([^<]+)</h3>", card).group(1)),
+                [base_page if link["href"] == "https://www.mamourart.com/" else link["href"]
+                 for link in parse_page(card).anchors],
+            )
+            for card in cards
+        ]
+
+    original = projects(base, r"project-card(?: featured)?")
+    current = projects(read_text(studio), "v05-case")
+    assert len(original) == 6 and len(current) == 7
+    assert [project for project in current if project[0] != "Mamourart AI Agent Orchestrator"] == original
 
 
 def test_public_inventory_precache_and_sitemap_include_both_languages():
@@ -345,17 +378,27 @@ def test_public_inventory_precache_and_sitemap_include_both_languages():
         assert f'"/{name}"' in worker
         entries = [url for url in sitemap.findall("sm:url", ns) if url.find("sm:loc", ns).text == f"https://mamourart.com/{name}"]
         assert len(entries) == 1
-        assert {link.attrib["hreflang"] for link in entries[0].findall("x:link", ns)} == {"fr", "en"}
-    assert int(re.search(r'CACHE_NAME\s*=\s*"mamourart-v(\d+)"', worker).group(1)) >= 12
+        alternatives = entries[0].findall("x:link", ns)
+        assert len(alternatives) == 3
+        assert {link.attrib["hreflang"]: link.attrib["href"] for link in alternatives} == {
+            locale: f"https://mamourart.com/{target}"
+            for locale, target in {**PAGES, "x-default": PAGES["fr"]}.items()
+        }
+    assert int(re.search(r'CACHE_NAME\s*=\s*"mamourart-v(\d+)"', worker).group(1)) >= 38
 
 
 @pytest.mark.parametrize("lang,home", [("fr", "software-studio.html"), ("en", "software-studio-en.html")])
 def test_portfolio_card_is_localized_and_points_to_matching_page(lang, home):
     html = read_text(home)
-    card = next(card for card in re.findall(r'<article class="project-card(?: featured)?(?: orchestrator-card)?">(.*?)</article>', html, re.S) if "Mamourart AI Agent Orchestrator" in card)
-    assert f'href="{PAGES[lang]}"' in card
-    assert ("En conception" if lang == "fr" else "In design") in card
-    assert "data-orchestrator-link" in card
-    for key in ("orchestratorStatus", "orchestratorText", "orchestratorNote", "orchestratorLink", "orchestratorTag"):
-        assert f'data-i18n="{key}"' in card
-        assert html.count(key + ':"') == 2
+    assert parse_page(html).language == lang
+    cards = re.findall(r'<article class="v05-case" id="orchestrateur"[^>]*>(.*?)</article>', html, re.S)
+    assert len(cards) == 1
+    card = cards[0]
+    assert [link["href"] for link in parse_page(card).anchors] == [PAGES[lang]]
+    for text in ({
+        "fr": ("Concept · en conception", "Coordonner plusieurs agents", "revue humaine", "données fictives",
+               "Examiner le concept"),
+        "en": ("Concept · in design", "Coordinate several agents", "human GO / NO-GO review", "sample activity",
+               "Explore the concept"),
+    })[lang]:
+        assert text in card

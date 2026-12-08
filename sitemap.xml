@@ -1,11 +1,99 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://mamourart.com/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/"/></url>
-  <url><loc>https://mamourart.com/en.html</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/"/></url>
-  <url><loc>https://mamourart.com/software-studio.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/software-studio.html"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/software-studio-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/software-studio.html"/></url>
-  <url><loc>https://mamourart.com/software-studio-en.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/software-studio.html"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/software-studio-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/software-studio.html"/></url>
-  <url><loc>https://mamourart.com/ai-agent-orchestrator.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/ai-agent-orchestrator.html"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/ai-agent-orchestrator-en.html"/></url>
-  <url><loc>https://mamourart.com/ai-agent-orchestrator-en.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/ai-agent-orchestrator.html"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/ai-agent-orchestrator-en.html"/></url>
-  <url><loc>https://mamourart.com/3d-studio.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/3d-studio.html"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/3d-studio-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/3d-studio.html"/></url>
-  <url><loc>https://mamourart.com/3d-studio-en.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/3d-studio.html"/><xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/3d-studio-en.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/3d-studio.html"/></url>
+  <url>
+    <loc>https://mamourart.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/software-studio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/software-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/software-studio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/software-studio.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/software-studio-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/software-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/software-studio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/software-studio.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/3d-studio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/3d-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/3d-studio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/3d-studio.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/3d-studio-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/3d-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/3d-studio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/3d-studio.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/projets.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/projets.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/projects.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/projets.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/projects.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/projets.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/projects.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/projets.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/innovation.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/innovation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/innovation-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/innovation.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/innovation-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/innovation.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/innovation-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/innovation.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/a-propos.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/a-propos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/a-propos.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/a-propos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/a-propos.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/contact-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/contact.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/contact-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/contact-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/contact.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/ai-agent-orchestrator.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/ai-agent-orchestrator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/ai-agent-orchestrator-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/ai-agent-orchestrator.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/ai-agent-orchestrator-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/ai-agent-orchestrator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/ai-agent-orchestrator-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/ai-agent-orchestrator.html" />
+  </url>
 </urlset>

@@ -30,7 +30,13 @@ def test_html_images_exist_and_have_alt_text():
         src = image.get("src", "")
         alt = image.get("alt", "").strip()
         assert src, "image is missing a src"
-        assert alt, f"{src} is missing alt text"
+        assert "alt" in image, f"{src} is missing alt text"
+        if not alt:
+            assert src in {
+                "mamourart-logo-180.webp", "v05-media/chrome-studio.webp",
+                "v05-media/broadcast-network.webp", "v05-media/broadcast-network-current.webp",
+                "v05-media/software-landscape.webp",
+            }, f"Informative image requires alternative text: {src}"
         assert not src.lower().startswith(("javascript:", "data:"))
         if src.startswith("https://"):
             assert urlparse(src).hostname

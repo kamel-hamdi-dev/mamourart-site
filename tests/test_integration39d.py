@@ -21,7 +21,7 @@ class Form(HTMLParser):
         if a.get('class') == 'quote-trap': self.trap = a
         if a.get('id') == 'quoteResult': self.result = a
         if tag == 'button': self.submit = a
-        if a.get('data-legal-link') == 'privacy': self.privacy = a
+        if tag == 'a' and a.get('href', '').startswith('legal.html?lang='): self.privacy = a
     def handle_endtag(self, tag):
         if tag == 'form': self.inside = False
 
@@ -41,19 +41,21 @@ def assert_secure_form(html, lang):
     assert form.options == ['', 'software', 'web', 'automation', 'transport', 'other']
     assert form.trap == {'class':'quote-trap','aria-hidden':'true'}
     assert form.result == {'class':'quote-result','id':'quoteResult','role':'status','aria-live':'polite','tabindex':'-1'}
-    assert form.submit == {'class':'button primary','type':'submit','data-i18n':'quoteSend'}
+    assert form.submit == {'class':'button primary','type':'submit'}
     assert form.privacy['href'] == f'legal.html?lang={lang}#privacy-{lang}'
-    assert 'data-i18n="quotePrivacyInfo"' in html
-    assert 'data-i18n="quoteFallback"' in html
+    assert 'class="quote-privacy"' in html
+    assert 'class="quote-fallback"' in html
 
 def test_both_forms_keep_security_semantics():
-    for name, lang in [('software-studio.html','fr'), ('software-studio-en.html','en')]: assert_secure_form(read_text(name), lang)
+    for name, lang in [('contact.html','fr'), ('contact-en.html','en')]: assert_secure_form(read_text(name), lang)
 
 @pytest.mark.parametrize('old,new', [
     ('minlength="2"','minlength="1"'), ('maxlength="120"','maxlength="121"'),
     ('type="checkbox" value="yes" required','type="checkbox" value="yes"'),
-    ('aria-hidden="true"','aria-hidden="false"'), ('name="website"','name="unknown"'),
+    ('class="quote-trap" aria-hidden="true"','class="quote-trap" aria-hidden="false"'), ('name="website"','name="unknown"'),
     ('value="transport"','value="untrusted"'), ('method="post"','method="get"'),
 ])
 def test_semantic_contract_detects_security_regression(old, new):
-    with pytest.raises(AssertionError): assert_secure_form(read_text('software-studio.html').replace(old,new), 'fr')
+    source = read_text('contact.html')
+    assert old in source
+    with pytest.raises(AssertionError): assert_secure_form(source.replace(old,new), 'fr')
