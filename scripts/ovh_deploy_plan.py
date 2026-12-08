@@ -17,8 +17,11 @@ PUBLIC_STYLES_AND_VECTORS = {
     "3d-studio.css", "3d-studio-icons.svg", "3d-studio-lab.svg",
     "3d-studio-process.svg", "3d-studio-sculpture.svg", "mamourart-home.css", "sapphire-etude.svg",
     "mamourart-liquid.css", "mamourart-nav.css", "sapphire-process.svg",
+    "v05-portal.css", "v05-studios.css", "v05.css", "v06-broadcast.css",
+    "v06-portal.css", "v062-chrome.css",
 }
 PUBLIC_FILMS = {"sapphire-liquid-glass-film.mp4"}
+PUBLIC_MEDIA_EXTENSIONS = {".png", ".webp", ".mp4", ".webm"}
 REQUIRED = {"index.html", "contact-submit.php", "contact-rate-limit.php", "legal.html", "service-worker.js"}
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 
@@ -38,15 +41,19 @@ def build_plan(root: Path):
         raise ValueError("Manifest: fichiers indispensables manquants: " + ", ".join(sorted(missing)))
     rows = []
     for name in names:
-        authorized_type = (
-            Path(name).suffix.lower() in ALLOWED_EXTENSIONS
-            or name in PUBLIC_STYLES_AND_VECTORS
-            or name in PUBLIC_FILMS
-        )
-        if not SAFE_NAME.fullmatch(name) or ".." in name or not authorized_type:
+        parts = name.split("/")
+        if len(parts) == 1:
+            allowed = Path(name).suffix.lower() in ALLOWED_EXTENSIONS or (
+                name in PUBLIC_STYLES_AND_VECTORS or name in PUBLIC_FILMS
+            )
+        else:
+            allowed = len(parts) == 2 and parts[0] == "v05-media" and (
+                Path(parts[1]).suffix.lower() in PUBLIC_MEDIA_EXTENSIONS
+            )
+        if not allowed or any(not SAFE_NAME.fullmatch(part) or ".." in part for part in parts):
             raise ValueError(f"Nom non autorise dans le manifest: {name!r}")
         path = root / name
-        if path.is_symlink() or not path.is_file():
+        if path.is_symlink() or path.parent.is_symlink() or not path.resolve().is_relative_to(root) or not path.is_file():
             raise ValueError(f"Fichier absent ou lien symbolique interdit: {name}")
         length = path.stat().st_size
         if length < 1 or length > 15 * 1024 * 1024:

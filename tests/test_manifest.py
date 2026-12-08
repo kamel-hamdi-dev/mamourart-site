@@ -24,8 +24,8 @@ def test_manifest_is_json_with_required_fields():
 def test_manifest_colors_match_the_page_theme():
     data = manifest()
     theme = parse_page(read_text("index.html")).meta_content["theme-color"]
-    assert data["theme_color"] == theme
-    assert data["background_color"] == theme
+    assert data["theme_color"].lower() == theme.lower()
+    assert data["background_color"].lower() == theme.lower()
     assert theme.startswith("#") and len(theme) == 7
 
 

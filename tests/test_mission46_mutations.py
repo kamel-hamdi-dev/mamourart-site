@@ -1,4 +1,5 @@
 """Prove negative scenarios reject their intended defect, not arbitrary errors."""
+import json
 import subprocess
 
 import pytest
@@ -14,7 +15,7 @@ def run(worker, scenario, harness=None):
 
 
 def test_old_negative_assertion_accepts_unrelated_failure(tmp_path):
-    baseline = (ROOT / 'tests/worker_mission42.cjs').read_text()
+    baseline = (ROOT / 'tests/worker_mission42.cjs').read_text(encoding='utf-8')
     strict_assertion = """await assert.rejects(lifecycle('install'), error => {
     assert.match(error.message, expectedError, scenario + ' must fail for its intended cause');
     return true;
@@ -23,9 +24,9 @@ def test_old_negative_assertion_accepts_unrelated_failure(tmp_path):
     baseline = baseline.replace(strict_assertion,
         "await assert.rejects(lifecycle('install'), undefined, scenario + ' must abort installation');")
     # Keep the fixture root independent of the temporary harness location.
-    baseline = baseline.replace("path.resolve(__dirname, '..')", repr(str(ROOT)))
+    baseline = baseline.replace("path.resolve(__dirname, '..')", json.dumps(str(ROOT)))
     harness = tmp_path / 'old.cjs'
-    harness.write_text(baseline)
+    harness.write_text(baseline, encoding='utf-8')
     worker = tmp_path / 'unrelated.js'
     worker.write_text((ROOT / 'service-worker.js').read_text().replace(
         'async function installPrecache() {',

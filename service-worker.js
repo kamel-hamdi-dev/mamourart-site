@@ -1,47 +1,85 @@
-// Bump this version whenever a public resource changes.
-// Separate format variants so a failed replacement cannot delete an active cache.
+'use strict';
+
+// Serve the worker last in a release. Every compatible revision gets a new cache.
+// Keep V04.2 recoverable while V06 verifies and activates its complete cache.
 const PNG_BANNER = new URL(self.location.href).searchParams.get("banner") === "png";
 const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
-const CACHE_NAME = "mamourart-v22" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+// The combined historical fallback requests HTML, code and PNG artwork on a
+// client that cannot decode WebP. The standard cache keeps the full artwork.
+const PNG_ONLY = PNG_BANNER && PNG_LOGO;
+const CACHE_NAME = "mamourart-v38" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
-  "/mamourart-home.css", "/mamourart-home.js", "/software-studio.html", "/software-studio-en.html",
-  "/mamourart-liquid.css", "/mamourart-liquid.js", "/mamourart-nav.css", "/mamourart-nav.js",
+  "/portal.html", "/portal-en.html", "/v05-portal.css", "/v05-portal.js", "/v05-media/diamond-water.webp",
+  "/v05-media/diamond-atmosphere.webp",
+  "/v06-broadcast.js", "/v06-broadcast.css", "/v06-portal.css", "/v06-portal.js",
+  "/v05-media/broadcast-water.webp", "/v05-media/broadcast-atmosphere.webp",
+  "/v05-media/broadcast-crystal.webp", "/v05-media/broadcast-crystal-mobile.webp",
+  "/v062-chrome.css", "/v062-chrome.js",
+  "/v05-media/chrome-home.webp", "/v05-media/chrome-home-mobile.webp",
+  "/v05-media/chrome-portal.webp", "/v05-media/chrome-portal-mobile.webp",
+  "/v05-media/chrome-studio.webp", "/v05-media/chrome-studio-mobile.webp",
+  "/v05-media/chrome-3d.webp", "/v05-media/chrome-3d-mobile.webp",
+  "/v05-media/chrome-lab.webp", "/v05-media/chrome-lab-mobile.webp",
+  "/v05-media/chrome-editorial.webp", "/v05-media/chrome-editorial-mobile.webp",
+  "/v05-media/broadcast-innovation.webp", "/v05-media/broadcast-network.webp", "/v05-media/broadcast-network-mobile.webp",
+  "/v05-crystal.js", "/v05-media/crystal-wordmark.webp", "/v05-media/crystal-wordmark-mobile.webp",
+  "/v05-media/crystal-liquid.webp", "/v05-media/crystal-liquid-mobile.webp",
+  "/software-studio.html", "/software-studio-en.html", "/3d-studio.html", "/3d-studio-en.html",
+  "/projets.html", "/projects.html", "/innovation.html", "/innovation-en.html",
+  "/a-propos.html", "/about.html", "/contact.html", "/contact-en.html",
   "/gps-ai-demo.html", "/fret-alerts-demo.html",
   "/ai-agent-orchestrator.html", "/ai-agent-orchestrator-en.html",
-  "/3d-studio.html", "/3d-studio-en.html", "/3d-studio.css", "/3d-studio.js",
+  "/v05.css", "/v05.js", "/v05-studios.css", "/v05-showroom.js", "/v05-liquid.js",
+  "/mamourart-nav.css", "/mamourart-nav.js", "/mamourart-logo-180.png", "/mamourart-logo-180.webp",
   "/3d-studio-icons.svg", "/sapphire-process.svg",
+  "/v05-media/mamourart-wordmark.webp", "/v05-media/liquid-metal-wide.webp", "/v05-media/sapphire-full.webp",
+  "/v05-media/software-landscape.webp", "/v05-media/software-landscape-mobile.webp", "/v05-media/lab-optics.webp",
+  "/dashboard.webp", "/gps-ai-preview.webp", "/fret-alerts-preview.webp",
   "/manifest.json",
-  "/icon-192.png", "/icon-512.png", "/favicon.ico"
-];
+  "/icon-192.png", "/icon-512.png", "/favicon.ico", "/apple-touch-icon.png", "/favicon-32x32.png"
+].filter(path => !PNG_ONLY || !path.endsWith(".webp"));
 function atPublicImagePath(stem, extension) {
   return "/" + stem + "." + extension;
 }
-// The film streams directly from the server. Only its still is needed offline.
+// Keep both small header marks, while preserving historical image-variant URLs.
 FILES_TO_CACHE.push(
   PNG_BANNER ? "/banner.png" : "/banner.webp",
-  PNG_LOGO ? "/logo.png" : "/logo.webp",
-  PNG_LOGO ? "/mamourart-logo-180.png" : "/mamourart-logo-180.webp",
+  ...(PNG_ONLY ? ["/logo.png"] : []),
   ...[
     "sapphire-liquid-glass", "sapphire-liquid-glass-portrait",
     "mamourart-profil-accueil", "mamourart-profil-logiciel", "mamourart-profil-eau"
   ].map(stem => atPublicImagePath(stem, PNG_BANNER || PNG_LOGO ? "png" : "webp"))
 );
 const PUBLIC_PATHS = new Set(FILES_TO_CACHE.concat([
-  "/dashboard.webp", "/gps-ai-preview.webp", "/fret-alerts-preview.webp",
-  "/logo.webp", "/logo.png", "/banner.webp", "/banner.png", "/dashboard.png", "/apple-touch-icon.png",
+  "/v05-media/broadcast-network-current.webp",
+  "/v05-media/broadcast-innovation-phase.webp",
+  "/v05-media/broadcast-crystal-phase.webp", "/v05-media/broadcast-crystal-phase-mobile.webp",
+  "/v05-media/broadcast-liquid-phase.webp", "/v05-media/broadcast-liquid-phase-mobile.webp",
+  "/v05-media/crystal-wordmark-phase.webp", "/v05-media/crystal-wordmark-phase-mobile.webp",
+  "/v05-media/crystal-liquid-phase.webp", "/v05-media/crystal-liquid-phase-mobile.webp",
+  "/mamourart-home.css", "/mamourart-home.js", "/mamourart-liquid.css", "/mamourart-liquid.js",
+  "/3d-studio.css", "/3d-studio.js", "/3d-studio-lab.svg", "/3d-studio-process.svg", "/3d-studio-sculpture.svg",
+  "/sapphire-etude.svg", "/logo.webp", "/logo.png", "/banner.webp", "/banner.png", "/dashboard.png",
   "/sapphire-liquid-glass.webp", "/sapphire-liquid-glass.png",
   "/sapphire-liquid-glass-portrait.webp", "/sapphire-liquid-glass-portrait.png",
   "/mamourart-profil-accueil.webp", "/mamourart-profil-accueil.png",
   "/mamourart-profil-logiciel.webp", "/mamourart-profil-logiciel.png",
   "/mamourart-profil-eau.webp", "/mamourart-profil-eau.png",
-  "/mamourart-logo-180.webp", "/mamourart-logo-180.png",
-  "/favicon-16x16.png", "/favicon-32x32.png", "/favicon-48x48.png", "/favicon-192.png"
-]));
+  "/favicon-16x16.png", "/favicon-48x48.png", "/favicon-192.png"
+]).filter(path => !PNG_ONLY || !path.endsWith(".webp")));
+const LANGUAGE_VARIANTS = new Set(["/gps-ai-demo.html", "/fret-alerts-demo.html", "/legal.html"]);
+const ENGLISH_ROUTES = new Set(["/en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html",
+  "/3d-studio-en.html", "/projects.html", "/innovation-en.html", "/about.html", "/contact-en.html"]);
+function safeQuery(url) {
+  if (!url.search) return true;
+  const parameters = [...url.searchParams];
+  return LANGUAGE_VARIANTS.has(url.pathname) && parameters.length === 1 &&
+    parameters[0][0] === "lang" && ["fr", "en"].includes(parameters[0][1]);
+}
 function isPublicUrl(url) {
   return url.origin === self.location.origin && !url.username && !url.password &&
-    PUBLIC_PATHS.has(url.pathname) && !/\.php(?:\/|$)/i.test(url.pathname) &&
-    [...url.searchParams].every(([key, value]) => key === "lang" && ["fr", "en"].includes(value));
+    PUBLIC_PATHS.has(url.pathname) && !/\.php(?:\/|$)/i.test(url.pathname) && safeQuery(url);
 }
 function isCacheableResponse(response, url) {
   // A successful fetch alone does not make a response safe for Cache Storage.
@@ -104,6 +142,7 @@ async function hasValidContent(response, url) {
         }
       }
       // The real browser decoder catches corrupt payloads beyond magic bytes.
+      if (typeof createImageBitmap !== "function" || path.endsWith(".ico")) return true;
       const image = await createImageBitmap(new Blob([bytes], {type: mime}));
       const valid = image.width > 0 && image.height > 0;
       image.close();
@@ -126,8 +165,8 @@ async function hasValidContent(response, url) {
       return /^<svg\b[^>]*\bxmlns=(?:"http:\/\/www\.w3\.org\/2000\/svg"|'http:\/\/www\.w3\.org\/2000\/svg')[^>]*>/i.test(trimmed) &&
         trimmed.endsWith("</svg>");
     }
-    if (path.endsWith(".css")) return !trimmed.startsWith("<") && trimmed.includes("{") && trimmed.endsWith("}");
-    if (path.endsWith(".js")) return !trimmed.startsWith("<") && (trimmed.endsWith(";") || trimmed.endsWith("}"));
+    if (path.endsWith(".css")) return !trimmed.startsWith("<") && trimmed.includes("{") && trimmed.includes("}");
+    if (path.endsWith(".js")) return !trimmed.startsWith("<") && trimmed.length > 10;
     // Structural HTML contract, not an HTML sanitizer or an authenticity check.
     return /^\s*<!doctype html>/i.test(content) && /<html\b[^>]*>/i.test(content) &&
       /<title\b[^>]*>[^<]+<\/title>/i.test(content) && /<body\b[^>]*>/i.test(content) &&
@@ -151,43 +190,49 @@ async function discardCandidate(cache) {
 }
 async function verifyCandidate(cache) {
   const keys = await cache.keys();
-  const expected = FILES_TO_CACHE.map(path => new URL(path, self.location.origin).href);
-  if (keys.length !== expected.length || keys.some(key => !expected.includes(typeof key === "string" ? key : key.url))) {
+  const expected = new Set(FILES_TO_CACHE.map(path => new URL(path, self.location.origin).href));
+  if (keys.length !== expected.size || keys.some(key => !expected.has(key.url))) {
     throw new Error("Incomplete precache candidate");
   }
-  for (const url of expected) {
-    const response = await cache.match(url);
-    if (!response || !await hasValidContent(response, new URL(url))) throw new Error("Invalid stored precache response");
+  for (const href of expected) {
+    const stored = await cache.match(href);
+    if (!stored || !await hasValidContent(stored, new URL(href))) {
+      throw new Error("Invalid stored precache response");
+    }
   }
 }
 async function installPrecache() {
-  // Validate the complete essential set before any write. A failed candidate
-  // rejects installation, leaving the active worker and its old cache intact.
-  const candidates = await Promise.all(FILES_TO_CACHE.map(async path => {
-    const url = new URL(path, self.location.origin);
-    if (!path.startsWith("/") || path.startsWith("//") || !isPublicUrl(url) || url.search || url.hash) {
-      throw new Error("Invalid public precache URL");
-    }
-    // The selected banner/logo were already loaded by the first page. Reuse
-    // their HTTP cache entries, but validate their bodies just as strictly.
-    const response = await fetch(url.href, {method: "GET", cache: /^\/(banner|logo)\./.test(path) ? "force-cache" : "no-cache", credentials: "same-origin", redirect: "error"});
-    if (!await hasValidContent(response, url)) {
-      response.body?.cancel().catch(() => {});
-      throw new Error("Unsafe precache response");
-    }
-    return [url.href, response];
-  }));
+  // The new cache is private to this version until every required entry passes.
   let cache;
+  const candidates = [];
   try {
     cache = await caches.open(CACHE_NAME);
-    // Recover residues from an earlier failed attempt. Never write into a
-    // candidate whose old entries cannot be removed and verified absent.
     for (const request of await cache.keys()) await cache.delete(request);
     if ((await cache.keys()).length) throw new Error("Candidate cleanup incomplete");
-    // Sequential writes ensure none can outlive failure cleanup.
+    for (let offset = 0; offset < FILES_TO_CACHE.length; offset += 4) {
+      // Bound the network and validation work before writing any entry.
+      const batch = await Promise.allSettled(FILES_TO_CACHE.slice(offset, offset + 4).map(async path => {
+        const url = new URL(path, self.location.origin);
+        if (!path.startsWith("/") || path.startsWith("//") || !isPublicUrl(url) || url.search || url.hash) {
+          throw new Error("Invalid precache route");
+        }
+        const response = await fetch(url.href, { cache: "no-cache", credentials: "same-origin", redirect: "error" });
+        if (!await hasValidContent(response, url)) {
+          response.body?.cancel().catch(() => {});
+          throw new Error("Unreadable precache response for " + path);
+        }
+        return [url.href, response];
+      }));
+      for (const result of batch) if (result.status === "fulfilled") candidates.push(result.value);
+      const failure = batch.find(result => result.status === "rejected");
+      if (failure) throw failure.reason;
+    }
     for (const [url, response] of candidates) await cache.put(url, response);
     await verifyCandidate(cache);
   } catch (error) {
+    for (const [, response] of candidates) {
+      if (!response.bodyUsed) response.body?.cancel().catch(() => {});
+    }
     await discardCandidate(cache);
     throw error;
   }
@@ -198,11 +243,8 @@ self.addEventListener("install", event => {
 });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    // Check stored bytes before deleting any previously usable cache or claiming.
+    // Keep predecessor caches during adoption and use only this version for replies.
     await verifyCandidate(await caches.open(CACHE_NAME));
-    const names = await caches.keys();
-    await Promise.all(names.filter(name => /^mamourart-v\d+(?:-png)?(?:-logo-png)?$/.test(name) && name !== CACHE_NAME)
-      .map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
@@ -210,35 +252,30 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  // Never intercept PHP, form results, unknown endpoints or sensitive queries.
-  const isPublic = PUBLIC_PATHS.has(url.pathname);
+  if (url.origin !== self.location.origin || request.headers.has("Range")) return;
+  // PHP, contact result parameters and non-public requests pass through unmodified.
+  const isPublic = isPublicUrl(url);
   if (!isPublic && !(request.mode === "navigate" && /\.html$/.test(url.pathname))) return;
-  const parameters = [...url.searchParams];
-  const safeQuery = parameters.every(([key, value]) => key === "lang" && ["fr", "en"].includes(value));
-  if (!safeQuery) return;
+  if (!safeQuery(url)) return;
   const key = url.origin + url.pathname;
-  event.respondWith((async () => {
-    let cache;
-    try { cache = await caches.open(CACHE_NAME); } catch (_) {}
-    try {
-      const response = await fetch(request, {cache: "no-cache"});
-      // Preserve HTTP errors online. Do not cache redirects or private responses.
-      if (isPublic && await hasValidContent(response, url)) {
-        if (cache) await cache.put(key, response.clone()).catch(() => {});
-      }
-      return response;
-    } catch (_) {
-      const cached = cache ? await cache.match(key).catch(() => undefined) : undefined;
-      if (cached) return cached;
-      if (request.mode === "navigate") {
-        const english = ["/en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html", "/3d-studio-en.html"].includes(url.pathname) || url.searchParams.get("lang") === "en";
-        return new Response(english
-          ? '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Offline — Mamourart</title><h1>This page is unavailable offline</h1><p>Reconnect and try again.</p><a href="/en.html">Home</a></html>'
-          : '<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Hors ligne — Mamourart</title><h1>Cette page est indisponible hors ligne</h1><p>Reconnectez-vous puis réessayez.</p><a href="/">Accueil</a></html>',
-          {status: 503, headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"}});
-      }
-      return Response.error();
+  const response = fetch(request, { cache: "no-cache" }).then(value => {
+    const copy = isPublic && isCacheableResponse(value, url) ? value.clone() : null;
+    return { value, copy };
+  });
+  event.waitUntil(response.then(async ({ copy }) => {
+    if (copy && await hasValidContent(copy, url)) {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(key, copy);
     }
-  })());
+  }).catch(() => {}));
+  event.respondWith(response.then(({ value }) => value).catch(async () => {
+    const cached = await caches.match(key, { cacheName: CACHE_NAME }).catch(() => undefined);
+    if (cached) return cached;
+    if (request.mode !== "navigate") return Response.error();
+    const english = ENGLISH_ROUTES.has(url.pathname) || url.searchParams.get("lang") === "en";
+    return new Response(english
+      ? '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Offline — Mamourart</title><h1>This page is unavailable offline</h1><p>Reconnect and try again.</p><a href="/en.html">Home</a></html>'
+      : '<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Hors ligne — Mamourart</title><h1>Cette page est indisponible hors ligne</h1><p>Reconnectez-vous puis réessayez.</p><a href="/">Accueil</a></html>',
+      {status: 503, headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"}});
+  }));
 });

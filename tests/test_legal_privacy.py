@@ -19,16 +19,15 @@ def test_legal_page_bilingual_details():
 
 
 def test_homepage_links_legal_privacy_both_languages():
-    page = read_text("software-studio.html")
-    assert page.count('data-legal-link="privacy"') == 2
-    assert page.count('data-legal-link="legal"') == 1
-    assert 'href="legal.html?lang=fr#privacy-fr"' in page
-    assert 'href="legal.html?lang=fr#legal-fr"' in page
-    assert 'querySelectorAll("[data-legal-link]")' in page
-    for label in ("quotePolicyLink", "legalNotices", "privacyPolicy"):
-        assert page.count(label + ':"') == 2
-    assert "12 mois après le dernier échange" in page
-    assert "12 months after the last exchange" in page
+    for lang, home, contact, duration in (
+        ("fr", "index.html", "contact.html", "12 mois après le dernier échange"),
+        ("en", "en.html", "contact-en.html", "12 months after the last exchange"),
+    ):
+        for name in (home, contact):
+            page = read_text(name)
+            assert f'href="legal.html?lang={lang}#privacy-{lang}"' in page
+            assert f'href="legal.html?lang={lang}#legal-{lang}"' in page
+        assert duration in read_text(contact)
 
 
 def test_php_redirect_returns_to_private_test_if_present():

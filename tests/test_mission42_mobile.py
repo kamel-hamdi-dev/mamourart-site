@@ -19,26 +19,23 @@ class Preloads(HTMLParser):
             self.images.append(attributes)
 
 
-def compact(value):
-    return re.sub(r'\s+', '', value)
-
-
 @pytest.mark.parametrize('name', ['software-studio.html', 'software-studio-en.html'])
 def test_software_hero_uses_the_shared_decorative_landscape(name):
     html = read_text(name)
-    css = re.search(r'<style>(.*?)</style>', html, re.S).group(1)
-    assert 'isolation:isolate' in compact(css)
-    assert '<div class="liquid-scene" data-liquid-scene="software" aria-hidden="true"></div>' in html
-    assert 'href="mamourart-liquid.css"' in html
-    assert 'src="mamourart-liquid.js"' in html
+    assert 'data-chrome-scene="studio" aria-hidden="true"' in html
+    assert 'src="v05-media/chrome-studio.webp"' in html
+    assert 'srcset="v05-media/chrome-studio-mobile.webp"' in html
+    assert 'src="v05-media/broadcast-network.webp"' in html
+    assert 'srcset="v05-media/broadcast-network-mobile.webp"' in html
+    assert 'data-broadcast-particles="network" aria-hidden="true"' in html
+    assert 'href="v062-chrome.css"' in html
+    assert 'src="v062-chrome.js" defer' in html
     assert 'heroBanner' not in html
-    assert not any(
-        'banner.' in image.get('href', '') for image in Preloads(html).images
-    )
-    assert 'srcset="mamourart-logo-180.webp"' in html
-    assert 'src="mamourart-logo-180.png"' in html
+    assert not any('banner.' in image.get('href', '') for image in Preloads(html).images)
 
 
 def test_software_pages_share_the_same_hero_styles():
-    rules = [re.findall(r'(?<![\w-])\.hero\s*\{([^{}]*)\}', read_text(name)) for name in ('software-studio.html', 'software-studio-en.html')]
-    assert [compact(rule) for rule in rules[0]] == [compact(rule) for rule in rules[1]]
+    names = ('software-studio.html', 'software-studio-en.html')
+    styles = [re.findall(r'<link rel="stylesheet" href="([^"]+)"', read_text(name)) for name in names]
+    assert styles[0] == styles[1]
+    assert {'v05.css', 'v06-broadcast.css', 'v062-chrome.css'} <= set(styles[0])

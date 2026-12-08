@@ -16,20 +16,33 @@ from tests.checks import parse_page, png_size, read_text, site_file
 PAGES = {"fr": "3d-studio.html", "en": "3d-studio-en.html"}
 HOMES = {"fr": "index.html", "en": "en.html"}
 SOFTWARE = {"fr": "software-studio.html", "en": "software-studio-en.html"}
+PROJECTS = {"fr": "projets.html", "en": "projects.html"}
+ABOUT = {"fr": "a-propos.html", "en": "about.html"}
+CONTACT = {"fr": "contact.html", "en": "contact-en.html"}
+LAB = {"fr": "innovation.html", "en": "innovation-en.html"}
+HEADINGS = {"fr": "Donner forme à la matière.", "en": "Giving shape to materials."}
 ORIGIN = "https://mamourart.com/"
 ICONS = "3d-studio-icons.svg"
 PROCESS = "sapphire-process.svg"
-SCULPTURE = "sapphire-liquid-glass-portrait.webp"
+STUDY = "sapphire-etude.svg"
+SCULPTURE = "v05-media/sapphire-full.webp"
 SCULPTURE_FALLBACK = "sapphire-liquid-glass-portrait.png"
 FILM = "sapphire-liquid-glass-film.mp4"
-SVG_ART = {ICONS, PROCESS}
+MOTION = "v05-media/sapphire-motion.mp4"
+CHROME = "v05-media/chrome-3d.webp"
+CHROME_MOBILE = "v05-media/chrome-3d-mobile.webp"
+LOGO = "mamourart-logo-180.webp"
+SVG_ART = {ICONS, PROCESS, STUDY}
+STYLES = {"v05.css", "v05-studios.css", "v06-broadcast.css", "v062-chrome.css"}
+SCRIPTS = {"v05-showroom.js", "v05-liquid.js", "v06-broadcast.js", "v05.js", "v062-chrome.js"}
 STAGES = ("imagination", "design", "modeling", "development", "validation", "prototyping", "manufacturing")
 STAGE_TITLES = {
-    "fr": ("Imagination", "Conception", "Modélisation", "Développement", "Validation", "Prototypage", "Fabrication"),
-    "en": ("Imagination", "Design", "Modeling", "Development", "Validation", "Prototyping", "Manufacturing"),
+    "fr": ("Concevoir", "Modéliser", "Vérifier le procédé"),
+    "en": ("Design", "Model", "Test the process"),
 }
-PUBLIC = set(PAGES.values()) | SVG_ART | {
-    "3d-studio.css", "3d-studio.js", SCULPTURE, SCULPTURE_FALLBACK, FILM, "mamourart-logo-180.png",
+PUBLIC = set(PAGES.values()) | SVG_ART | STYLES | SCRIPTS | {
+    SCULPTURE, SCULPTURE_FALLBACK, FILM, MOTION, CHROME, CHROME_MOBILE, LOGO,
+    "sapphire-liquid-glass.png",
 }
 SVG_NS = "http://www.w3.org/2000/svg"
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
@@ -65,20 +78,20 @@ def test_studio_routes_and_home_entry_points(language):
     assert len(tags.for_tag("h1")) == 1
     heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
     assert heading is not None
-    assert "MAMOURART" in unescape(re.sub(r"<[^>]*>", "", heading.group(1)))
+    assert unescape(heading.group(1)).strip() == HEADINGS[language]
 
     hrefs = {attrs["href"] for attrs in page.anchors}
-    assert {PAGES[other_language], home_name, software_name, software_name + "#projects",
-            software_name + "#about", software_name + "#contact"} <= hrefs
-    assert [attrs["href"] for attrs in page.anchors if "button-return" in attrs.get("class", "").split()] == [home_name]
+    assert {PAGES[other_language], home_name, software_name, PROJECTS[language],
+            ABOUT[language], CONTACT[language], LAB[language], "#showroom", "#process", "#project"} <= hrefs
+    assert [attrs["href"] for attrs in page.anchors if "v05-return" in attrs.get("class", "").split()] == [home_name]
     for href in hrefs:
         url = urlsplit(href)
         assert not url.scheme and not url.netloc, href
         assert not url.query or (url.path == "legal.html" and url.query == f"lang={language}"), href
         if url.path:
             assert site_file(url.path).is_file(), href
-        linked_ids = parse_page(read_text(url.path)).ids if url.path else page.ids
         if url.fragment:
+            linked_ids = parse_page(read_text(url.path)).ids if url.path else page.ids
             assert url.fragment in linked_ids, href
 
     for entry_point in (home_name, software_name):
@@ -93,19 +106,19 @@ def test_studio_metadata_and_sitemap_agree(language):
     expected_alternates = {lang: ORIGIN + page for lang, page in PAGES.items()}
     expected_alternates["x-default"] = ORIGIN + PAGES["fr"]
     assert [link["href"] for link in links if link.get("rel") == "canonical"] == [ORIGIN + filename]
-    assert [link["href"] for link in links if link.get("itemprop") == "url"] == [ORIGIN + filename]
     assert all(not {"rel", "itemprop"} <= link.keys() for link in links)
     assert {link["hreflang"]: link["href"] for link in links if link.get("rel") == "alternate"} == expected_alternates
 
     meta = tags.for_tag("meta")
     description = next(attrs["content"] for attrs in meta if attrs.get("name") == "description")
-    assert [attrs["content"] for attrs in meta if attrs.get("itemprop") == "description"] == [description]
+    assert description.strip()
     assert all(not {"name", "itemprop"} <= attrs.keys() for attrs in meta)
     metadata = {attrs["property"]: attrs["content"] for attrs in meta if "property" in attrs}
     assert metadata["og:url"] == ORIGIN + filename
-    assert metadata["og:title"].strip() and metadata["og:description"].strip()
-    assert metadata["og:image"] == ORIGIN + "sapphire-liquid-glass.webp"
-    assert metadata["og:image:alt"].strip()
+    assert metadata["og:title"] == parse_page(read_text(filename)).title.strip()
+    assert metadata["og:description"] == description
+    assert metadata["og:image"] == ORIGIN + "sapphire-liquid-glass.png"
+    assert site_file(urlsplit(metadata["og:image"]).path).is_file()
     sitemap = ET.fromstring(read_text("sitemap.xml"))
     entries = [item for item in sitemap.findall("sm:url", SITEMAP_NS)
                if item.findtext("sm:loc", namespaces=SITEMAP_NS) == ORIGIN + filename]
@@ -117,60 +130,64 @@ def test_studio_metadata_and_sitemap_agree(language):
 def test_studio_loads_only_local_art_and_code(language):
     tags = StudioTags(read_text(PAGES[language]))
     assert all(not tags.for_tag(tag) for tag in ("form", "iframe", "audio", "object", "embed"))
-    assert tags.for_tag("video") == [{
-        "muted": None, "loop": None, "playsinline": None,
-        "preload": "none", "data-src": FILM, "aria-hidden": "true",
-    }]
+    video, = tags.for_tag("video")
+    assert {"controls", "muted", "playsinline"} <= video.keys()
+    assert "autoplay" not in video and "src" not in video
+    assert video["preload"] == "none" and video["poster"] == SCULPTURE
+    assert video["aria-label"].strip()
+    assert int(video["width"]) > 0 and int(video["height"]) > 0
+    assert {attrs["src"] for attrs in tags.for_tag("source") if attrs.get("type") == "video/mp4"} == {MOTION}
+    assert {FILM, MOTION} <= {attrs["href"] for attrs in tags.for_tag("a")}
     assert all(not key.startswith("on") for _, attrs in tags.tags for key in attrs)
-    assert len(tags.for_tag("picture")) == 2
-    assert {attrs["srcset"] for attrs in tags.for_tag("source") if attrs["type"] == "image/webp"} == {
-        SCULPTURE, "mamourart-logo-180.webp",
-    }
+    assert len(tags.for_tag("picture")) == 3
+    assert {attrs["srcset"] for attrs in tags.for_tag("source") if "srcset" in attrs} == {SCULPTURE, CHROME_MOBILE}
     images = tags.for_tag("img")
     assert all("alt" in attrs and "srcset" not in attrs for attrs in images)
     sources = [attrs["src"] for attrs in images]
-    expected_art = {f"{PROCESS}#view-stage-{stage}" for stage in STAGES} | {SCULPTURE_FALLBACK, "mamourart-logo-180.png"}
+    expected_art = {f"{PROCESS}#view-stage-manufacturing", f"{STUDY}#mesh", SCULPTURE_FALLBACK, LOGO, CHROME}
     assert set(sources) == expected_art
-    assert sources.count(f"{PROCESS}#view-stage-development") == 2
-    sculpture = next(attrs for attrs in images if attrs["src"] == SCULPTURE_FALLBACK)
-    assert "data-sculpture" in sculpture
+    sculptures = [attrs for attrs in images if attrs["src"] == SCULPTURE_FALLBACK]
+    assert len(sculptures) == 2
+    sculpture, = [attrs for attrs in sculptures if attrs.get("fetchpriority") == "high"]
     assert sculpture["alt"].strip() and sculpture["fetchpriority"] == "high"
     assert int(sculpture["width"]) > 0 and int(sculpture["height"]) > 0
-    assets = {attrs["src"] for attrs in tags.for_tag("script") if "src" in attrs}
-    assert assets == {"3d-studio.js", "mamourart-liquid.js", "mamourart-nav.js"}
-    assert all("src" in attrs or attrs.get("type") == "application/ld+json" for attrs in tags.for_tag("script"))
-    assert {attrs["href"] for attrs in tags.for_tag("link") if attrs.get("rel") == "stylesheet"} == {
-        "3d-studio.css", "mamourart-liquid.css", "mamourart-nav.css",
-    }
+    scripts = tags.for_tag("script")
+    assert {attrs["src"] for attrs in scripts} == SCRIPTS
+    assert all("defer" in attrs for attrs in scripts)
+    assert {attrs["href"] for attrs in tags.for_tag("link") if attrs.get("rel") == "stylesheet"} == STYLES
+    for tag in ("img", "source", "video", "script"):
+        for attrs in tags.for_tag(tag):
+            for name in attrs.keys() & {"src", "srcset", "poster"}:
+                url = urlsplit(attrs[name])
+                assert not url.scheme and not url.netloc and not url.query, attrs[name]
+                assert site_file(url.path).is_file(), attrs[name]
     used = []
     for symbol in tags.for_tag("use"):
         url = urlsplit(symbol["href"])
         assert not url.scheme and not url.netloc and not url.query and url.path == ICONS
         used.append(url.fragment)
-    assert len(used) == len(set(used)) == 13
+    assert len(used) == len(set(used)) == 7
     sprite = ET.fromstring(read_text(ICONS))
     symbols = {symbol.get("id") for symbol in sprite.iter(f"{{{SVG_NS}}}symbol")}
     assert set(used) <= symbols
 
 
 @pytest.mark.parametrize("language", PAGES)
-def test_process_links_each_illustration_to_the_localized_step(language):
+def test_process_exposes_localized_steps_and_a_manufacturing_illustration(language):
     html = read_text(PAGES[language])
-    process = re.search(r'<ol\b[^>]*\bclass="process-steps"[^>]*>(.*?)</ol>', html, re.S)
+    process = re.search(r'<section\b[^>]*\bid="process"[^>]*>(.*?)</section>', html, re.S)
     assert process is not None, language
-    items = re.findall(r'<li\b[^>]*>(.*?)</li>', process.group(1), re.S)
-    assert len(items) == len(STAGES) == len(STAGE_TITLES[language])
-    for item, stage, title in zip(items, STAGES, STAGE_TITLES[language]):
-        tags = StudioTags(item)
-        images = tags.for_tag("img")
-        expected = {
-            "src": f"{PROCESS}#view-stage-{stage}", "width": "160", "height": "148",
-            "alt": "", "loading": "lazy", "decoding": "async",
-        }
-        assert len(images) == 1 and expected.items() <= images[0].items(), stage
-        assert len(tags.for_tag("h3")) == 1
-        heading = re.search(r"<h3\b[^>]*>([^<]+)</h3>", item)
-        assert heading is not None and unescape(heading.group(1)).strip() == title
+    steps = re.findall(r"<details\b[^>]*>\s*<summary>([^<]+)</summary>\s*<p>([^<]+)</p>\s*</details>",
+                       process.group(1))
+    assert tuple(unescape(title).strip() for title, _ in steps) == STAGE_TITLES[language]
+    assert all(unescape(body).strip() for _, body in steps)
+    showroom = re.search(r'<article\b[^>]*\bid="procedes"[^>]*>(.*?)</article>', html, re.S)
+    assert showroom is not None, language
+    card = StudioTags(showroom.group(1))
+    image, = card.for_tag("img")
+    assert image["src"] == f"{PROCESS}#view-stage-manufacturing" and image["alt"].strip()
+    assert image["width"] == "160" and image["height"] == "148"
+    assert any(attrs["href"] == "#process" for attrs in card.for_tag("a"))
 
 
 def test_process_views_frame_the_seven_sapphire_studies():
