@@ -23,7 +23,8 @@ const pngVariant = scenario === 'png-variant';
 const VARIANT_IMAGES = ['banner', 'sapphire-liquid-glass', 'sapphire-liquid-glass-portrait',
   'mamourart-profil-accueil', 'mamourart-profil-logiciel', 'mamourart-profil-eau'];
 const EXTRA_PAGES = ['/portal.html', '/portal-en.html', '/projets.html', '/projects.html', '/innovation.html',
-  '/innovation-en.html', '/a-propos.html', '/about.html', '/contact.html', '/contact-en.html'];
+  '/innovation-en.html', '/a-propos.html', '/about.html', '/contact.html', '/contact-en.html',
+  '/cinematic-studio.html', '/cinematic-studio-en.html', '/cinematic-portfolio.html', '/cinematic-portfolio-en.html'];
 const OFFLINE_PAGES = ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html', '/fret-alerts-demo.html',
   '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', ...STUDIO_PAGES, ...EXTRA_PAGES];
 const CHROME_POSTERS = ['home', 'portal', 'studio', '3d', 'lab', 'editorial']
@@ -33,13 +34,18 @@ const OFFLINE_ASSETS = [
   '/v06-broadcast.js', '/v06-broadcast.css', '/v06-portal.css', '/v06-portal.js', '/v05-media/broadcast-water.webp',
   '/v05-media/broadcast-atmosphere.webp', '/v05-media/broadcast-crystal.webp', '/v05-media/broadcast-crystal-mobile.webp',
   '/v062-chrome.css', '/v062-chrome.js', ...CHROME_POSTERS, '/v05-media/broadcast-innovation.webp',
+  '/v07-signature.css', '/v07-signature.js', '/v07-cinematic.css',
+  '/v05-media/v07-logo.webp', '/v05-media/v07-water.webp', '/v05-media/v07-showreel.webp',
   '/v05-media/broadcast-network.webp', '/v05-media/broadcast-network-mobile.webp', '/v05-crystal.js',
   '/v05-media/crystal-wordmark.webp', '/v05-media/crystal-wordmark-mobile.webp', '/v05-media/crystal-liquid.webp',
   '/v05-media/crystal-liquid-mobile.webp', '/v05.css', '/v05.js', '/v05-studios.css', '/v05-showroom.js', '/v05-liquid.js',
   '/mamourart-nav.css', '/mamourart-nav.js', '/mamourart-logo-180.png', '/mamourart-logo-180.webp', '/3d-studio-icons.svg',
   '/sapphire-process.svg', '/v05-media/mamourart-wordmark.webp', '/v05-media/liquid-metal-wide.webp', '/v05-media/sapphire-full.webp',
   '/v05-media/software-landscape.webp', '/v05-media/software-landscape-mobile.webp', '/v05-media/lab-optics.webp',
-  '/dashboard.webp', '/gps-ai-preview.webp', '/fret-alerts-preview.webp', '/manifest.json', '/icon-192.png', '/icon-512.png',
+  '/dashboard.webp', '/gps-ai-preview.webp', '/fret-alerts-preview.webp', '/manifest.json',
+  '/mamourart-v07-30056-192.png', '/mamourart-v07-30056-512.png',
+  '/mamourart-v07-30056-maskable-192.png', '/mamourart-v07-30056-maskable-512.png',
+  '/icon-192.png', '/icon-512.png',
   '/favicon.ico', '/apple-touch-icon.png', '/favicon-32x32.png', ...VARIANT_IMAGES.map(stem => `/${stem}.${pngVariant ? 'png' : 'webp'}`),
   ...(pngVariant ? ['/logo.png'] : []),
 ].filter(name => !pngVariant || !name.endsWith('.webp'));
@@ -346,6 +352,10 @@ async function runtimeScenario() {
   assert.match(await (await request('/ai-agent-orchestrator.html')).text(), /lang="fr"/);
   assert.match(await (await request('/3d-studio-en.html')).text(), /lang="en"/);
   assert.match(await (await request('/3d-studio.html')).text(), /lang="fr"/);
+  assert.match(await (await request('/cinematic-studio-en.html')).text(), /lang="en"/);
+  assert.match(await (await request('/cinematic-studio.html')).text(), /lang="fr"/);
+  assert.match(await (await request('/cinematic-portfolio-en.html')).text(), /lang="en"/);
+  assert.match(await (await request('/cinematic-portfolio.html')).text(), /lang="fr"/);
   assert.match(await (await request('/legal.html?lang=en')).text(), /lang="en"/);
   assert.match(await (await request('/legal.html?lang=fr')).text(), /lang="fr"/);
   const beforeBypass = fetched.length;

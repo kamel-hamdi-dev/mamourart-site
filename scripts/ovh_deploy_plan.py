@@ -19,6 +19,7 @@ PUBLIC_STYLES_AND_VECTORS = {
     "mamourart-liquid.css", "mamourart-nav.css", "sapphire-process.svg",
     "v05-portal.css", "v05-studios.css", "v05.css", "v06-broadcast.css",
     "v06-portal.css", "v062-chrome.css",
+    "v07-cinematic.css", "v07-signature.css",
 }
 PUBLIC_FILMS = {"sapphire-liquid-glass-film.mp4"}
 PUBLIC_MEDIA_EXTENSIONS = {".png", ".webp", ".mp4", ".webm"}
