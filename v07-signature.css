@@ -1,12 +1,13 @@
 .v07-signature-home .v05-signature {
   display: grid;
   justify-items: center;
-  gap: clamp(.38rem, 1vw, .75rem);
-  padding-block: 1.15rem 1.45rem;
+  gap: .25rem;
+  padding-block: .5rem .85rem;
 }
+.v05-water-arrival[data-liquid-motion="on"] .v07-signature-home::after { content: none; }
 .v07-emblem {
   display: grid;
-  width: clamp(7.5rem, 13vw, 11rem);
+  width: clamp(4.5rem, 8vw, 6.5rem);
   aspect-ratio: 36 / 26;
   isolation: isolate;
 }
@@ -20,16 +21,15 @@
 .v07-emblem video { opacity: 0; }
 .v07-emblem[data-emblem-playing] video { opacity: 1; mix-blend-mode: screen; }
 .v07-emblem[data-emblem-playing] img { opacity: 0; }
-.v07-signature-home .v05-wordmark { width: min(91%, 41rem); }
+.v07-signature-home .v05-wordmark { width: min(85%, 26rem); min-width: 0; }
 .v07-signature-home .v05-signature h1 {
-  max-width: 39ch;
+  max-width: 44ch;
   margin: 0;
-  font-size: clamp(1.35rem, 3.04vw, 2.8rem);
+  font-size: clamp(1.125rem, 1.9vw, 1.65rem);
   line-height: 1.13;
   letter-spacing: -.042em;
   text-wrap: balance;
 }
-.v07-signature-home .v05-water-link { min-height: 32px; }
 .v07-signature-home :is(.v05-studio-grid, .v05-proof-grid) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.65rem, 1.62vw, 1.4rem);
@@ -94,7 +94,7 @@
 .v07-signature-home .v05-corner { width: 29px; height: 29px; font-size: 15px; right: 9px; bottom: 9px; border: 0; }
 @media (max-width: 680px) {
   .v07-signature-home :is(.v05-studio-grid,.v05-proof-grid) { grid-template-columns: minmax(0, 1fr); }
-  .v07-signature-home .v05-studio-panel { grid-template-rows: clamp(9.4rem, 38vw, 15rem) minmax(6rem, auto); }
+  .v07-signature-home .v05-studio-panel { grid-template-rows: clamp(7.5rem, 34vw, 13rem) minmax(5.5rem, auto); }
   .v07-signature-home .v05-panel-copy p { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {

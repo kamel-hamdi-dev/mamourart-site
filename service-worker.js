@@ -1,13 +1,13 @@
 'use strict';
 
 // Serve the worker last in a release. Every compatible revision gets a new cache.
-// Keep V04.2 recoverable while V06 verifies and activates its complete cache.
+// Keep existing caches recoverable while this revision verifies and activates its own.
 const PNG_BANNER = new URL(self.location.href).searchParams.get("banner") === "png";
 const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
 // The combined historical fallback requests HTML, code and PNG artwork on a
 // client that cannot decode WebP. The standard cache keeps the full artwork.
 const PNG_ONLY = PNG_BANNER && PNG_LOGO;
-const CACHE_NAME = "mamourart-v42" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v43" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
   "/portal.html", "/portal-en.html", "/v05-portal.css", "/v05-portal.js", "/v05-media/diamond-water.webp",
@@ -75,7 +75,7 @@ const PUBLIC_PATHS = new Set(FILES_TO_CACHE.concat([
   "/favicon-16x16.png", "/favicon-48x48.png", "/favicon-192.png"
 ]).filter(path => !PNG_ONLY || !path.endsWith(".webp")));
 const LANGUAGE_VARIANTS = new Set(["/gps-ai-demo.html", "/fret-alerts-demo.html", "/legal.html"]);
-const ENGLISH_ROUTES = new Set(["/en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html",
+const ENGLISH_ROUTES = new Set(["/en.html", "/portal-en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html",
   "/3d-studio-en.html", "/projects.html", "/innovation-en.html", "/about.html", "/contact-en.html", "/cinematic-studio-en.html", "/cinematic-portfolio-en.html"]);
 function safeQuery(url) {
   if (!url.search) return true;
