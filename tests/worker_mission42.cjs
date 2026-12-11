@@ -53,9 +53,8 @@ const PRECACHE = [...OFFLINE_PAGES, ...OFFLINE_ASSETS];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const rasterFixtures = new Set(OFFLINE_ASSETS.filter(name => /\.(webp|png)$/.test(name))
   .map(name => `${mimeFor(ORIGIN + name)}:${digest(resource(name))}`));
-const current = source.match(/CACHE_NAME\s*=\s*['"]([^'"]+)/)[1] + (pngVariant ? '-png-logo-png' : '');
-const version = Number(current.match(/\d+/)[0]);
-const previous = `mamourart-v${version - 1}`;
+const current = pngVariant ? 'mamourart-v43-png-logo-png' : 'mamourart-v43';
+const previous = 'mamourart-v42';
 const events = {}, removed = [], writes = [], fetched = [];
 const stores = new Map([
   [previous, new Map([[ORIGIN + '/index.html', makeResponse(ORIGIN + '/index.html', {body: 'previous valid page'})]])],
@@ -339,6 +338,9 @@ async function runtimeScenario() {
     assert.equal(await offline.text(), expectedText(path));
     assert.equal(offline.headers.get('Content-Type'), mimeFor(ORIGIN + path));
   }
+  for (const path of ['/cinematic-portfolio.html', '/cinematic-portfolio-en.html']) {
+    assert.equal(await (await request(path + '#living-water-e3')).text(), expectedText(path));
+  }
   for (const path of OFFLINE_PAGES) {
     assert.equal(await (await request(path)).text(), expectedText(path));
     data.delete(ORIGIN + path);
@@ -356,6 +358,8 @@ async function runtimeScenario() {
   assert.match(await (await request('/cinematic-studio.html')).text(), /lang="fr"/);
   assert.match(await (await request('/cinematic-portfolio-en.html')).text(), /lang="en"/);
   assert.match(await (await request('/cinematic-portfolio.html')).text(), /lang="fr"/);
+  assert.match(await (await request('/portal.html')).text(), /lang="fr"/);
+  assert.match(await (await request('/portal-en.html')).text(), /lang="en"/);
   assert.match(await (await request('/legal.html?lang=en')).text(), /lang="en"/);
   assert.match(await (await request('/legal.html?lang=fr')).text(), /lang="fr"/);
   const beforeBypass = fetched.length;

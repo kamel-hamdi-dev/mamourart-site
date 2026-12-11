@@ -15,6 +15,7 @@ def test_manifest_is_json_with_required_fields():
         assert data.get(field), field
     assert data["name"] == "Mamourart"
     assert data["short_name"] == "Mamourart"
+    assert data["id"] == "/"
     assert data["start_url"] == "/"
     assert data["scope"] == "/"
     assert data["display"] in DISPLAY_MODES
