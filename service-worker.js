@@ -7,7 +7,7 @@ const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
 // The combined historical fallback requests HTML, code and PNG artwork on a
 // client that cannot decode WebP. The standard cache keeps the full artwork.
 const PNG_ONLY = PNG_BANNER && PNG_LOGO;
-const CACHE_NAME = "mamourart-v40" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v42" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
   "/portal.html", "/portal-en.html", "/v05-portal.css", "/v05-portal.js", "/v05-media/diamond-water.webp",
@@ -30,13 +30,19 @@ const FILES_TO_CACHE = [
   "/a-propos.html", "/about.html", "/contact.html", "/contact-en.html",
   "/gps-ai-demo.html", "/fret-alerts-demo.html",
   "/ai-agent-orchestrator.html", "/ai-agent-orchestrator-en.html",
-  "/v05.css", "/v05.js", "/v05-studios.css", "/v05-showroom.js", "/v05-liquid.js",
+  "/cinematic-studio.html", "/cinematic-studio-en.html",
+  "/cinematic-portfolio.html", "/cinematic-portfolio-en.html",
+  "/v07-signature.css", "/v07-signature.js", "/v07-cinematic.css",
+  "/v05-media/v07-logo.webp", "/v05-media/v07-water.webp", "/v05-media/v07-showreel.webp",
+  "/sapphire-liquid-glass-portrait.webp", "/v05.css", "/v05.js", "/v05-studios.css", "/v05-showroom.js", "/v05-liquid.js",
   "/mamourart-nav.css", "/mamourart-nav.js", "/mamourart-logo-180.png", "/mamourart-logo-180.webp",
   "/3d-studio-icons.svg", "/sapphire-process.svg",
   "/v05-media/mamourart-wordmark.webp", "/v05-media/liquid-metal-wide.webp", "/v05-media/sapphire-full.webp",
   "/v05-media/software-landscape.webp", "/v05-media/software-landscape-mobile.webp", "/v05-media/lab-optics.webp",
   "/dashboard.webp", "/gps-ai-preview.webp", "/fret-alerts-preview.webp",
   "/manifest.json",
+  "/mamourart-v07-30056-192.png", "/mamourart-v07-30056-512.png",
+  "/mamourart-v07-30056-maskable-192.png", "/mamourart-v07-30056-maskable-512.png",
   "/icon-192.png", "/icon-512.png", "/favicon.ico", "/apple-touch-icon.png", "/favicon-32x32.png"
 ].filter(path => !PNG_ONLY || !path.endsWith(".webp"));
 function atPublicImagePath(stem, extension) {
@@ -70,7 +76,7 @@ const PUBLIC_PATHS = new Set(FILES_TO_CACHE.concat([
 ]).filter(path => !PNG_ONLY || !path.endsWith(".webp")));
 const LANGUAGE_VARIANTS = new Set(["/gps-ai-demo.html", "/fret-alerts-demo.html", "/legal.html"]);
 const ENGLISH_ROUTES = new Set(["/en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html",
-  "/3d-studio-en.html", "/projects.html", "/innovation-en.html", "/about.html", "/contact-en.html"]);
+  "/3d-studio-en.html", "/projects.html", "/innovation-en.html", "/about.html", "/contact-en.html", "/cinematic-studio-en.html", "/cinematic-portfolio-en.html"]);
 function safeQuery(url) {
   if (!url.search) return true;
   const parameters = [...url.searchParams];
