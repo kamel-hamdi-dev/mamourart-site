@@ -11,7 +11,7 @@
   const poster = water.querySelector('.portal-poster');
   const film = water.querySelector('.portal-film');
   const passage = document.querySelector('.portal-native');
-  const center = [0.5, 0.46];
+  const center = [0.5, 0.57];
   const point = [...center];
   const pointer = [...center];
   const pointerEased = [...center];
@@ -65,10 +65,13 @@
       uniform float liveFilm;
       void main(){
         vec2 aspect=vec2(16./9.,1.);
-        vec2 axis=(uv-vec2(.5,.54))*aspect;
-        float radius=length(axis);
-        float water=1.-smoothstep(.342,.380,radius);
-        float depth=sqrt(max(0.,1.-pow(radius/.371,2.)));
+        vec2 axis=(uv-vec2(.5,.43))*aspect;
+        float lower=clamp((uv.y-.216)/.185,0.,1.);
+        float upper=clamp((.901-uv.y)/.500,0.,1.);
+        float halfWidth=.116*(uv.y < .401 ? sqrt(lower*(2.-lower)) : pow(upper,1.86));
+        float radius=abs(uv.x-.5)/max(.001,halfWidth);
+        float water=(1.-smoothstep(.92,1.06,radius))*smoothstep(.212,.229,uv.y);
+        float depth=sqrt(max(0.,1.-radius*radius))*water;
         vec2 ray=(uv-point)*aspect;
         float distanceFromContact=length(ray);
         float front=.88*smoothstep(0.,.66,journey);
@@ -86,7 +89,7 @@
         float filaments=sin(eddyDistance*78.+angle*4.-time+15.*journey);
         float clearType=smoothstep(.032,.122,abs(axis.y));
         vec2 swell=vec2(sin(29.*uv.y+time),cos(31.*uv.x-time*2.));
-        vec2 offset=(pointer-vec2(.5,.53))*.013*depth;
+        vec2 offset=(pointer-vec2(.5,.43))*.013*depth;
         offset+=clearType*swell*mix(.0042,.0012,liveFilm);
         offset+=tangent*eddyScope*filaments*(mix(.019,.004,liveFilm)+immersion*.041);
         offset+=ray/(distanceFromContact+.034)*wave*press*.071*(.42+.58*depth);

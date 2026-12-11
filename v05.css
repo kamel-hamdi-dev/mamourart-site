@@ -128,6 +128,7 @@
 .v05-section-lead h2, .v05-home-lab h2 { font-size: clamp(28px, 4vw, 50px); line-height: 1.04; letter-spacing: -.055em; font-weight: 610; }
 .v05-section-lead p, .v05-home-lab p { color: var(--muted); }
 .v05-proof-grid, .v05-about-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.v05-about-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .v05-proof-card, .v05-about-grid article { min-width: 0; padding: clamp(19px, 2.7vw, 37px); border: 1px solid var(--line); background: linear-gradient(146deg,#0e1e2d,#0a1420); }
 .v05-kicker { color: var(--accent); font: 12px/1.4 Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
 .v05-proof-card h3 { font-weight: 570; font-size: clamp(24px, 2.8vw, 38px); margin: 6px 0 15px; letter-spacing: -.033em; }
@@ -210,6 +211,9 @@
 .v05-secondary-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-block: 11px; }
 
 @view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
 ::view-transition-old(root) { animation: 180ms ease-out both v05-crossfade-out; }
 ::view-transition-new(root) { animation: 260ms ease-out both v05-crossfade-in; }
 @keyframes v05-crossfade-out { to { opacity: 0; } }
@@ -227,7 +231,7 @@
   .v05-header-actions { gap: 8px; }
   .v05-brand { letter-spacing: .09em; }
 }
-@media (max-width: 970px) {
+@media (max-width: 1100px) {
   .v05-nav { display: none; }
   .v05-mobile-nav { display: block; font-size: 13px; }
 }

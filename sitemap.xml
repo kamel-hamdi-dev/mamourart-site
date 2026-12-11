@@ -96,4 +96,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/ai-agent-orchestrator-en.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/ai-agent-orchestrator.html" />
   </url>
+  <url>
+    <loc>https://mamourart.com/cinematic-studio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/cinematic-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/cinematic-studio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/cinematic-studio.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/cinematic-studio-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/cinematic-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/cinematic-studio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/cinematic-studio.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/cinematic-portfolio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/cinematic-portfolio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/cinematic-portfolio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/cinematic-portfolio.html" />
+  </url>
+  <url>
+    <loc>https://mamourart.com/cinematic-portfolio-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mamourart.com/cinematic-portfolio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mamourart.com/cinematic-portfolio-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mamourart.com/cinematic-portfolio.html" />
+  </url>
 </urlset>

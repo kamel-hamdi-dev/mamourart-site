@@ -65,9 +65,9 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 }
 .portal-aperture {
   --scene-height: min(100cqh, 116vw);
-  --orb-y: 46%;
-  --orb-width: 46%;
-  --orb-height: 81.8%;
+  --orb-y: 43.5%;
+  --orb-width: 29%;
+  --orb-height: 68%;
   width: calc(var(--scene-height) * 16 / 9); height: var(--scene-height);
   position: absolute; left: 50%; top: 48%; translate: -50% -50%;
 }
@@ -90,7 +90,8 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 .portal-hit {
   position: absolute; left: 50%; top: var(--orb-y); translate: -50% -50%;
   width: var(--orb-width); height: var(--orb-height);
-  clip-path: ellipse(50% 50%); cursor: pointer; touch-action: manipulation;
+  clip-path: polygon(47% 0,53% 0,59% 21%,72% 44%,88% 63%,94% 80%,85% 92%,65% 99%,35% 99%,15% 92%,6% 80%,12% 63%,28% 44%,41% 21%);
+  cursor: pointer; touch-action: manipulation;
 }
 .portal-hit:focus-visible { outline: none; }
 .portal-aperture:has(.portal-hit:focus-visible) .portal-water::after {

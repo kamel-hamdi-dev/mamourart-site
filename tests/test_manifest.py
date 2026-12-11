@@ -1,6 +1,6 @@
 import json
 
-from tests.checks import ROOT, parse_page, png_size, read_text
+from tests.checks import parse_page, png_size, read_text, site_file
 
 DISPLAY_MODES = {"standalone", "fullscreen", "minimal-ui", "browser"}
 
@@ -32,14 +32,19 @@ def test_manifest_colors_match_the_page_theme():
 def test_manifest_icons_match_png_files():
     icons = manifest()["icons"]
     assert len(icons) >= 2
-    seen = set()
+    sizes_by_purpose = {}
     for icon in icons:
         src = icon["src"]
-        assert src.startswith("/")
-        path = ROOT / src.lstrip("/")
+        assert src.startswith("/") and not src.startswith("//"), src
+        path = site_file(src)
         assert path.is_file(), src
         width, height = png_size(path)
-        assert icon["sizes"] == f"{width}x{height}"
-        assert icon["type"] == "image/png"
-        seen.add(path.name)
-    assert seen >= {"icon-192.png", "icon-512.png"}
+        assert icon["sizes"] == f"{width}x{height}", src
+        assert icon["type"] == "image/png", src
+        for purpose in icon.get("purpose", "any").split():
+            sizes_by_purpose.setdefault(purpose, set()).add((width, height))
+
+    required_sizes = {(192, 192), (512, 512)}
+    assert required_sizes <= sizes_by_purpose.get("any", set())
+    if "maskable" in sizes_by_purpose:
+        assert required_sizes <= sizes_by_purpose["maskable"]
