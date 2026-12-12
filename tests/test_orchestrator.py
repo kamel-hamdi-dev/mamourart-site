@@ -13,6 +13,8 @@ import pytest
 from tests.checks import ROOT, parse_page, read_text, site_file
 
 PAGES = {"fr": "ai-agent-orchestrator.html", "en": "ai-agent-orchestrator-en.html"}
+SHOP = "https://shop.mamourart.com"
+SHOP_ANCHOR = {"href": SHOP, "class": "mam-shop-link"}
 SHARED_SCRIPTS = {
     "v05-liquid.js": {"data-offline": "external"},
     "mamourart-nav.js": {},
@@ -80,6 +82,8 @@ class PresentationContract(HTMLParser):
             url = urlparse(value)
             if tag == "link" and attributes.get("rel") in {"canonical", "alternate"}:
                 assert url.scheme == "https" and url.netloc == "mamourart.com"
+            elif tag == "a" and key == "href" and attributes == SHOP_ANCHOR:
+                continue
             else:
                 assert value and not url.scheme and not url.netloc and not value.startswith("//"), "Non-local resource or active URL"
                 assert ".." not in url.path.split("/"), "Path traversal"
@@ -151,7 +155,10 @@ def test_seo_and_links_resolve(lang):
     for code, name in PAGES.items():
         assert f'hreflang="{code}" href="https://mamourart.com/{name}"' in html
     assert 'rel="manifest" href="manifest.json"' in html
+    assert page.anchors.count(SHOP_ANCHOR) == 2
     for anchor in page.anchors:
+        if anchor == SHOP_ANCHOR:
+            continue
         url = urlparse(anchor["href"])
         assert not url.scheme and not url.netloc, anchor
         target = site_file(url.path or PAGES[lang])

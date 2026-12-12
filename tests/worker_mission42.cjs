@@ -53,8 +53,8 @@ const PRECACHE = [...OFFLINE_PAGES, ...OFFLINE_ASSETS];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const rasterFixtures = new Set(OFFLINE_ASSETS.filter(name => /\.(webp|png)$/.test(name))
   .map(name => `${mimeFor(ORIGIN + name)}:${digest(resource(name))}`));
-const current = pngVariant ? 'mamourart-v43-png-logo-png' : 'mamourart-v43';
-const previous = 'mamourart-v42';
+const current = pngVariant ? 'mamourart-v44-png-logo-png' : 'mamourart-v44';
+const previous = 'mamourart-v43';
 const events = {}, removed = [], writes = [], fetched = [];
 const stores = new Map([
   [previous, new Map([[ORIGIN + '/index.html', makeResponse(ORIGIN + '/index.html', {body: 'previous valid page'})]])],

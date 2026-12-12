@@ -17,6 +17,7 @@ LABELS = {
     "innovation": ("Innovation Lab", "Innovation Lab"),
     "about": ("À propos", "About"),
     "contact": ("Contact", "Contact"),
+    "shop": ("Boutique", "Shop"),
     "legal": ("Mentions légales", "Legal notices"),
     "privacy": ("Confidentialité", "Privacy"),
     "navigation": ("Navigation principale", "Main navigation"),
@@ -37,7 +38,13 @@ QUERY_PAGES = {
     "fret-alerts-demo.html": ("fret", "fr", "en"),
     "legal.html": ("legal", "legalFr", "legalEn"),
 }
-MAIN_LINKS = ("home", "software", "studio", "projects", "innovation", "about", "contact")
+MAIN_LINKS = ("home", "software", "studio", "projects", "innovation", "about", "contact", "shop")
+SHOP_URL = "https://shop.mamourart.com"
+SHOP_ICON = (
+    '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M5 8h14l1.2 12H3.8L5 8Zm4 1V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" '
+    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
 
 
 def href(key, language):
@@ -71,7 +78,10 @@ def aria_label(key, language, dynamic):
     return f' aria-label="{escape(values[language], quote=True)}"{translated_attributes("label", values, dynamic)}'
 
 
-def page_link(key, language, dynamic, *, current=False, historical=False, software=False):
+def page_link(key, language, dynamic, *, current=False, historical=False, software=False, show_icon=False):
+    if key == "shop":
+        icon = SHOP_ICON if show_icon else ""
+        return f'<a class="mam-shop-link" href="{SHOP_URL}">{icon}{text_label(key, language, dynamic)}</a>'
     if software and key in ("software", "projects", "services", "approach", "about", "contact"):
         fragment = "top" if key == "software" else key
         urls = ("#" + fragment, "#" + fragment)
@@ -137,7 +147,7 @@ def build_header(name, key, language, original):
         f'    <nav class="mam-nav-links" id="{nav_id}"{aria_label("navigation", language, dynamic)}>',
     ))
     header.extend(
-        "      " + page_link(item, language, dynamic, current=item == key, software=key == "software")
+        "      " + page_link(item, language, dynamic, current=item == key, software=key == "software", show_icon=True)
         for item in MAIN_LINKS
     )
     header.append("    </nav>")

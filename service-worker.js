@@ -7,7 +7,7 @@ const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
 // The combined historical fallback requests HTML, code and PNG artwork on a
 // client that cannot decode WebP. The standard cache keeps the full artwork.
 const PNG_ONLY = PNG_BANNER && PNG_LOGO;
-const CACHE_NAME = "mamourart-v43" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v44" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
   "/portal.html", "/portal-en.html", "/v05-portal.css", "/v05-portal.js", "/v05-media/diamond-water.webp",

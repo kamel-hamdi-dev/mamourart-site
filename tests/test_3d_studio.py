@@ -22,6 +22,7 @@ CONTACT = {"fr": "contact.html", "en": "contact-en.html"}
 LAB = {"fr": "innovation.html", "en": "innovation-en.html"}
 HEADINGS = {"fr": "Donner forme à la matière.", "en": "Giving shape to materials."}
 ORIGIN = "https://mamourart.com/"
+SHOP = "https://shop.mamourart.com"
 ICONS = "3d-studio-icons.svg"
 PROCESS = "sapphire-process.svg"
 STUDY = "sapphire-etude.svg"
@@ -84,7 +85,11 @@ def test_studio_routes_and_home_entry_points(language):
     assert {PAGES[other_language], home_name, software_name, PROJECTS[language],
             ABOUT[language], CONTACT[language], LAB[language], "#showroom", "#process", "#project"} <= hrefs
     assert [attrs["href"] for attrs in page.anchors if "v05-return" in attrs.get("class", "").split()] == [home_name]
-    for href in hrefs:
+    shop_links = [attrs for attrs in page.anchors if attrs["href"] == SHOP]
+    assert len(shop_links) == 4
+    assert all("mam-shop-link" in attrs.get("class", "").split() for attrs in shop_links)
+    assert sum("v05-action" in attrs.get("class", "").split() for attrs in shop_links) == 1
+    for href in hrefs - {SHOP}:
         url = urlsplit(href)
         assert not url.scheme and not url.netloc, href
         assert not url.query or (url.path == "legal.html" and url.query == f"lang={language}"), href
