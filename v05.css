@@ -55,8 +55,15 @@
 .v05-mobile-nav nav {
   position: absolute; top: 100%; right: 12px; width: min(290px, calc(100% - 24px)); display: grid; padding: 9px;
   background: #0d1928; border: 1px solid #385167; box-shadow: 0 16px 38px #0008;
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 .v05-mobile-nav nav a { min-height: 43px; padding: 10px 12px; }
+.v05-nav .mam-shop-link,
+.v05-mobile-nav .mam-shop-link,
+.mam-nav-links .mam-shop-link { display: flex; align-items: center; gap: .35em; }
+.mam-shop-link > svg { flex: none; width: 1.15em; height: 1.15em; }
 .v05-mobile-nav nav a:is(:hover, [aria-current]) { background: #162a3d; text-decoration: underline; text-underline-offset: .3em; }
 
 .v05-home-stage { position: relative; isolation: isolate; padding-bottom: 31px; border-bottom: 1px solid var(--line); }
