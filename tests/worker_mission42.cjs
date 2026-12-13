@@ -11,7 +11,7 @@ function mimeFor(url) {
  const ext = path.extname(new URL(url).pathname);
   return ({
     '.png':'image/png', '.webp':'image/webp', '.ico':'image/x-icon', '.json':'application/json',
-    '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml'
+    '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.woff2':'font/woff2'
   })[ext] || 'text/html; charset=utf-8';
 }
 
@@ -25,8 +25,11 @@ const VARIANT_IMAGES = ['banner', 'sapphire-liquid-glass', 'sapphire-liquid-glas
 const EXTRA_PAGES = ['/portal.html', '/portal-en.html', '/projets.html', '/projects.html', '/innovation.html',
   '/innovation-en.html', '/a-propos.html', '/about.html', '/contact.html', '/contact-en.html',
   '/cinematic-studio.html', '/cinematic-studio-en.html', '/cinematic-portfolio.html', '/cinematic-portfolio-en.html'];
+const ARABIC_PAGES = ['/ar.html', '/software-studio-ar.html', '/3d-studio-ar.html', '/cinematic-studio-ar.html',
+  '/cinematic-portfolio-ar.html', '/projects-ar.html', '/innovation-ar.html', '/about-ar.html', '/contact-ar.html',
+  '/legal-ar.html', '/portal-ar.html', '/ai-agent-orchestrator-ar.html', '/gps-ai-demo-ar.html', '/fret-alerts-demo-ar.html'];
 const OFFLINE_PAGES = ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html', '/fret-alerts-demo.html',
-  '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', ...STUDIO_PAGES, ...EXTRA_PAGES];
+  '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', ...STUDIO_PAGES, ...EXTRA_PAGES, ...ARABIC_PAGES];
 const CHROME_POSTERS = ['home', 'portal', 'studio', '3d', 'lab', 'editorial']
   .flatMap(stem => [`/v05-media/chrome-${stem}.webp`, `/v05-media/chrome-${stem}-mobile.webp`]);
 const OFFLINE_ASSETS = [
@@ -40,6 +43,7 @@ const OFFLINE_ASSETS = [
   '/v05-media/crystal-wordmark.webp', '/v05-media/crystal-wordmark-mobile.webp', '/v05-media/crystal-liquid.webp',
   '/v05-media/crystal-liquid-mobile.webp', '/v05.css', '/v05.js', '/v05-studios.css', '/v05-showroom.js', '/v05-liquid.js',
   '/mamourart-nav.css', '/mamourart-nav.js', '/mamourart-logo-180.png', '/mamourart-logo-180.webp', '/3d-studio-icons.svg',
+  '/mamourart-ar.css', '/fonts/noto-sans-arabic.woff2',
   '/sapphire-process.svg', '/v05-media/mamourart-wordmark.webp', '/v05-media/liquid-metal-wide.webp', '/v05-media/sapphire-full.webp',
   '/v05-media/software-landscape.webp', '/v05-media/software-landscape-mobile.webp', '/v05-media/lab-optics.webp',
   '/dashboard.webp', '/gps-ai-preview.webp', '/fret-alerts-preview.webp', '/manifest.json',
@@ -53,11 +57,13 @@ const PRECACHE = [...OFFLINE_PAGES, ...OFFLINE_ASSETS];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const rasterFixtures = new Set(OFFLINE_ASSETS.filter(name => /\.(webp|png)$/.test(name))
   .map(name => `${mimeFor(ORIGIN + name)}:${digest(resource(name))}`));
-const current = pngVariant ? 'mamourart-v44-png-logo-png' : 'mamourart-v44';
+const current = pngVariant ? 'mamourart-v44-ar-png-logo-png' : 'mamourart-v44-ar';
 const previous = 'mamourart-v43';
+const shopify = 'mamourart-v44';
 const events = {}, removed = [], writes = [], fetched = [];
 const stores = new Map([
   [previous, new Map([[ORIGIN + '/index.html', makeResponse(ORIGIN + '/index.html', {body: 'previous valid page'})]])],
+  [shopify, new Map([[ORIGIN + '/index.html', makeResponse(ORIGIN + '/index.html', {body: 'Shopify V44'})]])],
   ['mamourart-v4', new Map()], ['other-app', new Map()], ['mamourart-vx', new Map()],
   ['mamourart-v5-extra', new Map()]
 ]);
@@ -132,6 +138,10 @@ async function fetchResponse(request, options = {}) {
     if (scenario === 'truncated-image') config.body = resource(url).subarray(0, 24);
     if (scenario === 'image-wrong-encoding') config.body = fs.readFileSync(path.join(ROOT, 'banner.webp'));
     if (scenario === 'image-wrong-mime') config.headers = {'Content-Type': 'text/html'};
+  }
+  if (new URL(url).pathname === '/fonts/noto-sans-arabic.woff2') {
+    if (scenario === 'arabic-font-wrong-mime') config.headers = {'Content-Type': 'text/html'};
+    if (scenario === 'arabic-font-truncated') config.body = resource(url).subarray(0, 60);
   }
   const studioAsset = {
     'studio-css-wrong-mime': ['/v05-studios.css', {headers: {'Content-Type': 'text/html'}}],
@@ -241,6 +251,7 @@ function previousPreserved() {
   assert.equal(stores.get(previous).size, 1);
   assert.ok(stores.get(previous).has(ORIGIN + '/index.html'));
   assert.equal(stores.get(previous).get(ORIGIN + '/index.html').bodyUsed, false);
+  assert.equal(stores.get(shopify).size, 1, 'Shopify V44 remains available for rollback');
   for (const name of ['other-app', 'mamourart-vx', 'mamourart-v5-extra']) assert.ok(stores.has(name), name);
 }
 
@@ -338,15 +349,16 @@ async function runtimeScenario() {
     assert.equal(await offline.text(), expectedText(path));
     assert.equal(offline.headers.get('Content-Type'), mimeFor(ORIGIN + path));
   }
-  for (const path of ['/cinematic-portfolio.html', '/cinematic-portfolio-en.html']) {
+  for (const path of ['/cinematic-portfolio.html', '/cinematic-portfolio-en.html', '/cinematic-portfolio-ar.html']) {
     assert.equal(await (await request(path + '#living-water-e3')).text(), expectedText(path));
   }
+  assert.equal(await (await request('/contact-ar.html?studio=3d')).text(), expectedText('/contact-ar.html'));
   for (const path of OFFLINE_PAGES) {
     assert.equal(await (await request(path)).text(), expectedText(path));
     data.delete(ORIGIN + path);
     const missing = await request(path); assert.equal(missing.status, 503);
     assert.equal(missing.headers.get('Cache-Control'), 'no-store');
-    assert.match(await missing.text(), /offline|hors ligne/);
+    assert.match(await missing.text(), ARABIC_PAGES.includes(path) ? /lang="ar" dir="rtl"/ : /offline|hors ligne/);
   }
   assert.equal((await request('/missing.html')).status, 503);
   assert.match(await (await request('/en.html')).text(), /lang="en"/);
@@ -363,10 +375,10 @@ async function runtimeScenario() {
   assert.match(await (await request('/legal.html?lang=en')).text(), /lang="en"/);
   assert.match(await (await request('/legal.html?lang=fr')).text(), /lang="fr"/);
   const beforeBypass = fetched.length;
-  for (const path of ['/contact-submit.php', '/contact-submit.php?lang=en', '/contact-rate-limit.php',
+  for (const path of ['/contact-submit.php', '/contact-submit.php?lang=en', '/contact-submit.php?lang=ar', '/contact-rate-limit.php',
     '/index.html?token=secret', '/index.html?lang=unknown', 'https://other-app.invalid/index.html'])
     assert.equal(await request(path), null);
-  for (const path of ['/', '/index.html', '/en.html']) for (const result of ['sent', 'error'])
+  for (const path of ['/', '/index.html', '/en.html', '/contact-ar.html']) for (const result of ['sent', 'error'])
     assert.equal(await request(path + '?contact_status=' + result), null);
   for (const method of ['POST', 'HEAD', 'OPTIONS']) assert.equal(await request('/index.html', method), null);
   assert.equal(await request('/v05-media/chrome-loop.mp4', 'GET', 'cors', {Range: 'bytes=0-64'}), null);

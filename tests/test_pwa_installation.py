@@ -14,6 +14,7 @@ from tests.checks import ROOT
     "empty-body", "wrong-mime", "missing-mime", "invalid-html", "invalid-utf8", "oversized-body",
     "read-error", "truncated-stream", "invalid-json", "invalid-manifest", "invalid-image", "truncated-image", "image-wrong-mime", "image-wrong-encoding", "cleanup-total-failure",
     "studio-css-wrong-mime", "studio-css-invalid", "studio-js-invalid", "studio-svg-truncated",
+    "arabic-font-wrong-mime", "arabic-font-truncated",
     "request-foreign", "request-protocol-relative", "request-php", "request-result", "request-query", "request-fragment",
 ])
 def test_precache_validates_before_storage(scenario):

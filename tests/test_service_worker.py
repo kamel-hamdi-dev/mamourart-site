@@ -36,7 +36,7 @@ def test_cache_name_and_precache_files():
     worker = source()
     name = re.search(r"""CACHE_NAME\s*=\s*['"]([^'"]+)['"]""", worker)
     assert name, "CACHE_NAME is missing"
-    assert re.fullmatch(r"mamourart-v\d+", name.group(1))
+    assert name.group(1) == "mamourart-v44-ar"
 
     entries = precache_entries()
     assert entries

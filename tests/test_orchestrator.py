@@ -375,23 +375,24 @@ def test_six_historical_cards_retain_titles_order_and_destinations(base_page, st
     assert [project for project in current if project[0] != "Mamourart AI Agent Orchestrator"] == original
 
 
-def test_public_inventory_precache_and_sitemap_include_both_languages():
+def test_public_inventory_precache_and_sitemap_include_all_languages():
     inventory = json.loads(read_text("deploy-manifest.json"))["files"]
     worker = read_text("service-worker.js")
     sitemap = ET.fromstring(read_text("sitemap.xml"))
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
-    for name in PAGES.values():
+    pages = {**PAGES, "ar": "ai-agent-orchestrator-ar.html"}
+    for name in pages.values():
         assert inventory.count(name) == 1
         assert f'"/{name}"' in worker
         entries = [url for url in sitemap.findall("sm:url", ns) if url.find("sm:loc", ns).text == f"https://mamourart.com/{name}"]
         assert len(entries) == 1
         alternatives = entries[0].findall("x:link", ns)
-        assert len(alternatives) == 3
+        assert len(alternatives) == 4
         assert {link.attrib["hreflang"]: link.attrib["href"] for link in alternatives} == {
             locale: f"https://mamourart.com/{target}"
-            for locale, target in {**PAGES, "x-default": PAGES["fr"]}.items()
+            for locale, target in {**pages, "x-default": pages["fr"]}.items()
         }
-    assert int(re.search(r'CACHE_NAME\s*=\s*"mamourart-v(\d+)"', worker).group(1)) >= 38
+    assert re.search(r'CACHE_NAME\s*=\s*"mamourart-v44-ar"', worker)
 
 
 @pytest.mark.parametrize("lang,home", [("fr", "software-studio.html"), ("en", "software-studio-en.html")])
