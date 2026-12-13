@@ -42,7 +42,7 @@ assert.equal(focused, 1);
 """
 
 
-@pytest.mark.parametrize("name", ["software-studio.html", "software-studio-en.html"])
+@pytest.mark.parametrize("name", ["software-studio.html", "software-studio-en.html", "software-studio-ar.html"])
 def test_mobile_menu_focus_behavior(name):
     html = read_text(name)
     assert '<details class="v05-mobile-nav">' in html and '<summary>' in html

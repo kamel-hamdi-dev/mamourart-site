@@ -1,0 +1,324 @@
+<!doctype html>
+<html data-liquid="project" lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+<meta data-v06-csp http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-r6lkQN4nbO2Zz9+tA8otu3WYik775xc0uQUUe1ruFJY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Mamourart Fret Alerts | نموذج أولي تفاعلي</title>
+  <meta name="description" content="عرض تفاعلي لتصوّر Mamourart Fret Alerts لرصد فرص الشحن البري ومحاكاة التنبيهات، باستخدام بيانات افتراضية.">
+  <link rel="canonical" href="https://mamourart.com/fret-alerts-demo-ar.html">
+  <link rel="alternate" hreflang="fr" href="https://mamourart.com/fret-alerts-demo.html?lang=fr">
+  <link rel="alternate" hreflang="en" href="https://mamourart.com/fret-alerts-demo.html?lang=en">
+  <link rel="alternate" hreflang="ar" href="https://mamourart.com/fret-alerts-demo-ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://mamourart.com/fret-alerts-demo.html?lang=fr">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mamourart Fret Alerts | نموذج أولي تفاعلي">
+  <meta property="og:description" content="عرض تفاعلي لتصوّر Mamourart Fret Alerts لرصد فرص الشحن البري ومحاكاة التنبيهات، باستخدام بيانات افتراضية.">
+  <meta property="og:url" content="https://mamourart.com/fret-alerts-demo-ar.html">
+  <meta property="og:locale" content="ar_TN">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mamourart Fret Alerts | نموذج أولي تفاعلي">
+  <meta name="twitter:description" content="عرض تفاعلي لتصوّر Mamourart Fret Alerts لرصد فرص الشحن البري ومحاكاة التنبيهات، باستخدام بيانات افتراضية.">
+  <meta property="og:image" content="https://mamourart.com/fret-alerts-preview.webp">
+  <meta name="twitter:image" content="https://mamourart.com/fret-alerts-preview.webp">
+
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--panel:#0d2033;--panel2:#10283f;--line:#28435a;--fg:#eff7ff;--muted:#afc4d8;--blue:#399df4;--cyan:#96dbff;--green:#66ddb5;--amber:#ffd086}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 5%,#10345a 0,transparent 36%),var(--bg);color:var(--fg);font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
+    .top{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #234057;gap:10px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.035em;font-size:20px}.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(130deg,#154f9a,#2ca6f4);box-shadow:0 10px 25px #0367b025;color:#fff;font-size:27px}.brand b{color:#9edfff}.right{display:flex;align-items:center;gap:15px}.back{font-size:13px;color:#c8ddee}.languages{display:flex;background:#112c45;border:1px solid #315574;border-radius:999px;padding:3px}.languages button{border:0;background:none;color:#c6d7e6;border-radius:999px;padding:5px 12px;font-weight:750}.languages button[aria-pressed=true]{background:#286dab;color:white}
+    .hero{padding:62px 0 30px;max-width:950px}.eyebrow{color:#90cffa;letter-spacing:.18em;font-size:12px;font-weight:800;text-transform:uppercase;margin:0 0 14px}.hero h1{letter-spacing:-.06em;line-height:1.08;font-size:clamp(34px,5.4vw,65px);max-width:900px;margin:0}.accent{color:var(--cyan)}.lead{max-width:800px;color:#bfd3e4;font-size:17px;margin:19px 0}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.tag{font-size:12px;font-weight:650;color:#cce4f8;background:#0e263e;border:1px solid #31506a;border-radius:999px;padding:7px 11px}.tag.warn{color:#ffdc9a;border-color:#85683c;background:#342b1d}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:25px 0}.stat{border:1px solid var(--line);background:linear-gradient(140deg,#122f49,#0c1e30);border-radius:16px;padding:20px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:32px;letter-spacing:-.04em;display:block;margin-top:4px}.stat .hint{font-size:12px;color:var(--cyan)}
+    .workspace{border:1px solid #32516b;background:#0a1c2c;border-radius:22px;box-shadow:0 25px 90px #02081255;overflow:hidden;margin:20px 0 42px}.workspace-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.workspace-head h2{font-size:19px;letter-spacing:-.02em;margin:0}.workspace-head p{color:var(--muted);font-size:13px;margin:3px 0 0}.live{border:1px solid #80673d;color:#ffda92;background:#322617;padding:6px 11px;border-radius:999px;font-size:12px;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.9fr)}.list-pane{padding:22px;border-right:1px solid var(--line);min-width:0}.filter-title{font-weight:800;font-size:14px;margin:0 0 13px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}.field select,.field input{width:100%;background:#102a42;color:#edf7ff;border:1px solid #365773;border-radius:10px;padding:11px 11px;min-height:44px;outline-offset:2px}.field input::placeholder{color:#9ab5cb}.filter-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 15px}.results{font-size:14px;color:#cee6f6}.reset{background:none;border:0;color:#89cdff;font-weight:750;font-size:13px}.offers{display:grid;gap:10px}.offer{width:100%;display:block;text-align:left;color:var(--fg);background:#10273d;border:1px solid #2b4a64;border-radius:15px;padding:15px 16px;transition:background .2s,border-color .2s}.offer:hover,.offer.active{border-color:#5cbbff;background:#153450}.offer-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.route{font-size:16px;font-weight:820;letter-spacing:-.015em}.route span{color:#76beec;padding:0 4px}.match{background:#184b43;color:#9cf5cd;border:1px solid #387e69;font-size:11px;font-weight:750;border-radius:999px;padding:4px 9px}.offer-sub{font-size:12px;color:#b2c9dc;margin-top:7px}.offer-footer{display:flex;justify-content:space-between;align-items:center;margin-top:11px;gap:8px}.offer-price{font-size:17px;font-weight:850}.offer-price small{color:#aed3e9;font-size:12px;font-weight:550;margin-left:6px}.offer-date{color:#a8c7de;font-size:12px}.empty{border:1px dashed #466781;border-radius:14px;padding:28px;text-align:center;color:#bad1e3}.panel{padding:22px;background:linear-gradient(155deg,#102a41,#0b2033);display:flex;flex-direction:column;gap:18px;min-width:0}.panel h3{font-size:15px;margin:0 0 9px}.panel-description{font-size:13px;color:#b3cada;margin:0}.selected-box{padding:17px;background:#0b1f30;border:1px solid #30516c;border-radius:13px}.selected-title{font-size:20px;font-weight:850;margin:0 0 12px}.detail{border-top:1px solid #25435a;display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:13px}.detail span{color:#a6c0d6}.detail strong{text-align:right}.highlight{font-size:12px;color:#a5f0d4;margin-top:10px}.cta{width:100%;border:1px solid #459fe9;background:#196bac;color:white;font-weight:750;padding:12px 13px;border-radius:11px}.cta:hover{background:#2886cb}.outline{width:100%;border:1px solid #4b7592;background:#102b43;color:#d7ebf9;font-weight:750;padding:11px 13px;border-radius:11px}.outline:hover{background:#193e5e}.smallprint{font-size:11px;color:#acc3d7;margin:9px 0 0}.alert-panel{border:1px solid #335873;border-radius:14px;padding:17px;background:#13314b}.alert-panel h3{margin:0 0 7px}.alert-panel p{font-size:13px;color:#bed3e4;margin:0 0 13px}.notice{background:#3a2b18;color:#ffdcab;border-left:3px solid #f0b75f;padding:11px 13px;border-radius:8px;font-size:12px;margin-top:4px}.toast{display:none;padding:12px 14px;border-radius:10px;color:#bdffe4;background:#174c3d;border:1px solid #4bb890;font-size:13px}.toast.show{display:block}
+    .features{padding:22px 0 55px}.features h2{font-size:28px;letter-spacing:-.04em;margin:0 0 18px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:linear-gradient(140deg,#102a42,#0b1d2e);border:1px solid var(--line);border-radius:17px;padding:22px}.feature .glyph{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#153e62;color:#86d0ff;font-size:19px;margin-bottom:15px}.feature h3{font-size:16px;margin:0 0 8px}.feature p{font-size:13px;color:#bad0e1;margin:0}.footer{border-top:1px solid #223c53;color:#b2cadd;padding:24px 0 35px;display:flex;justify-content:space-between;gap:12px;font-size:12px}.footer a{color:#90d6ff}
+    @media(max-width:950px){.layout{grid-template-columns:1fr}.list-pane{border-right:0;border-bottom:1px solid var(--line)}.panel{display:grid;grid-template-columns:1fr 1fr}.panel>.panel-description{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.wrap{width:calc(100% - 28px)}.top{height:70px}.brand{font-size:17px}.mark{width:33px;height:33px;font-size:23px}.back{font-size:11px}.right{gap:8px}.hero{padding-top:36px}.hero h1{font-size:36px}.lead{font-size:15px}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:25px}.workspace-head,.list-pane,.panel{padding:16px}.panel{display:flex}.filters{grid-template-columns:1fr 1fr}.route{font-size:14px}.feature-grid{grid-template-columns:1fr}.footer{flex-direction:column}.offer-price small{display:block;margin-left:0}}
+    @media(max-width:390px){.filters{grid-template-columns:1fr}.back{display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+  <link rel="stylesheet" href="mamourart-liquid.css">
+  <link rel="stylesheet" href="v05.css">
+<script src="v05-liquid.js" defer></script><script src="v06-broadcast.js" defer></script>
+  <link rel="stylesheet" href="mamourart-nav.css">
+<script defer src="mamourart-nav.js"></script>
+<link rel="stylesheet" href="v06-broadcast.css">
+<link rel="stylesheet" href="v062-chrome.css">
+<script src="v062-chrome.js" defer></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+
+.offer,.detail strong{text-align:start}
+.list-pane{border-right:0;border-inline-end:1px solid var(--line)}
+.offer-price small{margin-left:0;margin-inline-start:6px}
+.notice{border-left:0;border-inline-start:3px solid #f0b75f}
+.field,.field select{min-width:0}
+.route,.offer-price,.offer-date{overflow-wrap:anywhere}
+@media(max-width:950px){.list-pane{border-inline-end:0}}
+
+</style>
+<link rel="stylesheet" href="mamourart-ar.css">
+</head>
+<body class="v06-broadcast v05-legacy-skin">
+<div class="v062-chrome" data-chrome-scene="editorial" aria-hidden="true"><div class="v062-chrome-optics"><picture class="v062-chrome-poster"><source media="(max-width: 680px)" srcset="v05-media/chrome-editorial-mobile.webp"><img src="v05-media/chrome-editorial.webp" width="1440" height="810" alt="" decoding="async" fetchpriority="low"></picture></div></div>
+  <header class="mam-nav-header">
+  <div class="mam-nav-wrap">
+    <a class="mam-nav-brand" href="ar.html">
+      <picture>
+        <source srcset="mamourart-logo-180.webp" type="image/webp">
+        <img src="mamourart-logo-180.png" alt="Mamourart" width="180" height="180" decoding="async">
+      </picture>
+      <span aria-hidden="true">MAMOURART</span>
+    </a>
+    <button class="mam-nav-toggle" id="mam-nav-toggle" type="button" aria-controls="mam-nav-links" aria-expanded="false" aria-label="فتح القائمة">
+      <span class="mam-nav-menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="mam-nav-links" id="mam-nav-links" aria-label="التنقل الرئيسي">
+      <a href="ar.html"><span>الرئيسية</span></a>
+      <a href="software-studio-ar.html"><span>البرمجيات والذكاء الاصطناعي</span></a>
+      <a href="3d-studio-ar.html"><span>التصميم ثلاثي الأبعاد</span></a>
+      <a href="cinematic-studio-ar.html"><span>السينما والإنتاج البصري</span></a>
+      <a href="projects-ar.html"><span>المشاريع</span></a>
+      <a href="innovation-ar.html"><span>مختبر الابتكار</span></a>
+      <a href="about-ar.html"><span>نبذة عنا</span></a>
+      <a href="contact-ar.html"><span>اتصل بنا</span></a>
+      <a class="mam-shop-link" href="https://shop.mamourart.com"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l1.2 12H3.8L5 8Zm4 1V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>المتجر</span></a>
+    </nav>
+    <nav class="mam-nav-languages" aria-label="اللغة">
+      <a href="fret-alerts-demo.html?lang=fr" lang="fr" hreflang="fr" aria-label="الفرنسية">FR</a>
+      <a href="fret-alerts-demo.html?lang=en" lang="en" hreflang="en" aria-label="الإنجليزية">EN</a>
+      <a href="fret-alerts-demo-ar.html" lang="ar" hreflang="ar" aria-label="العربية" aria-current="page">AR</a>
+    </nav>
+  </div>
+</header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <a class="mam-back-home" href="#features">↓ اكتشف فكرة المشروع</a>
+      <p class="eyebrow">تصوّر برمجي للشركات · النقل البري للبضائع</p>
+      <h1 data-broadcast-reveal id="hero-title">الشحنة المناسبة في الوقت المناسب. <span class="accent">دون ساعات من البحث.</span></h1>
+      <p class="lead">مساعد رصد لشركات النقل يفرز الفرص بحسب مساراتك ومركباتك، ثم يهيّئ التنبيهات المناسبة.</p>
+      <div class="tags"><span class="tag warn">نموذج أولي تفاعلي · بيانات افتراضية بالكامل</span><span class="tag">خدمة معلومات فقط</span><span class="tag" dir="ltr">FR / EN / AR</span></div>
+    </section>
+    <section class="stats" aria-label="إحصاءات العرض التوضيحي">
+      <div class="stat"><small>عروض افتراضية</small><strong id="total">8</strong><span class="hint">بيانات العرض التوضيحي</span></div>
+      <div class="stat"><small>أنواع المركبات</small><strong>4</strong><span class="hint">فئات افتراضية</span></div>
+      <div class="stat"><small>مدن مشمولة</small><strong>6</strong><span class="hint">مدن مختارة للعرض</span></div>
+      <div class="stat"><small>عقود جرى التفاوض بشأنها</small><strong>0</strong><span class="hint">دون وساطة</span></div>
+    </section>
+    <section class="workspace" aria-label="محاكاة تفاعلية" id="demo">
+      <div class="workspace-head"><div><h2>لوحة متابعة فرص الشحن</h2><p>صفِّ العروض الافتراضية وحاكِ تنبيهًا مخصّصًا.</p></div><span class="live">● وضع العرض التوضيحي</span></div>
+      <div class="layout">
+        <div class="list-pane">
+          <h3 class="filter-title">معايير البحث</h3>
+          <div class="filters">
+            <div class="field"><label for="origin">مدينة الانطلاق</label><select id="origin"></select></div>
+            <div class="field"><label for="destination">مدينة الوصول</label><select id="destination"></select></div>
+            <div class="field"><label for="vehicle">نوع المركبة</label><select id="vehicle"></select></div>
+            <div class="field"><label for="minRate">الحد الأدنى للسعر (يورو لكل كم)</label><select id="minRate"><option value="0">جميع الأسعار</option><option value="1">1,00 €</option><option value="1.3">1,30 €</option><option value="1.6">1,60 €</option><option value="2">2,00 €</option></select></div>
+          </div>
+          <div class="filter-bottom"><span class="results" id="resultCount" aria-live="polite"></span><button class="reset" id="reset" type="button">إعادة ضبط المرشّحات</button></div>
+          <div id="offers" class="offers"></div>
+        </div>
+        <aside class="panel" aria-label="تفاصيل العروض والتنبيهات">
+          <p class="panel-description">اختر عرضًا للتعرّف على المعايير التي تحلّلها Mamourart.</p>
+          <div class="selected-box">
+            <h3>العرض المحدّد</h3>
+            <div class="selected-title" id="selectedRoute">—</div>
+            <div class="detail"><span>المركبة المطلوبة</span><strong id="selectedVehicle">—</strong></div>
+            <div class="detail"><span>المسافة التقريبية</span><strong id="selectedKm">—</strong></div>
+            <div class="detail"><span>السعر المقترح الافتراضي</span><strong id="selectedPrice">—</strong></div>
+            <div class="detail"><span>السعر التقريبي لكل كيلومتر</span><strong id="selectedRate">—</strong></div>
+            <p class="highlight">يبقى القرار التجاري بالكامل بيد الشركات.</p>
+            <button type="button" id="notify" class="outline">محاكاة إشعار لهذا العرض</button>
+            <p class="smallprint">لا يُرسل أي بريد إلكتروني أو رسالة نصية أو رسالة أخرى.</p>
+          </div>
+          <div class="alert-panel"><h3>إنشاء تنبيه لرصد الشحنات</h3><p>احتفظ بمعايير التصفية الحالية في المحاكاة لمعاينة تنبيه اشتراك مستقبلي.</p><button type="button" id="createAlert" class="cta">إنشاء تنبيه افتراضي</button><p class="smallprint">لا يلزم حساب أو دفع أو اشتراك فعلي.</p></div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          <div class="notice">نموذج للعرض التوضيحي. جميع الإعلانات والمسافات والمبالغ ودرجات المطابقة افتراضية. لا تتوسّط Mamourart بين الأطراف ولا تنظّم أي عملية نقل في هذا العرض.</div>
+        </aside>
+      </div>
+    </section>
+    <section class="features" id="features"><h2>كيف يمكن أن تعمل الخدمة؟</h2><div class="feature-grid">
+      <article class="feature"><span class="glyph">⌕</span><h3>رصد من مصادر مصرّح بها</h3><p>الاطّلاع على الإعلانات من شركاء ومصادر يُسمح صراحةً باستخدامها لهذا الغرض.</p></article>
+      <article class="feature"><span class="glyph">◎</span><h3>تصفية ذكية</h3><p>مقارنة المسارات وأنواع المركبات والأسعار باستعمال درجات إرشادية فحسب.</p></article>
+      <article class="feature"><span class="glyph">◈</span><h3>تنبيهات بالاشتراك</h3><p>إبلاغ شركات النقل بالفرص المتاحة لدراستها دون التفاوض بشأنها أو تنظيم النقل.</p></article>
+    </div></section>
+  </main>
+  <footer class="mam-nav-footer">
+  <div class="mam-nav-wrap">
+    <p>© 2026 Mamourart</p>
+    <nav aria-label="روابط مفيدة">
+      <a href="ar.html"><span>الرئيسية</span></a>
+      <a href="software-studio-ar.html"><span>البرمجيات والذكاء الاصطناعي</span></a>
+      <a href="3d-studio-ar.html"><span>التصميم ثلاثي الأبعاد</span></a>
+      <a href="cinematic-studio-ar.html"><span>السينما والإنتاج البصري</span></a>
+      <a href="projects-ar.html"><span>المشاريع</span></a>
+      <a href="innovation-ar.html"><span>مختبر الابتكار</span></a>
+      <a href="about-ar.html"><span>نبذة عنا</span></a>
+      <a href="contact-ar.html"><span>اتصل بنا</span></a>
+      <a href="software-studio-ar.html#services"><span>الخدمات</span></a>
+      <a href="software-studio-ar.html#approach"><span>منهج العمل</span></a>
+      <a href="legal-ar.html#legal-ar"><span>الإشعارات القانونية</span></a>
+      <a href="legal-ar.html#privacy-ar"><span>الخصوصية</span></a>
+      <a class="mam-shop-link" href="https://shop.mamourart.com"><span>المتجر</span></a>
+    </nav>
+    <p class="mam-nav-footer-note"><span><bdi>Fret Alerts</bdi> — تصوّر قيد الإعداد، غير مطروح تجاريًا.</span> <a href="#demo">↑ العودة إلى العرض التوضيحي</a></p>
+  </div>
+
+        <div class="v05-secondary-controls">
+          <button type="button" data-motion-toggle hidden aria-pressed="false">الحركة <span data-motion-state></span></button>
+          <select data-liquid-quality hidden aria-label="جودة الرسوم">
+            <option value="auto">تلقائية</option><option value="eco">اقتصادية</option>
+            <option value="standard">قياسية</option><option value="ultra">فائقة</option>
+          </select>
+        </div></footer>
+<script>
+  'use strict';
+  // All freight and prices in this demo are fictional.
+  const routes=[
+    {id:1,from:'Paris',to:'Lyon',type:'tautliner',km:465,price:780,date:'2026-10-19',score:96},
+    {id:2,from:'Lyon',to:'Lille',type:'tautliner',km:690,price:1035,date:'2026-10-20',score:91},
+    {id:3,from:'Lille',to:'Paris',type:'van',km:225,price:320,date:'2026-10-19',score:88},
+    {id:4,from:'Marseille',to:'Lyon',type:'refrigerated',km:320,price:710,date:'2026-10-21',score:95},
+    {id:5,from:'Paris',to:'Bordeaux',type:'tautliner',km:585,price:920,date:'2026-10-22',score:89},
+    {id:6,from:'Toulouse',to:'Marseille',type:'van',km:405,price:580,date:'2026-10-20',score:84},
+    {id:7,from:'Bordeaux',to:'Toulouse',type:'flatbed',km:245,price:570,date:'2026-10-22',score:93},
+    {id:8,from:'Lyon',to:'Paris',type:'refrigerated',km:465,price:890,date:'2026-10-23',score:90}
+  ];
+  const cities = {
+    Paris: 'باريس', Lyon: 'ليون', Lille: 'ليل', Marseille: 'مرسيليا',
+    Bordeaux: 'بوردو', Toulouse: 'تولوز'
+  };
+  const vehicles = {tautliner: 'نصف مقطورة بستارة جانبية', van: 'مركبة نفعية خفيفة', refrigerated: 'مركبة مبرّدة', flatbed: 'شاحنة مسطّحة'};
+  const get = id => document.getElementById(id);
+  const number = new Intl.NumberFormat('ar-u-nu-arab');
+  const percent = new Intl.NumberFormat('ar-u-nu-arab', {style: 'percent'});
+  const currency = new Intl.NumberFormat('ar-u-nu-arab', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
+  const rateNumber = new Intl.NumberFormat('ar-u-nu-arab', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const date = new Intl.DateTimeFormat('ar-u-ca-gregory-nu-arab', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+  const filterIds = ['origin', 'destination', 'vehicle', 'minRate'];
+  let selected = 1;
+
+  function routeLabel(route) {
+    return cities[route.from] + ' ← ' + cities[route.to];
+  }
+
+  function rateLabel(route) {
+    return rateNumber.format(route.price / route.km) + ' يورو/كم';
+  }
+
+  function buildOptions() {
+    const cityKeys = Object.keys(cities).sort((a, b) => cities[a].localeCompare(cities[b], 'ar'));
+    for (const id of ['origin', 'destination']) {
+      const field = get(id);
+      field.add(new Option('جميع المدن', ''));
+      for (const key of cityKeys) field.add(new Option(cities[key], key));
+    }
+    const field = get('vehicle');
+    field.add(new Option('جميع المركبات', ''));
+    for (const [key, label] of Object.entries(vehicles)) field.add(new Option(label, key));
+  }
+
+  function showSelected(route) {
+    get('selectedRoute').textContent = route ? routeLabel(route) : 'اختر عرضًا';
+    get('selectedVehicle').textContent = route ? vehicles[route.type] : '—';
+    get('selectedKm').textContent = route ? number.format(route.km) + ' كم' : '—';
+    get('selectedPrice').textContent = route ? currency.format(route.price) : '—';
+    get('selectedRate').textContent = route ? rateLabel(route) : '—';
+    get('notify').disabled = !route;
+    get('notify').style.opacity = route ? '1' : '.6';
+  }
+
+  function showOffers() {
+    const origin = get('origin').value;
+    const destination = get('destination').value;
+    const vehicle = get('vehicle').value;
+    const minimum = Number(get('minRate').value);
+    const matches = routes.filter(route => (!origin || route.from === origin)
+      && (!destination || route.to === destination) && (!vehicle || route.type === vehicle)
+      && route.price / route.km >= minimum);
+    get('resultCount').textContent = 'عدد العروض الافتراضية: ' + number.format(matches.length);
+    const list = get('offers');
+    list.replaceChildren();
+    if (!matches.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'لا توجد عروض افتراضية تطابق معايير التصفية.';
+      list.append(empty);
+      selected = null;
+      showSelected();
+      return;
+    }
+    if (!matches.some(route => route.id === selected)) selected = matches[0].id;
+    for (const route of matches) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'offer' + (route.id === selected ? ' active' : '');
+      button.setAttribute('aria-pressed', String(route.id === selected));
+      const heading = document.createElement('div');
+      heading.className = 'offer-head';
+      const routeName = document.createElement('span');
+      routeName.className = 'route';
+      routeName.textContent = routeLabel(route);
+      const score = document.createElement('span');
+      score.className = 'match';
+      score.textContent = percent.format(route.score / 100);
+      heading.append(routeName, score);
+      const summary = document.createElement('div');
+      summary.className = 'offer-sub';
+      summary.textContent = vehicles[route.type] + ' · ' + number.format(route.km) + ' كم · مطابقة افتراضية';
+      const footer = document.createElement('div');
+      footer.className = 'offer-footer';
+      const price = document.createElement('span');
+      price.className = 'offer-price';
+      price.textContent = currency.format(route.price) + ' ';
+      const rate = document.createElement('small');
+      rate.textContent = rateLabel(route);
+      price.append(rate);
+      const loadDate = document.createElement('span');
+      loadDate.className = 'offer-date';
+      loadDate.textContent = 'موعد تحميل افتراضي: ' + date.format(new Date(route.date));
+      footer.append(price, loadDate);
+      button.append(heading, summary, footer);
+      button.addEventListener('click', () => {
+        selected = route.id;
+        showOffers();
+        list.querySelector('[aria-pressed="true"]').focus();
+      });
+      list.append(button);
+    }
+    showSelected(matches.find(route => route.id === selected));
+  }
+
+  function refresh() {
+    showOffers();
+    get('toast').classList.remove('show');
+  }
+
+  function toast(message) {
+    get('toast').textContent = message;
+    get('toast').classList.add('show');
+  }
+
+  for (const id of filterIds) get(id).addEventListener('change', refresh);
+  get('reset').addEventListener('click', () => {
+    for (const id of filterIds) get(id).selectedIndex = 0;
+    refresh();
+  });
+  get('notify').addEventListener('click', () => {
+    const route = routes.find(item => item.id === selected);
+    if (route) toast('جُهّز إشعار افتراضي للمسار ' + routeLabel(route) + '.');
+  });
+  get('createAlert').addEventListener('click', () => {
+    toast('أُنشئ تنبيه افتراضي وفق المرشّحات الحالية. لم تُجدول أي عملية إرسال.');
+  });
+  buildOptions();
+  showOffers();
+</script>
+</body>
+</html>

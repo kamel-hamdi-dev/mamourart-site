@@ -9,6 +9,37 @@
 
   const legacyHome = document.querySelector('[data-legacy-home]');
   const search = new URLSearchParams(location.search);
+  const status = search.get('contact_status');
+  const submitted = status === 'sent' || status === 'error';
+  const anchor = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  const contactResult = document.querySelector('[data-contact-feedback]');
+  if (contactResult && submitted) {
+    contactResult.textContent = contactResult.dataset[status];
+    contactResult.hidden = false;
+    if (anchor === contactResult) requestAnimationFrame(() => contactResult.focus());
+  }
+  const arabicForm = contactResult && document.documentElement.lang === 'ar' && contactResult.closest('form');
+  if (arabicForm) {
+    arabicForm.addEventListener('invalid', ({ target: field }) => {
+      const { valueMissing, typeMismatch, tooShort, tooLong } = field.validity;
+      if (valueMissing) {
+        const messages = {
+          checkbox: 'يُرجى تأكيد قراءة معلومات الخصوصية.',
+          'select-one': 'يُرجى اختيار الخدمة المطلوبة.',
+        };
+        field.setCustomValidity(messages[field.type] || 'يُرجى ملء هذا الحقل.');
+      } else if (typeMismatch) {
+        field.setCustomValidity('يُرجى إدخال عنوان بريد إلكتروني صالح.');
+      } else if (tooShort) {
+        field.setCustomValidity(`يُرجى إدخال ${field.minLength} حرفًا على الأقل.`);
+      } else if (tooLong) {
+        field.setCustomValidity(`يُرجى إدخال ${field.maxLength} حرفًا على الأكثر.`);
+      }
+    }, true);
+    arabicForm.addEventListener('input', ({ target: field }) => {
+      field.setCustomValidity?.('');
+    });
+  }
   if (legacyHome) {
     try {
       const arrival = Number(sessionStorage.getItem('mamourart-water-arrival'));
@@ -18,9 +49,6 @@
       }
     } catch { /* The home page stays usable without storage. */ }
     const result = legacyHome.querySelector('#quoteResult');
-    const status = search.get('contact_status');
-    const submitted = status === 'sent' || status === 'error';
-    const anchor = document.getElementById(location.hash.slice(1));
     if (submitted) {
       result.textContent = result.dataset[status];
       result.hidden = false;

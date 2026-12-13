@@ -1,0 +1,294 @@
+<!doctype html>
+<html data-liquid="project" lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+<meta data-v06-csp http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-rNzo4+um/U8kLbmvUcwD78Cda8aIdb8JdzxzKXHON/k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Mamourart GPS AI | نموذج أولي تفاعلي</title>
+  <meta name="description" content="عرض تفاعلي لتصوّر Mamourart GPS AI يجمع الملاحة وإدارة الأسطول والمساعدة في التشخيص، باستخدام بيانات افتراضية.">
+  <link rel="canonical" href="https://mamourart.com/gps-ai-demo-ar.html">
+  <link rel="alternate" hreflang="fr" href="https://mamourart.com/gps-ai-demo.html?lang=fr">
+  <link rel="alternate" hreflang="en" href="https://mamourart.com/gps-ai-demo.html?lang=en">
+  <link rel="alternate" hreflang="ar" href="https://mamourart.com/gps-ai-demo-ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://mamourart.com/gps-ai-demo.html?lang=fr">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mamourart GPS AI | نموذج أولي تفاعلي">
+  <meta property="og:description" content="عرض تفاعلي لتصوّر Mamourart GPS AI يجمع الملاحة وإدارة الأسطول والمساعدة في التشخيص، باستخدام بيانات افتراضية.">
+  <meta property="og:url" content="https://mamourart.com/gps-ai-demo-ar.html">
+  <meta property="og:locale" content="ar_TN">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mamourart GPS AI | نموذج أولي تفاعلي">
+  <meta name="twitter:description" content="عرض تفاعلي لتصوّر Mamourart GPS AI يجمع الملاحة وإدارة الأسطول والمساعدة في التشخيص، باستخدام بيانات افتراضية.">
+  <meta property="og:image" content="https://mamourart.com/gps-ai-preview.webp">
+  <meta name="twitter:image" content="https://mamourart.com/gps-ai-preview.webp">
+
+  <link rel="icon" type="image/png" href="favicon-32x32.png">
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--bg2:#0a1727;--panel:#0d2033;--panel2:#122b43;--line:#29435b;--txt:#f3f8fe;--muted:#a9bfd3;--blue:#308cf0;--cyan:#8bd6ff;--green:#61d9ad;--amber:#ffce76;--red:#ff8d8c}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0,rgba(27,102,170,.19),transparent 35%),var(--bg);font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--txt);line-height:1.55}a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.wrap{max-width:1240px;margin:auto;padding-inline:24px}
+    .top{height:84px;border-bottom:1px solid rgba(130,189,232,.16);display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.04em;font-size:1.3rem}.mark{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;color:white;background:linear-gradient(135deg,#0d438b,#2a9ef7);font-weight:900;box-shadow:0 8px 24px rgba(30,127,226,.25)}.mark b{font-size:1.4rem;line-height:1}.brand strong{color:#88ccff}.nav{display:flex;align-items:center;gap:12px}.back{font-size:.91rem;text-decoration:none;color:#cde4f9;font-weight:650}.back:hover{color:white}.lang{display:inline-flex;padding:3px;border-radius:99px;background:#0e263f;border:1px solid #34516c}.lang button{border:0;background:none;color:#bcd2e6;padding:6px 11px;border-radius:99px;font-weight:750}.lang button[aria-pressed="true"]{background:#215c99;color:#fff}
+    .hero{padding-top:55px;padding-bottom:34px}.eyebrow{color:#91cffb;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:800;margin:0 0 12px}.hero h1{font-size:clamp(2.15rem,5vw,4rem);letter-spacing:-.06em;line-height:1.08;max-width:830px;margin:0}.accent{color:var(--cyan)}.hero p.lead{margin:19px 0 0;color:#bbd1e5;max-width:770px;font-size:1.07rem}.pill-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.pill{border:1px solid rgba(141,205,255,.24);background:#0d243a;border-radius:50px;padding:7px 11px;color:#cce4f6;font-weight:650;font-size:.8rem}.pill.demo{background:rgba(255,202,108,.12);border-color:rgba(255,202,108,.34);color:#ffda92}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:35px}.metric{padding:21px 24px;border-radius:17px;background:linear-gradient(145deg,rgba(18,48,73,.95),rgba(11,30,49,.96));border:1px solid var(--line);min-height:116px}.metric small{color:#bbccdf;display:block;font-size:.8rem;font-weight:650}.metric b{display:block;font-size:2rem;letter-spacing:-.04em;line-height:1.4}.metric i{font-style:normal;color:var(--cyan);font-size:.8rem}
+    .cockpit{margin-top:20px;margin-bottom:28px;overflow:hidden;border:1px solid #2a4d6b;border-radius:21px;box-shadow:0 32px 85px rgba(0,0,0,.27);background:#09192b}.dashbar{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.dashbar h2{margin:0;font-size:1.17rem;letter-spacing:-.02em}.dashbar p{color:#a8c4dc;font-size:.8rem;margin:4px 0 0}.sim-light{display:flex;align-items:center;gap:7px;color:#e6d0a2;font-size:.79rem}.sim-light:before{content:"";width:8px;height:8px;background:var(--amber);border-radius:50%}.tabs{display:flex;padding:0 24px;border-bottom:1px solid var(--line);gap:23px;overflow:auto}.tab{flex:0 0 auto;padding:15px 3px;color:#aec9dd;border:0;border-bottom:2px solid transparent;background:none;font-weight:750;font-size:.9rem}.tab[aria-selected="true"]{color:#f7fbff;border-color:#61bcff}.main-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.82fr);min-height:500px}.map-wrap{background:#0a2032;min-width:0;position:relative;overflow:hidden;border-right:1px solid var(--line);min-height:500px}.map-top{position:absolute;z-index:2;left:20px;top:16px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}.map-top b{font-size:.92rem}.mini-pill{background:#061b2be6;border:1px solid #2b506a;padding:5px 10px;border-radius:99px;font-size:.73rem;color:#c1d8e9}.map{position:absolute;inset:0;width:100%;height:100%;display:block}.city{fill:#a6c4d8;font:600 15px Inter,"Segoe UI",sans-serif}.smallcity{font-size:12px;fill:#90aec6}.route{fill:none;stroke:#31a2f2;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;filter:url(#glow);stroke-dasharray:0}.routeB{fill:none;stroke:#466d8a;stroke-width:3;stroke-dasharray:9 11;opacity:.85}.vehicle-dot{cursor:pointer;outline:none}.vehicle-dot circle.outer{fill:#1e91e1;opacity:.2}.vehicle-dot circle.middle{fill:#123d62;stroke:#8dd9ff;stroke-width:2.4}.vehicle-dot circle.center{fill:#d7f5ff}.vehicle-dot.active circle.outer{fill:#5cbcff;opacity:.29}.vehicle-dot.active circle.middle{stroke:#fff;stroke-width:4}.vehicle-dot:focus circle.middle{stroke:#ffce76;stroke-width:4}.map-bottom{position:absolute;left:18px;bottom:16px;background:#071728eb;border:1px solid #2c4964;border-radius:11px;padding:8px 11px;color:#adc6dc;font-size:.75rem}
+    .side{padding:20px 19px 23px;display:flex;flex-direction:column;gap:17px;min-width:0}.side h3{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin:0;color:#d0e2f1}.vehicles{display:grid;gap:8px}.vehicle{border:1px solid #26465f;border-radius:12px;background:#10263c;color:white;text-align:left;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .15s,background .15s}.vehicle:hover,.vehicle.selected{border-color:#55abf4;background:#173654}.vehicle b{display:block;font-size:.87rem}.vehicle small{font-size:.75rem;color:#acc5da;display:block;margin-top:2px}.status{border-radius:99px;padding:4px 7px;font-size:.7rem;white-space:nowrap;border:1px solid #34785e;background:#154331;color:#99edc3}.status.alert{background:#50351a;border-color:#845a2d;color:#ffdfa0}.status.parked{background:#263c54;border-color:#3c536c;color:#c8daed}.panel{border:1px solid #30536b;background:#10253b;border-radius:13px;padding:18px}.panel h3{margin:0 0 10px}.detail{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;padding:7px 0;border-top:1px solid #29465c}.detail:first-of-type{border-top:0}.detail span{color:#a9c2d7}.detail strong{text-align:right}.detail em{color:#8df0bb;font-style:normal}.panel p{color:#bed1e1;font-size:.89rem;line-height:1.65;margin:0 0 14px}.fake-btn{border:1px solid #2e8bd1;background:#1565ae;color:white;border-radius:10px;padding:11px 14px;font-weight:750;font-size:.88rem}.fake-btn:hover{background:#267ec6}.muted-box{background:#132c44;border-left:3px solid #65b9f2;border-radius:8px;padding:10px 12px;color:#c8daec;font-size:.83rem;margin-top:13px}.state-note{min-height:1.5em;color:#96d7ff;font-size:.81rem;margin:10px 0 0!important}.no-show{display:none!important}
+    .how{padding:38px 0 75px}.how h2{font-size:clamp(1.6rem,3vw,2.35rem);margin:0 0 20px;letter-spacing:-.04em}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid #25445f;border-radius:17px;padding:24px;background:linear-gradient(145deg,#12263a,#0c1e31)}.icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:#153d64;color:#90d4ff;font-size:1.15rem;font-weight:800}.feature h3{margin:0 0 8px;font-size:1.05rem}.feature p{margin:0;color:#b7cadc;font-size:.92rem}.bottom{border-top:1px solid #233d55;padding:24px 0 40px;color:#a4bbcf;font-size:.86rem;display:flex;justify-content:space-between;gap:15px}.bottom a{color:#a9ddff}
+    @media(max-width:950px){.main-grid{grid-template-columns:1fr}.map-wrap{border-right:0;border-bottom:1px solid var(--line);min-height:390px}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.metrics{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.wrap{padding-inline:15px}.top{height:72px}.brand{font-size:1.09rem}.mark{width:32px;height:32px}.back{font-size:.8rem}.hero{padding-top:36px}.hero h1{font-size:2.2rem}.metrics{gap:8px}.metric{padding:14px 16px;min-height:94px}.metric b{font-size:1.6rem}.dashbar{padding:15px}.dashbar h2{font-size:1rem}.tabs{padding:0 15px;gap:14px}.tab{font-size:.78rem}.map-wrap{min-height:310px}.side{display:flex;padding:15px}.features{grid-template-columns:1fr}.bottom{flex-direction:column}.map-top{left:12px;right:12px}.map-top b{font-size:.8rem}}
+    @media(max-width:390px){.top{gap:8px}.nav{flex-shrink:0}.brand{font-size:1rem;gap:6px}.nav .back{display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+  <link rel="stylesheet" href="mamourart-liquid.css">
+  <link rel="stylesheet" href="v05.css">
+<script src="v05-liquid.js" defer></script><script src="v06-broadcast.js" defer></script>
+  <link rel="stylesheet" href="mamourart-nav.css">
+<script defer src="mamourart-nav.js"></script>
+<link rel="stylesheet" href="v06-broadcast.css">
+<link rel="stylesheet" href="v062-chrome.css">
+<script src="v062-chrome.js" defer></script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+
+.vehicle,.detail strong{text-align:start}
+.map-wrap{border-right:0;border-inline-end:1px solid var(--line)}
+.map-bottom{left:auto;inset-inline-start:18px;max-inline-size:calc(100% - 36px)}
+.muted-box{border-left:0;border-inline-start:3px solid #65b9f2}
+.map text{font-family:inherit;direction:rtl;text-anchor:start;letter-spacing:normal}
+@media(max-width:950px){.map-wrap{border-inline-end:0}}
+
+</style>
+<link rel="stylesheet" href="mamourart-ar.css">
+</head>
+<body class="v06-broadcast v05-legacy-skin">
+<div class="v062-chrome" data-chrome-scene="editorial" aria-hidden="true"><div class="v062-chrome-optics"><picture class="v062-chrome-poster"><source media="(max-width: 680px)" srcset="v05-media/chrome-editorial-mobile.webp"><img src="v05-media/chrome-editorial.webp" width="1440" height="810" alt="" decoding="async" fetchpriority="low"></picture></div></div>
+  <header class="mam-nav-header">
+  <div class="mam-nav-wrap">
+    <a class="mam-nav-brand" href="ar.html">
+      <picture>
+        <source srcset="mamourart-logo-180.webp" type="image/webp">
+        <img src="mamourart-logo-180.png" alt="Mamourart" width="180" height="180" decoding="async">
+      </picture>
+      <span aria-hidden="true">MAMOURART</span>
+    </a>
+    <button class="mam-nav-toggle" id="mam-nav-toggle" type="button" aria-controls="mam-nav-links" aria-expanded="false" aria-label="فتح القائمة">
+      <span class="mam-nav-menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="mam-nav-links" id="mam-nav-links" aria-label="التنقل الرئيسي">
+      <a href="ar.html"><span>الرئيسية</span></a>
+      <a href="software-studio-ar.html"><span>البرمجيات والذكاء الاصطناعي</span></a>
+      <a href="3d-studio-ar.html"><span>التصميم ثلاثي الأبعاد</span></a>
+      <a href="cinematic-studio-ar.html"><span>السينما والإنتاج البصري</span></a>
+      <a href="projects-ar.html"><span>المشاريع</span></a>
+      <a href="innovation-ar.html"><span>مختبر الابتكار</span></a>
+      <a href="about-ar.html"><span>نبذة عنا</span></a>
+      <a href="contact-ar.html"><span>اتصل بنا</span></a>
+      <a class="mam-shop-link" href="https://shop.mamourart.com"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l1.2 12H3.8L5 8Zm4 1V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>المتجر</span></a>
+    </nav>
+    <nav class="mam-nav-languages" aria-label="اللغة">
+      <a href="gps-ai-demo.html?lang=fr" lang="fr" hreflang="fr" aria-label="الفرنسية">FR</a>
+      <a href="gps-ai-demo.html?lang=en" lang="en" hreflang="en" aria-label="الإنجليزية">EN</a>
+      <a href="gps-ai-demo-ar.html" lang="ar" hreflang="ar" aria-label="العربية" aria-current="page">AR</a>
+    </nav>
+  </div>
+</header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <a class="mam-back-home" href="software-studio-ar.html#projects">العودة إلى معرض الأعمال ←</a>
+      <p class="eyebrow"><bdi>Mamourart</bdi> · التنقّل الذكي</p>
+      <h1 data-broadcast-reveal id="hero-title">مركباتك كلّها <span class="accent">على منصّة ذكية واحدة.</span></h1>
+      <p class="lead">ملاحة تراعي خصائص المركبة وإدارة للأساطيل ومساعدة في التشخيص عن بُعد، ضمن واجهة واحدة للسيارات والمركبات النفعية والشاحنات الثقيلة.</p>
+      <div class="pill-row"><span class="pill demo">نموذج تفاعلي · بيانات افتراضية</span><span class="pill">ملاحة للشاحنات الثقيلة</span><span class="pill">إدارة الأسطول</span><span class="pill">تشخيص بمساعدة الذكاء الاصطناعي</span></div>
+      <div class="metrics" aria-label="مؤشّرات المحاكاة">
+        <div class="metric"><small>مركبات قيد المتابعة</small><b>05</b><i>مثال توضيحي</i></div>
+        <div class="metric"><small>مركبات على الطريق</small><b>03</b><i>مثال توضيحي</i></div>
+        <div class="metric"><small>تنبيهات للمراجعة</small><b>01</b><i>مثال توضيحي</i></div>
+        <div class="metric"><small>وحدات مخطّط لها</small><b>03</b><i>مثال توضيحي</i></div>
+      </div>
+    </section>
+    <section class="cockpit wrap" aria-label="نموذج Mamourart GPS AI الأولي">
+      <div class="dashbar"><div><h2>Mamourart GPS AI <span style="color:#8acaff">/ مركز التحكّم</span></h2><p>لمحة عن البرنامج المرتقب · محاكاة دون اتصال</p></div><span class="sim-light">وضع العرض التوضيحي</span></div>
+      <div class="tabs" role="tablist" aria-label="وحدات العرض التوضيحي"><button class="tab" data-tab="fleet" role="tab" aria-selected="true" type="button">تتبّع الأسطول</button><button class="tab" data-tab="nav" role="tab" aria-selected="false" type="button">الملاحة</button><button class="tab" data-tab="diag" role="tab" aria-selected="false" type="button">التشخيص الذكي</button></div>
+      <div class="main-grid">
+        <div class="map-wrap">
+          <div class="map-top"><b>مخطّط مواقع المركبات</b><span class="mini-pill">لا بيانات تتبّع حقيقية</span></div>
+          <svg class="map" role="img" aria-label="خريطة توضيحية افتراضية تتضمّن خمسة مركبات وطرقًا" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+            <defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#24465d" stroke-width=".65" opacity=".72"/></pattern><radialGradient id="shade"><stop offset="0" stop-color="#184b66"/><stop offset="1" stop-color="#081c2e"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="1.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <rect x="0" y="0" width="800" height="500" fill="url(#shade)"/><rect x="0" y="0" width="800" height="500" fill="url(#grid)"/>
+            <path d="M-30 70C130 145 160 40 334 105S580 212 835 94M-15 270C120 205 215 323 360 260S615 270 827 364M75 -20C190 110 121 184 240 256S363 383 340 525M543 -25C488 144 610 220 570 320S650 475 688 530" fill="none" stroke="#244861" stroke-width="11" opacity=".62"/>
+            <path d="M-30 70C130 145 160 40 334 105S580 212 835 94M-15 270C120 205 215 323 360 260S615 270 827 364M75 -20C190 110 121 184 240 256S363 383 340 525M543 -25C488 144 610 220 570 320S650 475 688 530" fill="none" stroke="#45728d" stroke-width="1.7" opacity=".8"/>
+            <path class="routeB" d="M172 280L295 160L552 113L678 250L570 398L312 415Z"/>
+            <path class="route" d="M295 160Q348 121 432 130T552 113"/>
+            <g aria-hidden="true"><text class="city" x="274" y="137">باريس</text><text class="city" x="536" y="91">ليل</text><text class="city" x="655" y="226">ليون</text><text class="city" x="146" y="260">نانت</text><text class="city" x="280" y="444">بوردو</text><text class="city" x="540" y="430">مرسيليا</text><text class="smallcity" x="148" y="450">خريطة توضيحية</text></g>
+            <g class="vehicle-dot active" data-map-vehicle="TR-102" tabindex="0" role="button" aria-label="تحديد المركبة TR-102" transform="translate(434 133)"><circle class="outer" r="28"/><circle class="middle" r="15"/><circle class="center" r="5"/></g>
+            <g class="vehicle-dot" data-map-vehicle="TR-208" tabindex="0" role="button" aria-label="تحديد المركبة TR-208" transform="translate(678 250)"><circle class="outer" r="25"/><circle class="middle" r="14"/><circle class="center" r="5"/></g>
+            <g class="vehicle-dot" data-map-vehicle="VU-315" tabindex="0" role="button" aria-label="تحديد المركبة VU-315" transform="translate(172 280)"><circle class="outer" r="25"/><circle class="middle" r="14"/><circle class="center" r="5"/></g>
+            <g class="vehicle-dot" data-map-vehicle="CAR-014" tabindex="0" role="button" aria-label="تحديد المركبة CAR-014" transform="translate(312 415)"><circle class="outer" r="25"/><circle class="middle" r="14"/><circle class="center" r="5"/></g>
+            <g class="vehicle-dot" data-map-vehicle="TR-421" tabindex="0" role="button" aria-label="تحديد المركبة TR-421" transform="translate(570 398)"><circle class="outer" r="25"/><circle class="middle" r="14"/><circle class="center" r="5"/></g>
+          </svg>
+          <div class="map-bottom">رسم توضيحي غير مخصّص للملاحة</div>
+        </div>
+        <aside class="side">
+          <div id="fleetPanel">
+            <h3>مركبات العرض التوضيحي</h3>
+            <div class="vehicles" id="vehicleList" style="margin-top:12px"></div>
+          </div>
+          <div class="panel" id="selectedPanel">
+            <h3>المركبة المحدّدة</h3>
+            <div class="detail"><span>الطراز</span><strong id="selectedName" dir="ltr"></strong></div>
+            <div class="detail"><span>المنطقة</span><strong id="selectedCity"></strong></div>
+            <div class="detail"><span>المهمّة</span><strong id="selectedMission" dir="ltr"></strong></div>
+            <div class="detail"><span>الحالة</span><strong id="selectedState"></strong></div>
+          </div>
+          <div class="panel no-show" id="navPanel">
+            <h3>ملاحة تراعي خصائص المركبة</h3>
+            <p>مثال: رحلة من باريس إلى ليل. قد يراعي الإصدار المستقبلي ارتفاع المركبة ووزنها وأبعادها والقيود المرورية، بالاستعانة بمزوّد ملاحة معتمد.</p>
+            <div class="detail"><span>نوع المركبة</span><strong id="navClass">شاحنة ثقيلة</strong></div>
+            <div class="detail"><span>قيود الطريق</span><strong>دون اتصال بمصدر للقيود</strong></div>
+            <button class="fake-btn" type="button" id="navBtn">عرض المحاكاة</button>
+            <p class="state-note" id="navResult" aria-live="polite"></p>
+          </div>
+          <div class="panel no-show" id="diagPanel">
+            <h3>تشخيص عن بُعد بمساعدة الذكاء الاصطناعي</h3>
+            <p>عرض لوحدة مستقبلية للقراءة فقط، تفسّر رموز الأعطال من جهاز متوافق وتقترح الفحوص المناسبة.</p>
+            <div class="detail"><span>مصدر البيانات</span><strong>محاكاة</strong></div>
+            <div class="detail"><span>رمز العطل</span><strong>مثال افتراضي</strong></div>
+            <button class="fake-btn" type="button" id="diagBtn">محاكاة تحليل بالذكاء الاصطناعي</button>
+            <div id="diagResult" class="muted-box no-show" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="how wrap">
+      <p class="eyebrow">رؤية المنتج</p>
+      <h2>ثلاث وحدات في تجربة واحدة متكاملة.</h2>
+      <div class="features"><article class="feature"><div class="icon">↗</div><h3>ملاحة ذكية</h3><p>مسارات للسيارات والشاحنات الثقيلة مع مراعاة القيود الخاصة بكل مركبة وتوفير المساعدة أثناء التنقّل.</p></article><article class="feature"><div class="icon">▦</div><h3>إدارة الأسطول</h3><p>تتبّع المركبات بنظام تحديد المواقع وإدارة المهام والسائقين والسجل والتنبيهات من منصّة واحدة.</p></article><article class="feature"><div class="icon">✧</div><h3>مساعدة في التشخيص</h3><p>قراءة البيانات المتوافقة والمساعدة في تفسيرها والتوجيه إلى مختصّ.</p></article></div>
+    </section>
+  </main>
+  <footer class="mam-nav-footer">
+  <div class="mam-nav-wrap">
+    <p>© 2026 Mamourart</p>
+    <nav aria-label="روابط مفيدة">
+      <a href="ar.html"><span>الرئيسية</span></a>
+      <a href="software-studio-ar.html"><span>البرمجيات والذكاء الاصطناعي</span></a>
+      <a href="3d-studio-ar.html"><span>التصميم ثلاثي الأبعاد</span></a>
+      <a href="cinematic-studio-ar.html"><span>السينما والإنتاج البصري</span></a>
+      <a href="projects-ar.html"><span>المشاريع</span></a>
+      <a href="innovation-ar.html"><span>مختبر الابتكار</span></a>
+      <a href="about-ar.html"><span>نبذة عنا</span></a>
+      <a href="contact-ar.html"><span>اتصل بنا</span></a>
+      <a href="software-studio-ar.html#services"><span>الخدمات</span></a>
+      <a href="software-studio-ar.html#approach"><span>منهج العمل</span></a>
+      <a href="legal-ar.html#legal-ar"><span>الإشعارات القانونية</span></a>
+      <a href="legal-ar.html#privacy-ar"><span>الخصوصية</span></a>
+      <a class="mam-shop-link" href="https://shop.mamourart.com"><span>المتجر</span></a>
+    </nav>
+    <p class="mam-nav-footer-note"><span>عرض توضيحي للمفهوم · لا اتصال بنظام تحديد المواقع، ولا تشخيص فعلي أو حساب لمسار مباشر.</span> <a href="software-studio-ar.html#projects">العودة إلى مشروعات Mamourart ↖</a></p>
+  </div>
+
+        <div class="v05-secondary-controls">
+          <button type="button" data-motion-toggle hidden aria-pressed="false">الحركة <span data-motion-state></span></button>
+          <select data-liquid-quality hidden aria-label="جودة الرسوم">
+            <option value="auto">تلقائية</option><option value="eco">اقتصادية</option>
+            <option value="standard">قياسية</option><option value="ultra">فائقة</option>
+          </select>
+        </div></footer>
+<script>
+'use strict';
+const vehicles = [
+  {id: 'TR-102', model: 'Volvo FH', city: 'باريس / ليل', mission: 'TR-3001', status: 'moving', kind: 'truck'},
+  {id: 'TR-208', model: 'Mercedes Actros', city: 'ليون', mission: 'TR-3002', status: 'alert', kind: 'truck'},
+  {id: 'VU-315', model: 'Renault Master', city: 'نانت', mission: 'VU-2040', status: 'parked', kind: 'van'},
+  {id: 'CAR-014', model: 'Peugeot 308', city: 'بوردو', mission: 'CAR-118', status: 'moving', kind: 'car'},
+  {id: 'TR-421', model: 'Scania R450', city: 'مرسيليا', mission: 'TR-3005', status: 'moving', kind: 'truck'}
+];
+const statusNames = {moving: 'على الطريق', parked: 'متوقّفة', alert: 'تحتاج إلى مراجعة'};
+const vehicleTypes = {truck: 'شاحنة ثقيلة', van: 'مركبة نفعية', car: 'سيارة'};
+const navigationResult = 'المحاكاة: رحلة من باريس إلى ليل. لم يُحسب مسار فعلي ولم تُتحقّق قيود الشاحنات الثقيلة.';
+const diagnosisResult = 'تحليل افتراضي: تحقّق أولًا من توافق المركبة وأكّد قراءة الرمز بأداة تشخيص معتمدة. لم يُحدّد أي عطل في هذا العرض. لا تُجرِ أي تدخّل في أنظمة السلامة استنادًا إلى هذه المحاكاة.';
+const get = id => document.getElementById(id);
+const markers = document.querySelectorAll('[data-map-vehicle]');
+const tabs = document.querySelectorAll('[data-tab]');
+let selected = 'TR-102';
+
+function render() {
+  const list = get('vehicleList');
+  list.replaceChildren();
+  for (const vehicle of vehicles) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'vehicle' + (vehicle.id === selected ? ' selected' : '');
+    button.setAttribute('aria-pressed', String(vehicle.id === selected));
+    const label = document.createElement('span');
+    const name = document.createElement('b');
+    name.dir = 'ltr';
+    name.textContent = vehicle.id + ' · ' + vehicle.model;
+    const location = document.createElement('small');
+    location.textContent = vehicle.city;
+    label.append(name, location);
+    const status = document.createElement('span');
+    status.className = vehicle.status === 'moving' ? 'status' : 'status ' + vehicle.status;
+    status.textContent = statusNames[vehicle.status];
+    button.append(label, status);
+    button.addEventListener('click', () => {
+      select(vehicle.id);
+      list.querySelector('[aria-pressed="true"]').focus();
+    });
+    list.append(button);
+  }
+  const vehicle = vehicles.find(item => item.id === selected);
+  get('selectedName').textContent = vehicle.model;
+  get('selectedCity').textContent = vehicle.city;
+  get('selectedMission').textContent = vehicle.mission;
+  get('selectedState').textContent = statusNames[vehicle.status];
+  get('navClass').textContent = vehicleTypes[vehicle.kind];
+  for (const marker of markers) {
+    const active = marker.dataset.mapVehicle === selected;
+    marker.classList.toggle('active', active);
+    marker.setAttribute('aria-pressed', String(active));
+  }
+}
+
+function select(id) {
+  selected = id;
+  render();
+  get('navResult').textContent = '';
+  get('diagResult').classList.add('no-show');
+}
+
+function activateTab(name) {
+  for (const button of tabs) button.setAttribute('aria-selected', String(button.dataset.tab === name));
+  get('fleetPanel').classList.toggle('no-show', name !== 'fleet');
+  get('selectedPanel').classList.toggle('no-show', name !== 'fleet');
+  get('navPanel').classList.toggle('no-show', name !== 'nav');
+  get('diagPanel').classList.toggle('no-show', name !== 'diag');
+}
+
+for (const button of tabs) button.addEventListener('click', () => activateTab(button.dataset.tab));
+for (const marker of markers) {
+  marker.addEventListener('click', () => select(marker.dataset.mapVehicle));
+  marker.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      select(marker.dataset.mapVehicle);
+    }
+  });
+}
+get('navBtn').addEventListener('click', () => {
+  get('navResult').textContent = navigationResult;
+});
+get('diagBtn').addEventListener('click', () => {
+  const result = get('diagResult');
+  result.textContent = diagnosisResult;
+  result.classList.remove('no-show');
+});
+render();
+activateTab('fleet');
+</script>
+</body>
+</html>

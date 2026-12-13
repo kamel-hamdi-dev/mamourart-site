@@ -372,6 +372,7 @@ foreach (['public', 'private'] as $kind) {
     $fixture = fresh();
     namespaceCopy(dirname(__DIR__, 2) . '/contact-submit.php', $fixture . '/contact-submit.php', 'MamourartContactTests');
     copy(dirname(__DIR__, 2) . '/contact-rate-limit.php', $fixture . '/contact-rate-limit.php');
+    file_put_contents($fixture . '/contact-ar.html', 'local Arabic contact page');
     if ($kind === 'private') file_put_contents($fixture . '/mamourart-form-test.html', 'local test form');
     $fixtures[$kind] = $fixture;
 }
@@ -397,8 +398,8 @@ function endpoint(array $overrides = []): array {
     if ($result['fatal'] !== null) check(!in_array($result['fatal']['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true), 'Endpoint fatal error');
     return $result;
 }
-function redirect(array $result, string $status, bool $private = false): void {
-    $expected = $private ? 'mamourart-form-test.html?contact_status=' . $status : '/?contact_status=' . $status . '#quoteResult';
+function redirect(array $result, string $status, bool $private = false, string $route = '/'): void {
+    $expected = $private ? 'mamourart-form-test.html?contact_status=' . $status : $route . '?contact_status=' . $status . '#quoteResult';
     check(in_array(['Location: ' . $expected, true, 303], $result['headers'], true), 'Unexpected redirect: ' . json_encode($result['headers']));
 }
 test('Endpoint accepts valid data and calls only the in-memory mail stub', static function (): void {
@@ -407,6 +408,17 @@ test('Endpoint accepts valid data and calls only the in-memory mail stub', stati
     check(str_contains($result['mails'][0]['headers'], 'Reply-To: alice@example.test'), 'Missing validated reply address');
     same(count(glob($result['temp'] . '/*/state.json')), 1);
     check(in_array(['Cache-Control: no-store', true, 0], $result['headers'], true), 'Missing no-store');
+});
+test('Arabic contact returns to its form for success and failure', static function (): void {
+    $arabic = ['get' => ['lang' => 'ar'], 'post' => [
+        'name' => 'أمينة المثال',
+        'company' => 'شركة المثال',
+        'details' => 'أرغب في مناقشة مشروع لتطوير تطبيق أعمال.',
+    ]];
+    $result = endpoint($arabic); redirect($result, 'sent', false, '/contact-ar.html');
+    same(count($result['mails']), 1);
+    $result = endpoint($arabic + ['mail_ok' => false]); redirect($result, 'error', false, '/contact-ar.html');
+    $result = endpoint(['get' => ['lang' => ['ar']]]); redirect($result, 'sent');
 });
 test('Endpoint denies exhausted IP without calling mail', static function (): void {
     $temp = fresh();

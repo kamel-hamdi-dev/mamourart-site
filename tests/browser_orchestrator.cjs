@@ -93,7 +93,7 @@ async function assertNetworkLanguage(page, lang) {
 
 (async () => {
   const workerSource = await fs.readFile(path.join(ROOT, 'service-worker.js'), 'utf8');
-  const cacheVersion = workerSource.match(/CACHE_NAME\s*=\s*"(mamourart-v\d+)"/)[1];
+  const cacheVersion = workerSource.match(/CACHE_NAME\s*=\s*"(mamourart-v\d+(?:-ar)?)"/)[1];
   const publicNames = new Set(JSON.parse(await fs.readFile(path.join(ROOT,'deploy-manifest.json'),'utf8')).files.map(name => '/' + name));
   publicNames.add('/');
   await new Promise((resolve,reject) => { server.once('error',reject);server.listen(0,'127.0.0.1',resolve); });

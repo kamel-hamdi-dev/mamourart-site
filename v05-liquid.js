@@ -11,6 +11,11 @@
   const allowOfflineRegistration = document.currentScript?.dataset.offline !== 'external';
   const motionControls = [...document.querySelectorAll('[data-motion-toggle]')];
   const qualityControls = [...document.querySelectorAll('select[data-liquid-quality]')];
+  const motionLabels = {
+    fr: { on: 'Oui', off: 'Non', reduced: 'Réduit', eco: 'Éco' },
+    en: { on: 'On', off: 'Off', reduced: 'Reduced', eco: 'Eco' },
+    ar: { on: 'مفعّلة', off: 'متوقفة', reduced: 'مخفّفة', eco: 'اقتصادية' },
+  };
   const qualitySettings = {
     standard: { fps: 30, mobileFps: 24, pixels: 740000, mobilePixels: 430000, dpr: 1.12, mobileDpr: 1, lineCount: 6 },
     ultra: { fps: 50, mobileFps: 35, pixels: 1250000, mobilePixels: 690000, dpr: 1.45, mobileDpr: 1.1, lineCount: 9 },
@@ -311,15 +316,14 @@
   }
 
   function applyControls() {
-    const english = root.lang.toLowerCase().startsWith('en');
+    const language = root.lang.toLowerCase().split('-')[0];
+    const labels = motionLabels[language] || motionLabels.fr;
     for (const control of motionControls) {
       control.hidden = false;
       control.disabled = reduced.matches || forced.matches;
       control.setAttribute('aria-pressed', String(enabled));
       const status = control.querySelector('[data-motion-state]');
       if (status) {
-        const labels = english ? { on: 'On', off: 'Off', reduced: 'Reduced', eco: 'Eco' } :
-          { on: 'Oui', off: 'Non', reduced: 'Réduit', eco: 'Éco' };
         const state = control.disabled ? 'reduced' : quality === 'eco' && choice !== 'off' ? 'eco' : enabled ? 'on' : 'off';
         status.textContent = labels[state];
       }

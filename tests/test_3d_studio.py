@@ -35,7 +35,7 @@ CHROME_MOBILE = "v05-media/chrome-3d-mobile.webp"
 LOGO = "mamourart-logo-180.webp"
 SVG_ART = {ICONS, PROCESS, STUDY}
 STYLES = {"v05.css", "v05-studios.css", "v06-broadcast.css", "v062-chrome.css"}
-SCRIPTS = {"v05-showroom.js", "v05-liquid.js", "v06-broadcast.js", "v05.js", "v062-chrome.js"}
+SCRIPTS = {"v05-showroom.js", "v05-liquid.js", "v06-broadcast.js", "v05.js", "v062-chrome.js", "mamourart-nav.js"}
 STAGES = ("imagination", "design", "modeling", "development", "validation", "prototyping", "manufacturing")
 STAGE_TITLES = {
     "fr": ("Concevoir", "Modéliser", "Vérifier le procédé"),
@@ -109,6 +109,7 @@ def test_studio_metadata_and_sitemap_agree(language):
     tags = StudioTags(read_text(filename))
     links = tags.for_tag("link")
     expected_alternates = {lang: ORIGIN + page for lang, page in PAGES.items()}
+    expected_alternates["ar"] = ORIGIN + "3d-studio-ar.html"
     expected_alternates["x-default"] = ORIGIN + PAGES["fr"]
     assert [link["href"] for link in links if link.get("rel") == "canonical"] == [ORIGIN + filename]
     assert all(not {"rel", "itemprop"} <= link.keys() for link in links)

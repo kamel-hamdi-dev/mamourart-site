@@ -7,9 +7,15 @@ const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
 // The combined historical fallback requests HTML, code and PNG artwork on a
 // client that cannot decode WebP. The standard cache keeps the full artwork.
 const PNG_ONLY = PNG_BANNER && PNG_LOGO;
-const CACHE_NAME = "mamourart-v44" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+// The Arabic V44 candidate must also coexist with the Shopify V44 cache.
+const CACHE_NAME = "mamourart-v44-ar" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
+  "/ar.html", "/software-studio-ar.html", "/3d-studio-ar.html", "/cinematic-studio-ar.html",
+  "/cinematic-portfolio-ar.html", "/projects-ar.html", "/innovation-ar.html", "/about-ar.html",
+  "/contact-ar.html", "/legal-ar.html", "/portal-ar.html", "/ai-agent-orchestrator-ar.html",
+  "/gps-ai-demo-ar.html", "/fret-alerts-demo-ar.html",
+  "/mamourart-ar.css", "/fonts/noto-sans-arabic.woff2",
   "/portal.html", "/portal-en.html", "/v05-portal.css", "/v05-portal.js", "/v05-media/diamond-water.webp",
   "/v05-media/diamond-atmosphere.webp",
   "/v06-broadcast.js", "/v06-broadcast.css", "/v06-portal.css", "/v06-portal.js",
@@ -75,13 +81,16 @@ const PUBLIC_PATHS = new Set(FILES_TO_CACHE.concat([
   "/favicon-16x16.png", "/favicon-48x48.png", "/favicon-192.png"
 ]).filter(path => !PNG_ONLY || !path.endsWith(".webp")));
 const LANGUAGE_VARIANTS = new Set(["/gps-ai-demo.html", "/fret-alerts-demo.html", "/legal.html"]);
+const CONTACT_ROUTES = new Set(["/contact.html", "/contact-en.html", "/contact-ar.html"]);
 const ENGLISH_ROUTES = new Set(["/en.html", "/portal-en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html",
   "/3d-studio-en.html", "/projects.html", "/innovation-en.html", "/about.html", "/contact-en.html", "/cinematic-studio-en.html", "/cinematic-portfolio-en.html"]);
 function safeQuery(url) {
   if (!url.search) return true;
   const parameters = [...url.searchParams];
-  return LANGUAGE_VARIANTS.has(url.pathname) && parameters.length === 1 &&
-    parameters[0][0] === "lang" && ["fr", "en"].includes(parameters[0][1]);
+  if (parameters.length !== 1) return false;
+  const [[name, value]] = parameters;
+  return (LANGUAGE_VARIANTS.has(url.pathname) && name === "lang" && ["fr", "en"].includes(value)) ||
+    (CONTACT_ROUTES.has(url.pathname) && name === "studio" && value === "3d");
 }
 function isPublicUrl(url) {
   return url.origin === self.location.origin && !url.username && !url.password &&
@@ -107,6 +116,7 @@ async function hasValidContent(response, url) {
     path.endsWith(".json") ? ["application/json", "application/manifest+json"] :
     path.endsWith(".css") ? ["text/css"] :
     path.endsWith(".js") ? ["text/javascript", "application/javascript"] :
+    path.endsWith(".woff2") ? ["font/woff2", "application/font-woff2"] :
     path.endsWith(".svg") ? ["image/svg+xml"] : ["text/html"];
   if (!expected.includes(mime)) return false;
   const raster = mime.startsWith("image/") && mime !== "image/svg+xml";
@@ -153,6 +163,14 @@ async function hasValidContent(response, url) {
       const valid = image.width > 0 && image.height > 0;
       image.close();
       return valid;
+    }
+    if (path.endsWith(".woff2")) {
+      // Check the WOFF2 signature, declared byte length and compressed data bounds.
+      if (size < 48) return false;
+      const view = new DataView(bytes.buffer);
+      return view.getUint32(0) === 0x774f4632 && view.getUint32(8) === size &&
+        view.getUint16(12) > 0 && view.getUint16(14) === 0 &&
+        view.getUint32(20) > 0 && view.getUint32(20) <= size - 48;
     }
     const content = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
     if (path.endsWith(".json")) {
@@ -278,8 +296,11 @@ self.addEventListener("fetch", event => {
     const cached = await caches.match(key, { cacheName: CACHE_NAME }).catch(() => undefined);
     if (cached) return cached;
     if (request.mode !== "navigate") return Response.error();
+    const arabic = url.pathname === "/ar.html" || url.pathname.endsWith("-ar.html");
     const english = ENGLISH_ROUTES.has(url.pathname) || url.searchParams.get("lang") === "en";
-    return new Response(english
+    return new Response(arabic
+      ? '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>غير متصل — Mamourart</title><h1>هذه الصفحة غير متاحة دون اتصال</h1><p>أعد الاتصال بالإنترنت ثم حاول مجددًا.</p><a href="/ar.html">الصفحة الرئيسية</a></html>'
+      : english
       ? '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Offline — Mamourart</title><h1>This page is unavailable offline</h1><p>Reconnect and try again.</p><a href="/en.html">Home</a></html>'
       : '<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Hors ligne — Mamourart</title><h1>Cette page est indisponible hors ligne</h1><p>Reconnectez-vous puis réessayez.</p><a href="/index.html">Accueil</a></html>',
       {status: 503, headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"}});

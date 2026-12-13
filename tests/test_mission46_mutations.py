@@ -28,10 +28,10 @@ def test_old_negative_assertion_accepts_unrelated_failure(tmp_path):
     harness = tmp_path / 'old.cjs'
     harness.write_text(baseline, encoding='utf-8')
     worker = tmp_path / 'unrelated.js'
-    worker.write_text((ROOT / 'service-worker.js').read_text().replace(
+    worker.write_text((ROOT / 'service-worker.js').read_text(encoding="utf-8").replace(
         'async function installPrecache() {',
         'async function installPrecache() { throw new Error("unrelated sentinel failure");',
-    ))
+    ), encoding="utf-8")
     old = run(worker, 'empty-body', harness)
     assert old.returncode == 0 and 'PASS service worker empty-body' in old.stdout
     fixed = run(worker, 'empty-body')
@@ -49,10 +49,10 @@ def test_old_negative_assertion_accepts_unrelated_failure(tmp_path):
     ('for (const request of await cache.keys()) await cache.delete(request);', '', 'cleanup-total-failure'),
 ])
 def test_harness_kills_defective_workers(tmp_path, before, after, scenario):
-    source = (ROOT / 'service-worker.js').read_text()
+    source = (ROOT / 'service-worker.js').read_text(encoding="utf-8")
     assert before in source
     worker = tmp_path / 'mutant.js'
-    worker.write_text(source.replace(before, after, 1))
+    worker.write_text(source.replace(before, after, 1), encoding="utf-8")
     result = run(worker, scenario)
     assert result.returncode != 0, result.stdout + result.stderr
     assert 'PASS service worker ' not in result.stdout

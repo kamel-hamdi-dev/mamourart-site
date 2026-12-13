@@ -16,12 +16,13 @@ ALLOWED_EXTENSIONS = {".html", ".php", ".png", ".webp", ".ico", ".js", ".json", 
 PUBLIC_STYLES_AND_VECTORS = {
     "3d-studio.css", "3d-studio-icons.svg", "3d-studio-lab.svg",
     "3d-studio-process.svg", "3d-studio-sculpture.svg", "mamourart-home.css", "sapphire-etude.svg",
-    "mamourart-liquid.css", "mamourart-nav.css", "sapphire-process.svg",
+    "mamourart-ar.css", "mamourart-liquid.css", "mamourart-nav.css", "sapphire-process.svg",
     "v05-portal.css", "v05-studios.css", "v05.css", "v06-broadcast.css",
     "v06-portal.css", "v062-chrome.css",
     "v07-cinematic.css", "v07-signature.css",
 }
 PUBLIC_FILMS = {"sapphire-liquid-glass-film.mp4"}
+PUBLIC_FONTS = {"fonts/noto-sans-arabic.woff2", "fonts/noto-sans-arabic-OFL.txt"}
 PUBLIC_MEDIA_EXTENSIONS = {".png", ".webp", ".mp4", ".webm"}
 REQUIRED = {"index.html", "contact-submit.php", "contact-rate-limit.php", "legal.html", "service-worker.js"}
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
@@ -48,9 +49,9 @@ def build_plan(root: Path):
                 name in PUBLIC_STYLES_AND_VECTORS or name in PUBLIC_FILMS
             )
         else:
-            allowed = len(parts) == 2 and parts[0] == "v05-media" and (
+            allowed = name in PUBLIC_FONTS or (len(parts) == 2 and parts[0] == "v05-media" and (
                 Path(parts[1]).suffix.lower() in PUBLIC_MEDIA_EXTENSIONS
-            )
+            ))
         if not allowed or any(not SAFE_NAME.fullmatch(part) or ".." in part for part in parts):
             raise ValueError(f"Nom non autorise dans le manifest: {name!r}")
         path = root / name

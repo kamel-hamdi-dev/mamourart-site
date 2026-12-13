@@ -17,7 +17,10 @@ def test_sitemap_lists_the_homepage():
         parsed = urlparse(loc)
         assert parsed.scheme == "https", loc
         assert parsed.hostname in HOSTS, loc
-        assert not parsed.query and not parsed.fragment
+        if parsed.query:
+            assert parsed.path in {"/legal.html", "/gps-ai-demo.html", "/fret-alerts-demo.html"}
+            assert parsed.query in {"lang=fr", "lang=en"}
+        assert not parsed.fragment
     priorities = [node.text.strip() for node in root.findall("sm:url/sm:priority", SITEMAP_NS)]
     for priority in priorities:
         value = float(priority)

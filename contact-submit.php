@@ -23,12 +23,16 @@ function form_length(string $value): int {
 
 function back(string $status): never {
     // When running in the password-protected test folder, return to its test form.
-    // Only fixed local targets are allowed; the exact lang=en value selects English.
+    // Choose only an existing, fixed local target for a supported language.
     $destination = is_file(__DIR__ . '/mamourart-form-test.html')
         ? 'mamourart-form-test.html?contact_status=' . $status
-        : (($_GET['lang'] ?? '') === 'en' && is_file(__DIR__ . '/en.html')
-            ? '/en.html?contact_status=' . $status . '#quoteResult'
-            : '/?contact_status=' . $status . '#quoteResult');
+        : match (true) {
+            ($_GET['lang'] ?? '') === 'ar' && is_file(__DIR__ . '/contact-ar.html') =>
+                '/contact-ar.html?contact_status=' . $status . '#quoteResult',
+            ($_GET['lang'] ?? '') === 'en' && is_file(__DIR__ . '/en.html') =>
+                '/en.html?contact_status=' . $status . '#quoteResult',
+            default => '/?contact_status=' . $status . '#quoteResult',
+        };
     header('Location: ' . $destination, true, 303);
     exit;
 }

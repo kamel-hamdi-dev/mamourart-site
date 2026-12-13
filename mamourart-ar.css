@@ -1,0 +1,109 @@
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("fonts/noto-sans-arabic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+FB50-FDFF, U+FE70-FEFC, U+10E60-10E7E, U+10EC2-10EFF;
+}
+
+html:lang(ar) {
+  --mam-ar-font: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+html:lang(ar) body,
+html:lang(ar) :is(.v05-site, .v07-cinematic-page, .mam-nav-header, .mam-nav-footer,
+                 .mam-nav-subnav, .mam-back-home, .v05-kicker, .v05-eyebrow, .label) {
+  --sans: var(--mam-ar-font);
+  font-family: var(--mam-ar-font);
+}
+
+html:lang(ar) :is(h1, h2, h3, .v05-kicker, .v05-eyebrow, .label) {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+
+html:lang(ar) :is(.v05-site, .v05-legacy-skin, .v07-cinematic-page) {
+  line-height: 1.7;
+}
+
+html:lang(ar) :is(button, input, select, textarea) { font-family: inherit; }
+html:lang(ar) :is(.v05-languages, .mam-nav-languages, .v05-flags) { direction: ltr; }
+html:lang(ar) :is(input[type="email"], input[type="tel"], .v05-brand span) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html:lang(ar) .v05-skip { inset: 10px 12px auto auto; }
+html:lang(ar) .skip { inset-inline: 1rem auto; }
+html:lang(ar) :is(.v05-mobile-nav nav, .mam-nav-ready .mam-nav-links) {
+  inset-inline: auto 12px;
+}
+
+html:lang(ar) .v05-nav { gap: clamp(.6rem, 1.15vw, 1.1rem); }
+html:lang(ar) .v05-nav a { font-size: .79rem; }
+html:lang(ar) .v05-header-actions { flex-shrink: 0; }
+html:lang(ar) .v05-mobile-nav summary { font-size: .76rem; }
+
+html:lang(ar) .mam-nav-links a { white-space: normal; }
+
+@media (min-width: 1101px) {
+  html:lang(ar) .mam-nav-links { min-inline-size: 0; }
+  html:lang(ar) .mam-nav-links a {
+    min-inline-size: 0;
+    text-align: center;
+    line-height: 1.35;
+  }
+  html:lang(ar) .mam-nav-links .mam-shop-link { flex-shrink: 0; }
+}
+
+html:lang(ar) .v07-signature-home .v05-signature h1 {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+
+html:lang(ar) .v07-signature-home .v05-studio-panel .v05-panel-copy {
+  padding-inline: clamp(.75rem, 1.53vw, 1.28rem) 2.15rem;
+}
+
+html:lang(ar) .v07-signature-home .v05-panel-copy h2 {
+  font-size: clamp(1.05rem, 1.6vw, 1.48rem);
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+
+html:lang(ar) .v07-signature-home .v05-panel-copy p { line-height: 1.6; }
+html:lang(ar) .v07-signature-home .v05-corner { inset-inline: auto 9px; }
+html:lang(ar) .v07-cinematic a.button { color: #071321; }
+html:lang(ar) .v05-home-actions a + a { border-left: 0; border-inline-start: 1px solid var(--line); }
+html:lang(ar) .v05-home-actions a > span:last-child { margin-inline: auto 0; }
+html:lang(ar) .v05-contact-result { border-left: 0; border-inline-start: 2px solid var(--accent); }
+html:lang(ar) .v05-inner :is(.v05-hero-copy, .v05-index-hero) h1,
+html:lang(ar) .v07-cinematic .hero h1 {
+  max-width: 22ch;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+@media (max-width: 680px) {
+  html:lang(ar) .v07-signature-home .v05-studio-panel {
+    grid-template-columns: minmax(0, .48fr) minmax(0, 1fr);
+    grid-template-rows: minmax(7.5rem, auto);
+    align-self: stretch;
+  }
+
+  html:lang(ar) .v07-signature-home .v05-studio-panel .v05-panel-copy {
+    padding: .6rem;
+    padding-inline-end: 1.55rem;
+  }
+
+  html:lang(ar) .v07-signature-home .v05-corner { inset-inline-end: 5px; inset-block-end: 5px; }
+}
+
+@media (max-width: 360px) {
+  html:lang(ar) .v05-bar { width: calc(100% - 20px); }
+  html:lang(ar) .v05-header-actions { gap: 4px; }
+  html:lang(ar) .v05-flags svg { width: 20px; }
+  html:lang(ar) .mam-nav-languages a { min-width: 2.35rem; }
+}
