@@ -19,7 +19,7 @@ SOFTWARE = {"fr": "software-studio.html", "en": "software-studio-en.html"}
 PROJECTS = {"fr": "projets.html", "en": "projects.html"}
 ABOUT = {"fr": "a-propos.html", "en": "about.html"}
 CONTACT = {"fr": "contact.html", "en": "contact-en.html"}
-LAB = {"fr": "innovation.html", "en": "innovation-en.html"}
+LAB = {"fr": "ai-rd-lab.html", "en": "ai-rd-lab-en.html"}
 HEADINGS = {"fr": "Donner forme à la matière.", "en": "Giving shape to materials."}
 ORIGIN = "https://mamourart.com/"
 SHOP = "https://shop.mamourart.com"
@@ -31,10 +31,11 @@ SCULPTURE_FALLBACK = "sapphire-liquid-glass-portrait.png"
 FILM = "sapphire-liquid-glass-film.mp4"
 MOTION = "v05-media/sapphire-motion.mp4"
 CHROME = "v05-media/chrome-3d.webp"
+OFFICIAL_3D = "v05-media/3d-studio-officiel.webp"
 CHROME_MOBILE = "v05-media/chrome-3d-mobile.webp"
 LOGO = "mamourart-logo-180.webp"
 SVG_ART = {ICONS, PROCESS, STUDY}
-STYLES = {"v05.css", "v05-studios.css", "v06-broadcast.css", "v062-chrome.css"}
+STYLES = {"v05.css", "v05-studios.css", "v06-broadcast.css", "v062-chrome.css", "v08-studios.css"}
 SCRIPTS = {"v05-showroom.js", "v05-liquid.js", "v06-broadcast.js", "v05.js", "v062-chrome.js", "mamourart-nav.js"}
 STAGES = ("imagination", "design", "modeling", "development", "validation", "prototyping", "manufacturing")
 STAGE_TITLES = {
@@ -123,7 +124,7 @@ def test_studio_metadata_and_sitemap_agree(language):
     assert metadata["og:url"] == ORIGIN + filename
     assert metadata["og:title"] == parse_page(read_text(filename)).title.strip()
     assert metadata["og:description"] == description
-    assert metadata["og:image"] == ORIGIN + "sapphire-liquid-glass.png"
+    assert metadata["og:image"] == ORIGIN + OFFICIAL_3D
     assert site_file(urlsplit(metadata["og:image"]).path).is_file()
     sitemap = ET.fromstring(read_text("sitemap.xml"))
     entries = [item for item in sitemap.findall("sm:url", SITEMAP_NS)
@@ -150,11 +151,11 @@ def test_studio_loads_only_local_art_and_code(language):
     images = tags.for_tag("img")
     assert all("alt" in attrs and "srcset" not in attrs for attrs in images)
     sources = [attrs["src"] for attrs in images]
-    expected_art = {f"{PROCESS}#view-stage-manufacturing", f"{STUDY}#mesh", SCULPTURE_FALLBACK, LOGO, CHROME}
+    expected_art = {f"{PROCESS}#view-stage-manufacturing", f"{STUDY}#mesh", SCULPTURE_FALLBACK, LOGO, CHROME, OFFICIAL_3D}
     assert set(sources) == expected_art
     sculptures = [attrs for attrs in images if attrs["src"] == SCULPTURE_FALLBACK]
     assert len(sculptures) == 2
-    sculpture, = [attrs for attrs in sculptures if attrs.get("fetchpriority") == "high"]
+    sculpture, = [attrs for attrs in images if attrs["src"] == OFFICIAL_3D]
     assert sculpture["alt"].strip() and sculpture["fetchpriority"] == "high"
     assert int(sculpture["width"]) > 0 and int(sculpture["height"]) > 0
     scripts = tags.for_tag("script")

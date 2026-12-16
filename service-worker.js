@@ -7,12 +7,11 @@ const PNG_LOGO = new URL(self.location.href).searchParams.get("logo") === "png";
 // The combined historical fallback requests HTML, code and PNG artwork on a
 // client that cannot decode WebP. The standard cache keeps the full artwork.
 const PNG_ONLY = PNG_BANNER && PNG_LOGO;
-// The Arabic V44 candidate must also coexist with the Shopify V44 cache.
-const CACHE_NAME = "mamourart-v44-ar" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
+const CACHE_NAME = "mamourart-v46-four-studios" + (PNG_BANNER ? "-png" : "") + (PNG_LOGO ? "-logo-png" : "");
 const FILES_TO_CACHE = [
   "/", "/index.html", "/en.html", "/legal.html",
   "/ar.html", "/software-studio-ar.html", "/3d-studio-ar.html", "/cinematic-studio-ar.html",
-  "/cinematic-portfolio-ar.html", "/projects-ar.html", "/innovation-ar.html", "/about-ar.html",
+  "/cinematic-portfolio-ar.html", "/projects-ar.html", "/ai-rd-lab-ar.html", "/about-ar.html",
   "/contact-ar.html", "/legal-ar.html", "/portal-ar.html", "/ai-agent-orchestrator-ar.html",
   "/gps-ai-demo-ar.html", "/fret-alerts-demo-ar.html",
   "/mamourart-ar.css", "/fonts/noto-sans-arabic.woff2",
@@ -32,19 +31,20 @@ const FILES_TO_CACHE = [
   "/v05-crystal.js", "/v05-media/crystal-wordmark.webp", "/v05-media/crystal-wordmark-mobile.webp",
   "/v05-media/crystal-liquid.webp", "/v05-media/crystal-liquid-mobile.webp",
   "/software-studio.html", "/software-studio-en.html", "/3d-studio.html", "/3d-studio-en.html",
-  "/projets.html", "/projects.html", "/innovation.html", "/innovation-en.html",
+  "/projets.html", "/projects.html", "/ai-rd-lab.html", "/ai-rd-lab-en.html",
   "/a-propos.html", "/about.html", "/contact.html", "/contact-en.html",
   "/gps-ai-demo.html", "/fret-alerts-demo.html",
   "/ai-agent-orchestrator.html", "/ai-agent-orchestrator-en.html",
   "/cinematic-studio.html", "/cinematic-studio-en.html",
   "/cinematic-portfolio.html", "/cinematic-portfolio-en.html",
-  "/v07-signature.css", "/v07-signature.js", "/v07-cinematic.css",
+  "/v08-studios.css", "/v07-signature.css", "/v07-signature.js", "/v07-cinematic.css",
   "/v05-media/v07-logo.webp", "/v05-media/v07-water.webp", "/v05-media/v07-showreel.webp",
   "/sapphire-liquid-glass-portrait.webp", "/v05.css", "/v05.js", "/v05-studios.css", "/v05-showroom.js", "/v05-liquid.js",
   "/mamourart-nav.css", "/mamourart-nav.js", "/mamourart-logo-180.png", "/mamourart-logo-180.webp",
   "/3d-studio-icons.svg", "/sapphire-process.svg",
   "/v05-media/mamourart-wordmark.webp", "/v05-media/liquid-metal-wide.webp", "/v05-media/sapphire-full.webp",
-  "/v05-media/software-landscape.webp", "/v05-media/software-landscape-mobile.webp", "/v05-media/lab-optics.webp",
+  "/v05-media/software-landscape.webp", "/v05-media/software-landscape-mobile.webp", "/v05-media/lab-optics.webp", "/v05-media/ai-rd-lab-officiel.webp",
+  "/v05-media/software-studio-officiel.webp", "/v05-media/3d-studio-officiel.webp", "/v05-media/cinematic-studio-officiel.webp",
   "/dashboard.webp", "/gps-ai-preview.webp", "/fret-alerts-preview.webp",
   "/manifest.json",
   "/mamourart-v07-30056-192.png", "/mamourart-v07-30056-512.png",
@@ -80,10 +80,15 @@ const PUBLIC_PATHS = new Set(FILES_TO_CACHE.concat([
   "/mamourart-profil-eau.webp", "/mamourart-profil-eau.png",
   "/favicon-16x16.png", "/favicon-48x48.png", "/favicon-192.png"
 ]).filter(path => !PNG_ONLY || !path.endsWith(".webp")));
+const LEGACY_LAB_ROUTES = new Map([
+  ["/innovation.html", "/ai-rd-lab.html"],
+  ["/innovation-en.html", "/ai-rd-lab-en.html"],
+  ["/innovation-ar.html", "/ai-rd-lab-ar.html"]
+]);
 const LANGUAGE_VARIANTS = new Set(["/gps-ai-demo.html", "/fret-alerts-demo.html", "/legal.html"]);
 const CONTACT_ROUTES = new Set(["/contact.html", "/contact-en.html", "/contact-ar.html"]);
 const ENGLISH_ROUTES = new Set(["/en.html", "/portal-en.html", "/software-studio-en.html", "/ai-agent-orchestrator-en.html",
-  "/3d-studio-en.html", "/projects.html", "/innovation-en.html", "/about.html", "/contact-en.html", "/cinematic-studio-en.html", "/cinematic-portfolio-en.html"]);
+  "/3d-studio-en.html", "/projects.html", "/ai-rd-lab-en.html", "/about.html", "/contact-en.html", "/cinematic-studio-en.html", "/cinematic-portfolio-en.html"]);
 function safeQuery(url) {
   if (!url.search) return true;
   const parameters = [...url.searchParams];
@@ -277,6 +282,12 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || request.headers.has("Range")) return;
+  const labRoute = LEGACY_LAB_ROUTES.get(url.pathname);
+  if (labRoute && request.mode === "navigate") {
+    url.pathname = labRoute;
+    event.respondWith(Response.redirect(url.href, 301));
+    return;
+  }
   // PHP, contact result parameters and non-public requests pass through unmodified.
   const isPublic = isPublicUrl(url);
   if (!isPublic && !(request.mode === "navigate" && /\.html$/.test(url.pathname))) return;

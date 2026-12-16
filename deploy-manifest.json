@@ -1,7 +1,8 @@
 {
   "version": 1,
-  "purpose": "Liste explicite des fichiers publics autorises pour un futur deploiement OVH. Aucun deploiement dans cette phase.",
+  "purpose": "Liste des fichiers publics Mamourart V08 destinés à un déploiement OVH autorisé.",
   "files": [
+    ".htaccess",
     "3d-studio-ar.html",
     "3d-studio-en.html",
     "3d-studio-icons.svg",
@@ -17,6 +18,9 @@
     "ai-agent-orchestrator-ar.html",
     "ai-agent-orchestrator-en.html",
     "ai-agent-orchestrator.html",
+    "ai-rd-lab-ar.html",
+    "ai-rd-lab-en.html",
+    "ai-rd-lab.html",
     "apple-touch-icon.png",
     "ar.html",
     "banner.png",
@@ -100,6 +104,8 @@
     "software-studio.html",
     "v05-crystal.js",
     "v05-liquid.js",
+    "v05-media/3d-studio-officiel.webp",
+    "v05-media/ai-rd-lab-officiel.webp",
     "v05-media/broadcast-atmosphere.webp",
     "v05-media/broadcast-crystal-mobile.webp",
     "v05-media/broadcast-crystal-phase-mobile.webp",
@@ -133,6 +139,7 @@
     "v05-media/chrome-studio-mobile.webp",
     "v05-media/chrome-studio.webp",
     "v05-media/cinematic-atmosphere.webp",
+    "v05-media/cinematic-studio-officiel.webp",
     "v05-media/crystal-liquid-mobile.webp",
     "v05-media/crystal-liquid-phase-mobile.webp",
     "v05-media/crystal-liquid-phase.webp",
@@ -154,6 +161,7 @@
     "v05-media/sapphire-motion.mp4",
     "v05-media/software-landscape-mobile.webp",
     "v05-media/software-landscape.webp",
+    "v05-media/software-studio-officiel.webp",
     "v05-media/v07-logo.mp4",
     "v05-media/v07-logo.webp",
     "v05-media/v07-passage.mp4",
@@ -176,6 +184,7 @@
     "v062-chrome.js",
     "v07-cinematic.css",
     "v07-signature.css",
-    "v07-signature.js"
+    "v07-signature.js",
+    "v08-studios.css"
   ]
 }

@@ -19,7 +19,7 @@ EQUIVALENTS = [
     ("cinematic-studio.html", "cinematic-studio-en.html", "cinematic-studio-ar.html"),
     ("cinematic-portfolio.html", "cinematic-portfolio-en.html", "cinematic-portfolio-ar.html"),
     ("projets.html", "projects.html", "projects-ar.html"),
-    ("innovation.html", "innovation-en.html", "innovation-ar.html"),
+    ("ai-rd-lab.html", "ai-rd-lab-en.html", "ai-rd-lab-ar.html"),
     ("a-propos.html", "about.html", "about-ar.html"),
     ("contact.html", "contact-en.html", "contact-ar.html"),
     ("ai-agent-orchestrator.html", "ai-agent-orchestrator-en.html", "ai-agent-orchestrator-ar.html"),

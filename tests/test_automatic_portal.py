@@ -22,7 +22,7 @@ def refresh_values(page):
 
 
 @pytest.mark.parametrize("language", PAGES)
-def test_home_opens_directly_and_links_to_all_three_studios(language):
+def test_home_opens_directly_and_links_to_all_four_studios(language):
     home, suffix = PAGES[language]
     html = read_text(home)
     page = parse_page(html)
@@ -38,7 +38,7 @@ def test_home_opens_directly_and_links_to_all_three_studios(language):
     assert f'rel="canonical" href="https://mamourart.com/{home}"' in html
     assert not any(urlsplit(anchor["href"]).path.lstrip("/") in LEGACY_PORTALS for anchor in page.anchors)
     assert [anchor["href"] for anchor in page.anchors if "v05-studio-panel" in anchor.get("class", "").split()] == [
-        f"software-studio{suffix}.html", f"3d-studio{suffix}.html", f"cinematic-studio{suffix}.html",
+        f"software-studio{suffix}.html", f"3d-studio{suffix}.html", f"cinematic-studio{suffix}.html", f"ai-rd-lab{suffix}.html",
     ]
 
 

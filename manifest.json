@@ -1,7 +1,7 @@
 {
   "name": "Mamourart",
   "short_name": "Mamourart",
-  "description": "Mamourart réunit trois studios : logiciel et IA, design et fabrication 3D, cinématique et broadcast.",
+  "description": "Mamourart réunit des studios de logiciel, de conception et de fabrication 3D, de cinéma et de recherche appliquée en intelligence artificielle.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -392,7 +392,7 @@ def test_public_inventory_precache_and_sitemap_include_all_languages():
             locale: f"https://mamourart.com/{target}"
             for locale, target in {**pages, "x-default": pages["fr"]}.items()
         }
-    assert re.search(r'CACHE_NAME\s*=\s*"mamourart-v44-ar"', worker)
+    assert re.search(r'CACHE_NAME\s*=\s*"mamourart-v46-four-studios"', worker)
 
 
 @pytest.mark.parametrize("lang,home", [("fr", "software-studio.html"), ("en", "software-studio-en.html")])
