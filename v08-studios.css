@@ -153,3 +153,53 @@ html:lang(ar) .v08-rd-hero .v05-hero-copy h1 { line-height: 1.4; }
 @media (max-width: 460px) {
   .v08-rd-areas { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The four portfolios share a media frame and aligned actions. */
+.v08-project-grid .v08-project-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 0;
+  overflow: hidden;
+  border-radius: .65rem;
+}
+
+.v08-project-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-block-end: 1px solid var(--line);
+  overflow: hidden;
+  background: #0c1930;
+}
+
+.v08-project-grid .v08-project-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.v08-project-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  min-inline-size: 0;
+  gap: .55rem;
+  padding: clamp(.85rem, 1.65vw, 1.25rem);
+}
+
+.v08-project-grid .v08-project-copy h3 { margin: 0; }
+.v08-project-copy p { color: var(--muted); font-size: .9rem; }
+.v08-project-links {
+  display: grid;
+  gap: .35rem;
+  margin: .15rem 0 .45rem;
+  padding: 0;
+  list-style: none;
+  font-size: .88rem;
+}
+.v08-project-links a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.v08-project-action { margin-block-start: auto; font-size: .88rem; }
+.v08-project-grid a:focus-visible { outline: 2px solid #b7ddff; outline-offset: 3px; }
