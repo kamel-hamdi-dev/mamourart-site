@@ -1,0 +1,4 @@
+# Mamourart V08. Merge these route rules with the current OVH configuration.
+RedirectMatch 301 ^/innovation\.html$ /ai-rd-lab.html
+RedirectMatch 301 ^/innovation-en\.html$ /ai-rd-lab-en.html
+RedirectMatch 301 ^/innovation-ar\.html$ /ai-rd-lab-ar.html

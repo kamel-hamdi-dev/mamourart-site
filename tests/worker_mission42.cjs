@@ -22,11 +22,11 @@ let source = fs.readFileSync(workerPath, 'utf8');
 const pngVariant = scenario === 'png-variant';
 const VARIANT_IMAGES = ['banner', 'sapphire-liquid-glass', 'sapphire-liquid-glass-portrait',
   'mamourart-profil-accueil', 'mamourart-profil-logiciel', 'mamourart-profil-eau'];
-const EXTRA_PAGES = ['/portal.html', '/portal-en.html', '/projets.html', '/projects.html', '/innovation.html',
-  '/innovation-en.html', '/a-propos.html', '/about.html', '/contact.html', '/contact-en.html',
+const EXTRA_PAGES = ['/portal.html', '/portal-en.html', '/projets.html', '/projects.html', '/ai-rd-lab.html',
+  '/ai-rd-lab-en.html', '/a-propos.html', '/about.html', '/contact.html', '/contact-en.html',
   '/cinematic-studio.html', '/cinematic-studio-en.html', '/cinematic-portfolio.html', '/cinematic-portfolio-en.html'];
 const ARABIC_PAGES = ['/ar.html', '/software-studio-ar.html', '/3d-studio-ar.html', '/cinematic-studio-ar.html',
-  '/cinematic-portfolio-ar.html', '/projects-ar.html', '/innovation-ar.html', '/about-ar.html', '/contact-ar.html',
+  '/cinematic-portfolio-ar.html', '/projects-ar.html', '/ai-rd-lab-ar.html', '/about-ar.html', '/contact-ar.html',
   '/legal-ar.html', '/portal-ar.html', '/ai-agent-orchestrator-ar.html', '/gps-ai-demo-ar.html', '/fret-alerts-demo-ar.html'];
 const OFFLINE_PAGES = ['/', '/index.html', '/en.html', '/legal.html', '/gps-ai-demo.html', '/fret-alerts-demo.html',
   '/ai-agent-orchestrator.html', '/ai-agent-orchestrator-en.html', ...STUDIO_PAGES, ...EXTRA_PAGES, ...ARABIC_PAGES];
@@ -37,7 +37,7 @@ const OFFLINE_ASSETS = [
   '/v06-broadcast.js', '/v06-broadcast.css', '/v06-portal.css', '/v06-portal.js', '/v05-media/broadcast-water.webp',
   '/v05-media/broadcast-atmosphere.webp', '/v05-media/broadcast-crystal.webp', '/v05-media/broadcast-crystal-mobile.webp',
   '/v062-chrome.css', '/v062-chrome.js', ...CHROME_POSTERS, '/v05-media/broadcast-innovation.webp',
-  '/v07-signature.css', '/v07-signature.js', '/v07-cinematic.css',
+  '/v08-studios.css', '/v07-signature.css', '/v07-signature.js', '/v07-cinematic.css',
   '/v05-media/v07-logo.webp', '/v05-media/v07-water.webp', '/v05-media/v07-showreel.webp',
   '/v05-media/broadcast-network.webp', '/v05-media/broadcast-network-mobile.webp', '/v05-crystal.js',
   '/v05-media/crystal-wordmark.webp', '/v05-media/crystal-wordmark-mobile.webp', '/v05-media/crystal-liquid.webp',
@@ -46,6 +46,8 @@ const OFFLINE_ASSETS = [
   '/mamourart-ar.css', '/fonts/noto-sans-arabic.woff2',
   '/sapphire-process.svg', '/v05-media/mamourart-wordmark.webp', '/v05-media/liquid-metal-wide.webp', '/v05-media/sapphire-full.webp',
   '/v05-media/software-landscape.webp', '/v05-media/software-landscape-mobile.webp', '/v05-media/lab-optics.webp',
+  '/v05-media/software-studio-officiel.webp', '/v05-media/3d-studio-officiel.webp',
+  '/v05-media/cinematic-studio-officiel.webp', '/v05-media/ai-rd-lab-officiel.webp',
   '/dashboard.webp', '/gps-ai-preview.webp', '/fret-alerts-preview.webp', '/manifest.json',
   '/mamourart-v07-30056-192.png', '/mamourart-v07-30056-512.png',
   '/mamourart-v07-30056-maskable-192.png', '/mamourart-v07-30056-maskable-512.png',
@@ -57,13 +59,15 @@ const PRECACHE = [...OFFLINE_PAGES, ...OFFLINE_ASSETS];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const rasterFixtures = new Set(OFFLINE_ASSETS.filter(name => /\.(webp|png)$/.test(name))
   .map(name => `${mimeFor(ORIGIN + name)}:${digest(resource(name))}`));
-const current = pngVariant ? 'mamourart-v44-ar-png-logo-png' : 'mamourart-v44-ar';
-const previous = 'mamourart-v43';
+const current = pngVariant ? 'mamourart-v46-four-studios-png-logo-png' : 'mamourart-v46-four-studios';
+const previous = 'mamourart-v44-ar';
+const interim = 'mamourart-v46';
 const shopify = 'mamourart-v44';
 const events = {}, removed = [], writes = [], fetched = [];
 const stores = new Map([
   [previous, new Map([[ORIGIN + '/index.html', makeResponse(ORIGIN + '/index.html', {body: 'previous valid page'})]])],
   [shopify, new Map([[ORIGIN + '/index.html', makeResponse(ORIGIN + '/index.html', {body: 'Shopify V44'})]])],
+  [interim, new Map([[ORIGIN + '/index.html', makeResponse(ORIGIN + '/index.html', {body: 'Prior V46'})]])],
   ['mamourart-v4', new Map()], ['other-app', new Map()], ['mamourart-vx', new Map()],
   ['mamourart-v5-extra', new Map()]
 ]);
@@ -251,6 +255,7 @@ function previousPreserved() {
   assert.equal(stores.get(previous).size, 1);
   assert.ok(stores.get(previous).has(ORIGIN + '/index.html'));
   assert.equal(stores.get(previous).get(ORIGIN + '/index.html').bodyUsed, false);
+  assert.equal(stores.get(interim).size, 1, 'Prior V46 remains available while its successor installs');
   assert.equal(stores.get(shopify).size, 1, 'Shopify V44 remains available for rollback');
   for (const name of ['other-app', 'mamourart-vx', 'mamourart-v5-extra']) assert.ok(stores.has(name), name);
 }

@@ -19,8 +19,15 @@ PUBLIC_STYLES_AND_VECTORS = {
     "mamourart-ar.css", "mamourart-liquid.css", "mamourart-nav.css", "sapphire-process.svg",
     "v05-portal.css", "v05-studios.css", "v05.css", "v06-broadcast.css",
     "v06-portal.css", "v062-chrome.css",
-    "v07-cinematic.css", "v07-signature.css",
+    "v07-cinematic.css", "v07-signature.css", "v08-studios.css",
 }
+# Only the exact public V08 route configuration may use a dotfile name.
+V08_REDIRECTS = (
+    b'# Mamourart V08. Merge these route rules with the current OVH configuration.\n'
+    b'RedirectMatch 301 ^/innovation\\.html$ /ai-rd-lab.html\n'
+    b'RedirectMatch 301 ^/innovation-en\\.html$ /ai-rd-lab-en.html\n'
+    b'RedirectMatch 301 ^/innovation-ar\\.html$ /ai-rd-lab-ar.html\n'
+)
 PUBLIC_FILMS = {"sapphire-liquid-glass-film.mp4"}
 PUBLIC_FONTS = {"fonts/noto-sans-arabic.woff2", "fonts/noto-sans-arabic-OFL.txt"}
 PUBLIC_MEDIA_EXTENSIONS = {".png", ".webp", ".mp4", ".webm"}
@@ -44,15 +51,18 @@ def build_plan(root: Path):
     rows = []
     for name in names:
         parts = name.split("/")
+        is_route_config = name == ".htaccess"
         if len(parts) == 1:
-            allowed = Path(name).suffix.lower() in ALLOWED_EXTENSIONS or (
+            allowed = is_route_config or Path(name).suffix.lower() in ALLOWED_EXTENSIONS or (
                 name in PUBLIC_STYLES_AND_VECTORS or name in PUBLIC_FILMS
             )
         else:
             allowed = name in PUBLIC_FONTS or (len(parts) == 2 and parts[0] == "v05-media" and (
                 Path(parts[1]).suffix.lower() in PUBLIC_MEDIA_EXTENSIONS
             ))
-        if not allowed or any(not SAFE_NAME.fullmatch(part) or ".." in part for part in parts):
+        if not allowed or (not is_route_config and any(
+            not SAFE_NAME.fullmatch(part) or ".." in part for part in parts
+        )):
             raise ValueError(f"Nom non autorise dans le manifest: {name!r}")
         path = root / name
         if path.is_symlink() or path.parent.is_symlink() or not path.resolve().is_relative_to(root) or not path.is_file():
@@ -60,7 +70,10 @@ def build_plan(root: Path):
         length = path.stat().st_size
         if length < 1 or length > 15 * 1024 * 1024:
             raise ValueError(f"Taille invalide: {name}")
-        checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+        content = path.read_bytes()
+        if is_route_config and content.replace(b"\r\n", b"\n") != V08_REDIRECTS:
+            raise ValueError("Seules les trois redirections V08 sont autorisees dans .htaccess")
+        checksum = hashlib.sha256(content).hexdigest()
         rows.append({"file": name, "bytes": length, "sha256": checksum})
     return rows
 
