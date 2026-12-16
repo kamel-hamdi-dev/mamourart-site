@@ -1,3 +1,6 @@
+import json
+from runpy import run_path
+
 from tests.checks import ROOT, parse_page, read_text
 
 REQUIRED_FILES = (
@@ -33,3 +36,13 @@ def test_homepage_document():
     assert page.meta_content.get("description")
     assert html.lower().count("<h1") == 1
     assert len(page.ids) == len(set(page.ids))
+
+def test_local_preview_reads_the_current_deploy_manifest(tmp_path):
+    public_paths = run_path(str(ROOT / "apercu-local.py"))["public_paths"]
+    manifest = tmp_path / "deploy-manifest.json"
+    manifest.write_text(json.dumps({"files": ["index.html"]}), encoding="utf-8")
+    assert public_paths(tmp_path) == {"index.html"}
+
+    webp = "v05-media/software-studio-officiel.webp"
+    manifest.write_text(json.dumps({"files": [webp]}), encoding="utf-8")
+    assert public_paths(tmp_path) == {webp}
